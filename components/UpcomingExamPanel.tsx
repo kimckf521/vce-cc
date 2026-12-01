@@ -44,6 +44,12 @@ interface UpcomingExamPanelProps {
   papersAnalysed: number;
   yearsAnalysed: string | null;
   examsHref: string;
+  /**
+   * The official paper (VCAA's own link, or its temporary vic.gov.au page —
+   * never a re-hosted copy; pass it through workingPdfUrl()). Shown once the
+   * paper has been sat.
+   */
+  paperUrl?: string | null;
 }
 
 function countdownLine(daysAway: number): string {
@@ -66,6 +72,7 @@ export default function UpcomingExamPanel({
   papersAnalysed,
   yearsAnalysed,
   examsHref,
+  paperUrl = null,
 }: UpcomingExamPanelProps) {
   const hasBeenSat = daysAway !== null && daysAway < 0;
 
@@ -139,6 +146,18 @@ export default function UpcomingExamPanel({
             on the day. Once the {year} {examLabel} paper is out, worked solutions for every
             question go up on this page, free, the same as every other year here.
           </p>
+        )}
+
+        {hasBeenSat && paperUrl && (
+          <a
+            href={paperUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="mt-4 inline-flex items-center gap-2 rounded-xl border border-brand-200 bg-brand-50 px-3 py-2 text-sm font-medium text-brand-700 transition-colors hover:bg-brand-100 dark:border-brand-700 dark:bg-brand-950/50 dark:text-brand-300 dark:hover:bg-brand-900/50"
+          >
+            <FileText className="h-4 w-4" aria-hidden="true" />
+            Official {year} {examLabel} paper (PDF)
+          </a>
         )}
       </section>
 

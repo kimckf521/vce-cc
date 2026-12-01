@@ -23,7 +23,7 @@ import BackToTopButton from "@/components/BackToTopButton";
 import { getDbSubjectSlug, getSubjectMetadata, getUrlSubjectSlug } from "@/lib/subject-context";
 import { SITE_URL } from "@/lib/site";
 import { examSlug, parseExamSlug } from "@/lib/exam-slug";
-import { VCAA_SITE_DOWN, vcaaHomeHref, workingPdfUrl, isVcaaSiteUrl, VCAA_DOWN_SINCE_LABEL } from "@/lib/vcaa-status";
+import { VCAA_SITE_DOWN, vcaaHomeHref, workingPdfUrl, VCAA_DOWN_SINCE_LABEL } from "@/lib/vcaa-status";
 import { socialMeta } from "@/lib/social-meta";
 
 interface PageProps {
@@ -419,6 +419,7 @@ async function ExamBody({ params }: PageProps) {
             Number.isFinite(minYear) && minYear !== maxYear ? `${minYear}\u2013${maxYear}` : null
           }
           examsHref={examsHref}
+          paperUrl={workingPdfUrl(exam.pdfUrl)}
         />
       </div>
     );
@@ -450,19 +451,31 @@ async function ExamBody({ params }: PageProps) {
               Original exam PDF
             </a>
           )}
-          {VCAA_SITE_DOWN && isVcaaSiteUrl(exam.pdfUrl) && (
+          {exam.pdfUrl && !workingPdfUrl(exam.pdfUrl) && (
             <p className="basis-full text-sm text-gray-500 dark:text-gray-400">
-              The original PDF is on VCAA&apos;s website, which has been offline since{" "}
-              {VCAA_DOWN_SINCE_LABEL}. VCAA&apos;s{" "}
-              <a href={vcaaHomeHref()} target="_blank" rel="noopener noreferrer" className="underline">
-                temporary exams site
-              </a>{" "}
-              has the 2026 papers.
+              {VCAA_SITE_DOWN ? (
+                <>
+                  The official PDF is on VCAA&apos;s website, which has been offline since{" "}
+                  {VCAA_DOWN_SINCE_LABEL}. VCAA&apos;s{" "}
+                  <a href={vcaaHomeHref()} target="_blank" rel="noopener noreferrer" className="underline">
+                    temporary exams site
+                  </a>{" "}
+                  has the 2026 papers.
+                </>
+              ) : (
+                <>
+                  The official PDF and examiner&apos;s report are on{" "}
+                  <a href={vcaaHomeHref()} target="_blank" rel="noopener noreferrer" className="underline">
+                    VCAA&apos;s website
+                  </a>
+                  .
+                </>
+              )}
             </p>
           )}
-          {exam.answerUrl && (
+          {workingPdfUrl(exam.answerUrl) && (
             <a
-              href={exam.answerUrl}
+              href={workingPdfUrl(exam.answerUrl)!}
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex items-center gap-2 rounded-xl border border-gray-200 dark:border-gray-700 bg-gray-50 dark:bg-gray-900 px-3 py-2 text-sm font-medium text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors"

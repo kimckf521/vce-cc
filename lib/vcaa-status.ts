@@ -7,8 +7,8 @@
  *
  * While VCAA_SITE_DOWN is true, links to vcaa.vic.edu.au are swapped for the
  * temporary page and dead PDF links are hidden. When VCAA is back, flip the
- * flag to false — nothing else needs to change. (No VCAA PDFs are re-hosted
- * here: links only ever point at VCAA's own official pages.)
+ * flag to false — nothing else needs to change. (Links only ever point at
+ * VCAA's own official pages; re-hosted copies are filtered out below.)
  */
 export const VCAA_SITE_DOWN = true;
 export const VCAA_DOWN_SINCE_LABEL = "11 November 2026";
@@ -31,9 +31,34 @@ export function isVcaaSiteUrl(url: string | null | undefined): boolean {
   }
 }
 
-/** An exam PDF link that currently works, or null when it points at the offline VCAA site. */
+/**
+ * True for our own Supabase Storage copies of VCAA papers / examiner reports
+ * (the `exams` and `solutions` buckets, populated by scripts/upload-*.ts).
+ * Those buckets were made private on 2026-12-02: the copyright posture is to
+ * link only to VCAA's own official pages, never to re-hosted copies. Older
+ * Exam.pdfUrl / Exam.answerUrl rows still hold these URLs, so they're filtered
+ * here rather than rewritten.
+ */
+export function isRehostedVcaaCopy(url: string | null | undefined): boolean {
+  if (!url) return false;
+  try {
+    const u = new URL(url);
+    return (
+      u.hostname.endsWith(".supabase.co") &&
+      /^\/storage\/v1\/object\/(public|sign)\/(exams|solutions)\//.test(u.pathname)
+    );
+  } catch {
+    return false;
+  }
+}
+
+/**
+ * An exam PDF / examiner-report link we can show, or null when it points at
+ * the offline VCAA site or at a re-hosted copy.
+ */
 export function workingPdfUrl(url: string | null | undefined): string | null {
   if (!url) return null;
   if (VCAA_SITE_DOWN && isVcaaSiteUrl(url)) return null;
+  if (isRehostedVcaaCopy(url)) return null;
   return url;
 }
