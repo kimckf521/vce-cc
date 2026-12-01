@@ -176,3 +176,74 @@ export async function sendVceMathsUpgradeEmail(args: {
   });
   return sendEmail({ to: args.to, subject, text });
 }
+
+/**
+ * Where internal "new subscriber" alerts go. ADMIN_NOTIFICATION_EMAIL wins;
+ * otherwise reuse REPORT_TO_EMAIL, then the support inbox.
+ */
+function adminNotificationRecipient(): string {
+  return (
+    process.env.ADMIN_NOTIFICATION_EMAIL ??
+    process.env.REPORT_TO_EMAIL ??
+    "support@atarhero.com.au"
+  );
+}
+
+/**
+ * Internal alert to the ATAR Hero team when a student completes checkout.
+ * Never sent to the student. Test-mode (sandbox) checkouts are flagged in the
+ * subject so they're easy to tell apart from real revenue.
+ */
+export async function sendNewSubscriberAdminEmail(args: {
+  userEmail: string;
+  userName: string | null;
+  planName: string;
+  amountPaidCents: number;
+  currency: string;
+  discountCents: number;
+  referredByCode: string | null;
+  signedUpAt: Date;
+  stripeCustomerId: string | null;
+  stripeSubscriptionId: string;
+  livemode: boolean;
+  activeSubscriberCount: number | null;
+}): Promise<SendEmailResult> {
+  const amount = formatAmount(args.amountPaidCents, args.currency);
+  const dashboardBase = args.livemode
+    ? "https://dashboard.stripe.com"
+    : "https://dashboard.stripe.com/test";
+  const who = args.userName ? `${args.userName} (${args.userEmail})` : args.userEmail;
+  const modeTag = args.livemode ? "" : "[TEST] ";
+
+  const lines = [
+    `🎉 New ${SITE_NAME} subscriber!`,
+    ``,
+    `Student:      ${who}`,
+    `Plan:         ${args.planName}`,
+    `Paid today:   ${amount}`,
+    ...(args.discountCents > 0
+      ? [`Discount:     ${formatAmount(args.discountCents, args.currency)}`]
+      : []),
+    ...(args.referredByCode ? [`Referral code: ${args.referredByCode}`] : []),
+    `Signed up:    ${args.signedUpAt.toLocaleDateString("en-AU", {
+      day: "numeric",
+      month: "long",
+      year: "numeric",
+    })}`,
+    ...(args.activeSubscriberCount !== null
+      ? [`Active subscribers now: ${args.activeSubscriberCount}`]
+      : []),
+    ``,
+    `Stripe subscription: ${dashboardBase}/subscriptions/${args.stripeSubscriptionId}`,
+    ...(args.stripeCustomerId
+      ? [`Stripe customer:     ${dashboardBase}/customers/${args.stripeCustomerId}`]
+      : []),
+    ...(args.livemode ? [] : [``, `(This was a sandbox/test-mode checkout — no real money moved.)`]),
+  ];
+
+  return sendEmail({
+    to: adminNotificationRecipient(),
+    subject: `${modeTag}New subscriber: ${args.userEmail} — ${amount}`,
+    text: lines.join("\n"),
+  });
+}

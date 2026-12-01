@@ -6,7 +6,11 @@ import { prisma } from "@/lib/prisma";
 import { ensureSubjects, ACCESS_GRANTING_STATUSES } from "@/lib/subscription";
 import { getPlanByPriceId } from "@/lib/pricing-catalog";
 import { rewardForAffiliate, COMMISSION_HOLD_DAYS } from "@/lib/affiliate";
-import { sendPaymentFailedEmail, sendRefundEmail } from "@/lib/billing-emails";
+import {
+  sendPaymentFailedEmail,
+  sendRefundEmail,
+  sendNewSubscriberAdminEmail,
+} from "@/lib/billing-emails";
 
 // Stripe webhooks need the raw request body for signature verification.
 // Next.js App Router gives us that via request.text().
@@ -68,6 +72,9 @@ export async function POST(request: NextRequest) {
               : session.subscription.id;
           const subscription = await stripe.subscriptions.retrieve(subscriptionId);
           await syncSubscription(subscription);
+          // Sent only after a successful sync, so a Stripe retry of a failed
+          // sync doesn't produce a duplicate alert.
+          await notifyAdminOfNewSubscriber(session, subscription, event.livemode);
         }
         break;
       }
@@ -533,6 +540,76 @@ async function clawbackCommissionOnRefund(
  * Failures here are logged but never thrown — email is best-effort and must
  * not cause the webhook to retry (Stripe would replay the same event).
  */
+/**
+ * Email the ATAR Hero team when a student completes checkout. Hooked to
+ * checkout.session.completed (once per purchase) rather than subscription
+ * events, which also fire on renewals and card updates. Never throws.
+ */
+async function notifyAdminOfNewSubscriber(
+  session: Stripe.Checkout.Session,
+  subscription: Stripe.Subscription,
+  livemode: boolean
+): Promise<void> {
+  try {
+    const customerId =
+      typeof subscription.customer === "string"
+        ? subscription.customer
+        : subscription.customer.id;
+    const userId = subscription.metadata.userId;
+
+    const user =
+      (userId
+        ? await prisma.user.findUnique({ where: { id: userId } })
+        : null) ??
+      (await prisma.user.findUnique({ where: { stripeCustomerId: customerId } }));
+
+    const userEmail = user?.email ?? session.customer_details?.email ?? "unknown";
+
+    let activeSubscriberCount: number | null = null;
+    try {
+      activeSubscriberCount = await prisma.user.count({
+        where: {
+          enrolments: {
+            some: { subscriptionStatus: { in: ["active", "trialing"] } },
+          },
+        },
+      });
+    } catch (err) {
+      console.error("[stripe-webhook] Failed to count active subscribers:", err);
+    }
+
+    const result = await sendNewSubscriberAdminEmail({
+      userEmail,
+      userName: user?.name ?? session.customer_details?.name ?? null,
+      planName: "Standard",
+      amountPaidCents: session.amount_total ?? 0,
+      currency: session.currency ?? "aud",
+      discountCents: session.total_details?.amount_discount ?? 0,
+      referredByCode: user?.referredByCode ?? null,
+      signedUpAt: user?.createdAt ?? new Date(),
+      stripeCustomerId: customerId,
+      stripeSubscriptionId: subscription.id,
+      livemode,
+      activeSubscriberCount,
+    });
+
+    if (result.ok) {
+      console.log(
+        `[stripe-webhook] Sent new-subscriber admin alert for ${userEmail} (${subscription.id})`
+      );
+    } else {
+      console.error(
+        `[stripe-webhook] New-subscriber admin alert failed for ${subscription.id}: ${result.error}`
+      );
+    }
+  } catch (err) {
+    console.error(
+      `[stripe-webhook] Failed to send new-subscriber admin alert for ${subscription.id}:`,
+      err
+    );
+  }
+}
+
 async function notifyPaymentFailed(invoice: Stripe.Invoice) {
   const customerId =
     typeof invoice.customer === "string"
