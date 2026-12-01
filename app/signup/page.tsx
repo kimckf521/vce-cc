@@ -260,6 +260,19 @@ function SignupForm() {
           </button>
         </form>
 
+        {/* /terms says creating an account means agreeing to it — say so here. */}
+        <p className="mt-4 text-center text-sm text-gray-500 dark:text-gray-400">
+          By creating an account you agree to our{" "}
+          <Link href="/terms" className="underline hover:text-brand-600 dark:hover:text-brand-400">
+            Terms
+          </Link>{" "}
+          and{" "}
+          <Link href="/privacy" className="underline hover:text-brand-600 dark:hover:text-brand-400">
+            Privacy Policy
+          </Link>
+          .
+        </p>
+
         <p className="mt-6 text-center text-base text-gray-500 dark:text-gray-400">
           Already have an account?{" "}
           <Link href={next ? `/login?next=${encodeURIComponent(next)}` : "/login"} className="text-brand-600 dark:text-brand-400 font-medium hover:underline">

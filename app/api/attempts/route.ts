@@ -14,7 +14,7 @@ export async function POST(req: NextRequest) {
   const limited = rateLimit(`attempts:${user.id}`, { maxRequests: 60, windowMs: 60_000 });
   if (limited) return limited;
 
-  const body = await req.json();
+  const body = await req.json().catch(() => null);
   const parsed = createAttemptSchema.safeParse(body);
   if (!parsed.success) {
     return NextResponse.json({ error: "Invalid input", details: parsed.error.flatten().fieldErrors }, { status: 400 });
@@ -43,7 +43,9 @@ export async function POST(req: NextRequest) {
   const attempt = await prisma.attempt.upsert({
     where: { userId_questionId: { userId: user.id, questionId } },
     update: {
-      ...(status !== undefined && { status }),
+      // lastAttemptedAt feeds the study streak: re-marking an old question is
+      // study, toggling a bookmark is not.
+      ...(status !== undefined && { status, lastAttemptedAt: new Date() }),
       ...(bookmarked !== undefined && { bookmarked }),
     },
     create: {
@@ -65,7 +67,7 @@ export async function DELETE(req: NextRequest) {
   const limited = rateLimit(`attempts:${user.id}`, { maxRequests: 60, windowMs: 60_000 });
   if (limited) return limited;
 
-  const body = await req.json();
+  const body = await req.json().catch(() => null);
   const parsed = deleteAttemptSchema.safeParse(body);
   if (!parsed.success) {
     return NextResponse.json({ error: "Invalid input", details: parsed.error.flatten().fieldErrors }, { status: 400 });

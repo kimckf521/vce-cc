@@ -16,6 +16,7 @@ import { questionBackLink } from "@/lib/question-back-link";
 import { SITE_URL } from "@/lib/site";
 import { sectionSuffix } from "@/lib/exam-structure";
 import { examSlug } from "@/lib/exam-slug";
+import { socialMeta } from "@/lib/social-meta";
 
 interface PageProps {
   params: Promise<{ curriculum: string; subject: string; id: string }>;
@@ -106,7 +107,7 @@ export async function generateMetadata({ params, searchParams }: PageProps): Pro
     description,
     alternates: { canonical },
     robots: { index: true, follow: true },
-    openGraph: { title, description, url: canonical, type: "article" },
+    ...socialMeta({ title, description, url: canonical, type: "article" }),
   };
 }
 

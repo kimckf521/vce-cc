@@ -6,6 +6,8 @@ import { rateLimit } from "@/lib/rate-limit";
 import { ensureMathMethodsSubject } from "@/lib/subscription";
 import { getDbSubjectSlug, isKnownSubject } from "@/lib/subject-context";
 import { logAdminAction } from "@/lib/admin-audit";
+import { requireAdmin } from "@/lib/auth";
+import { isAdminRole } from "@/lib/utils";
 
 export async function POST(req: NextRequest) {
   const supabase = await createClient();
@@ -16,9 +18,9 @@ export async function POST(req: NextRequest) {
   if (limited) return limited;
 
   const dbUser = await prisma.user.findUnique({ where: { id: user.id } });
-  if (dbUser?.role !== "ADMIN") return NextResponse.json({ error: "Forbidden" }, { status: 403 });
+  if (!dbUser || !isAdminRole(dbUser.role)) return NextResponse.json({ error: "Forbidden" }, { status: 403 });
 
-  const body = await req.json();
+  const body = await req.json().catch(() => null);
   const parsed = createExamSchema.safeParse(body);
   if (!parsed.success) {
     return NextResponse.json({ error: "Invalid input", details: parsed.error.flatten().fieldErrors }, { status: 400 });
@@ -41,6 +43,8 @@ export async function POST(req: NextRequest) {
 }
 
 export async function GET(req: NextRequest) {
+  const auth = await requireAdmin();
+  if (auth.response) return auth.response;
   const subjectUrlSlug = req.nextUrl.searchParams.get("subject");
   // Translate the short URL slug (e.g. "methods") into the DB slug
   // (e.g. "mathematical-methods") and scope the query. Unknown slugs are
@@ -65,7 +69,7 @@ export async function PATCH(req: NextRequest) {
   if (!user) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
 
   const dbUser = await prisma.user.findUnique({ where: { id: user.id } });
-  if (dbUser?.role !== "ADMIN") return NextResponse.json({ error: "Forbidden" }, { status: 403 });
+  if (!dbUser || !isAdminRole(dbUser.role)) return NextResponse.json({ error: "Forbidden" }, { status: 403 });
 
   const body = await req.json();
   const { id, year, examType, pdfUrl, answerUrl } = body;
@@ -90,7 +94,7 @@ export async function DELETE(req: NextRequest) {
   if (!user) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
 
   const dbUser = await prisma.user.findUnique({ where: { id: user.id } });
-  if (dbUser?.role !== "ADMIN") return NextResponse.json({ error: "Forbidden" }, { status: 403 });
+  if (!dbUser || !isAdminRole(dbUser.role)) return NextResponse.json({ error: "Forbidden" }, { status: 403 });
 
   const { searchParams } = new URL(req.url);
   const id = searchParams.get("id");

@@ -19,6 +19,7 @@ import RequestPayoutButton from "./RequestPayoutButton";
 import ProofViewer from "./ProofViewer";
 import { getStripe } from "@/lib/stripe";
 import { isResourceMissing } from "@/lib/stripe-customer";
+import { proofViewHref, proofIsPdf } from "@/lib/payout-proof";
 
 export const dynamic = "force-dynamic";
 
@@ -500,7 +501,7 @@ export default async function ReferralsPage({ searchParams }: PageProps) {
                       </td>
                       <td className="px-5 py-4">
                         {p.proofUrl ? (
-                          <ProofViewer url={p.proofUrl} />
+                          <ProofViewer url={proofViewHref(p.id)} isPdf={proofIsPdf(p.proofUrl)} />
                         ) : (
                           <span className="text-gray-400 text-xs">—</span>
                         )}

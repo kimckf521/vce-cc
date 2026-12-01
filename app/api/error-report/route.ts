@@ -1,29 +1,26 @@
 import { NextResponse } from "next/server";
-import { rateLimit } from "@/lib/rate-limit";
+import { rateLimit, clientIp, readJsonCapped } from "@/lib/rate-limit";
+
+const str = (v: unknown, max: number) => (typeof v === "string" ? v.slice(0, max) : undefined);
 
 export async function POST(request: Request) {
-  const rateLimited = rateLimit("error-report", { maxRequests: 10, windowMs: 60_000 });
+  const rateLimited = rateLimit(`error-report:${clientIp(request)}`, {
+    maxRequests: 10,
+    windowMs: 60_000,
+  });
   if (rateLimited) return rateLimited;
 
-  try {
-    const body = await request.json();
-    const { message, stack, componentStack, url, timestamp } = body;
+  const body = await readJsonCapped<Record<string, unknown>>(request, 16_000);
+  if (!body) return NextResponse.json({ error: "Invalid payload" }, { status: 400 });
 
-    // Log to server console for monitoring/alerting
-    console.error("[CLIENT ERROR]", {
-      message,
-      url,
-      timestamp,
-      stack: stack?.slice(0, 500),
-      componentStack: componentStack?.slice(0, 500),
-    });
+  // Log to server console for monitoring/alerting
+  console.error("[CLIENT ERROR]", {
+    message: str(body.message, 500),
+    url: str(body.url, 300),
+    timestamp: str(body.timestamp, 40),
+    stack: str(body.stack, 500),
+    componentStack: str(body.componentStack, 500),
+  });
 
-    // In production, forward to external monitoring service:
-    // await fetch("https://sentry.io/api/...", { ... })
-    // await fetch("https://api.logflare.app/...", { ... })
-
-    return NextResponse.json({ ok: true });
-  } catch {
-    return NextResponse.json({ error: "Invalid payload" }, { status: 400 });
-  }
+  return NextResponse.json({ ok: true });
 }

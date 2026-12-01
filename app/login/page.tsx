@@ -48,8 +48,22 @@ function LoginForm() {
       </Link>
 
       <div className="w-full max-w-sm sm:max-w-md lg:max-w-lg bg-white dark:bg-gray-900 rounded-2xl shadow-sm border border-gray-100 dark:border-gray-800 p-8 lg:p-12">
-        <h1 className="text-2xl lg:text-3xl font-bold text-gray-900 dark:text-gray-100 mb-1">Welcome back</h1>
-        <p className="text-base text-gray-500 dark:text-gray-400 mb-8">Log in to continue practising</p>
+        {/* Gated links (e.g. "Practise this topic") send first-time visitors
+            here too, so don't greet them with "Welcome back" — point new
+            visitors at signup, carrying the same return-to. */}
+        <h1 className="text-2xl lg:text-3xl font-bold text-gray-900 dark:text-gray-100 mb-1">
+          {next ? "Log in to keep practising" : "Welcome back"}
+        </h1>
+        <p className="text-base text-gray-500 dark:text-gray-400 mb-8">
+          New to ATAR Hero?{" "}
+          <Link
+            href={next ? `/signup?next=${encodeURIComponent(next)}` : "/signup"}
+            className="font-medium text-brand-600 dark:text-brand-400 hover:underline"
+          >
+            Create a free account
+          </Link>{" "}
+          — no credit card needed.
+        </p>
 
         {reason === "other-device" && !error && (
           <div className="mb-5 rounded-xl bg-amber-50 dark:bg-amber-950 border border-amber-200 dark:border-amber-800 px-4 py-3 text-base text-amber-800 dark:text-amber-300">

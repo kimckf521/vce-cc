@@ -1,22 +1,24 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { FREE_PREVIEW_TOPIC_BY_SUBJECT } from "@/lib/subscription";
 import { ArrowRight, BookOpen, FileText, Timer, Target, CheckCircle, BarChart3 } from "lucide-react";
 import MarketingNav from "@/components/MarketingNav";
 import MarketingFooter from "@/components/MarketingFooter";
 import { SITE_URL, ORGANIZATION_ID } from "@/lib/site";
+import { socialMeta } from "@/lib/social-meta";
 
 export const metadata: Metadata = {
   title: "VCE General Mathematics — Past exams, worked solutions & practice",
   description:
     "Master VCE General Mathematics with every VCAA past exam from 2016 onwards, step-by-step worked solutions and timed practice. The underrated maths that scales well for ATAR.",
   alternates: { canonical: "/general" },
-  openGraph: {
+  ...socialMeta({
     title: "VCE General Mathematics | ATAR Hero",
     description:
       "Every VCAA General Maths past exam from 2016 onwards with worked solutions and timed practice. Applied maths, real ATAR scaling.",
     url: "/general",
     type: "website",
-  },
+  }),
   keywords: [
     "VCE General Mathematics",
     "VCE General Maths practice",
@@ -196,7 +198,11 @@ export default function GeneralLandingPage() {
                   {t.blurb}
                 </p>
                 <span className="mt-3 inline-flex items-center gap-1 text-sm font-semibold text-brand-600 dark:text-brand-400">
-                  Practise this topic
+                  {/* Say up front which topic is free, so the login/signup wall
+                      after the tap isn't a surprise. */}
+                  {t.slug === FREE_PREVIEW_TOPIC_BY_SUBJECT["vce-general"]
+                    ? "Practise free — free account"
+                    : "Practise with VCE Maths"}
                   <ArrowRight className="h-3.5 w-3.5 group-hover:translate-x-0.5 transition-transform" />
                 </span>
               </Link>

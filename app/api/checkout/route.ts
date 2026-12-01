@@ -3,7 +3,7 @@ import { requireAuthenticatedUser } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
 import { getStripe } from "@/lib/stripe";
 import { getOrCreateStripeCustomer } from "@/lib/stripe-customer";
-import { ensureSubjects } from "@/lib/subscription";
+import { ensureSubjects, ACCESS_GRANTING_STATUSES } from "@/lib/subscription";
 import { PRICE_CATALOG, getPlanPriceId, type PlanKey } from "@/lib/pricing-catalog";
 import { rateLimit } from "@/lib/rate-limit";
 import { ensureReferralCoupon } from "@/lib/affiliate";
@@ -57,6 +57,29 @@ export async function POST(request: NextRequest) {
       },
     });
 
+    // Already subscribed (incl. past_due, which should fix the card instead)?
+    // A second checkout would bill them twice for the same access.
+    const existingPaid = await prisma.subjectEnrolment.findFirst({
+      where: {
+        userId: dbUser.id,
+        tier: "PAID",
+        stripeSubscriptionId: { not: null },
+        subscriptionStatus: { in: [...ACCESS_GRANTING_STATUSES] },
+        subject: { slug: { in: [...plan.subjectSlugs] } },
+      },
+      select: { id: true },
+    });
+    if (existingPaid) {
+      return NextResponse.json(
+        {
+          error:
+            "You already have an active subscription. Manage it from your profile page.",
+          code: "ALREADY_SUBSCRIBED",
+        },
+        { status: 409 }
+      );
+    }
+
     // Make sure every Subject row for this plan exists (defensive).
     await ensureSubjects(plan.subjectSlugs);
 
@@ -73,8 +96,9 @@ export async function POST(request: NextRequest) {
     }
 
     // Build success/cancel URLs from the request origin
-    const origin =
-      request.headers.get("origin") ?? request.nextUrl.origin ?? "http://localhost:3000";
+    // The server's own origin, not the client-supplied Origin header, so the
+    // post-payment redirect can't be pointed at another site.
+    const origin = request.nextUrl.origin;
 
     // Stripe doesn't allow both `discounts` and `allow_promotion_codes`, so
     // referred users get the auto-applied coupon, others can enter promo codes.
@@ -111,6 +135,9 @@ export async function POST(request: NextRequest) {
     const message = err instanceof Error ? err.message : "Unknown error";
     // eslint-disable-next-line no-console
     console.error("[checkout] failed. userId=%s message=%s full=%o", user.id, message, err);
-    return NextResponse.json({ error: `Checkout failed: ${message}` }, { status: 500 });
+    return NextResponse.json(
+      { error: "Checkout failed. Please try again, or contact support@atarhero.com.au." },
+      { status: 500 }
+    );
   }
 }

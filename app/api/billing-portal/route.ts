@@ -37,10 +37,7 @@ export async function POST(request: NextRequest) {
   // stale (e.g. from a different Stripe environment).
   const customerId = await getOrCreateStripeCustomer(dbUser);
 
-  const origin =
-    request.headers.get("origin") ??
-    request.nextUrl.origin ??
-    "http://localhost:3000";
+  const origin = request.nextUrl.origin;
 
   const stripe = getStripe();
   let session;
@@ -61,7 +58,7 @@ export async function POST(request: NextRequest) {
       errorJson,
     );
     return NextResponse.json(
-      { error: `Stripe error: ${message}` },
+      { error: "Couldn't open billing settings. Please try again, or contact support@atarhero.com.au." },
       { status: 500 }
     );
   }

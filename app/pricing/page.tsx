@@ -7,19 +7,20 @@ import CheckoutButton from "@/components/CheckoutButton";
 import { createClient } from "@/lib/supabase/server";
 import { prisma } from "@/lib/prisma";
 import { SITE_URL } from "@/lib/site";
+import { socialMeta } from "@/lib/social-meta";
 
 export const metadata: Metadata = {
   title: "Pricing — Free & VCE Maths Plans",
   description:
     "Free includes one preview topic per subject and every VCAA past paper. VCE Maths ($9.99/month AUD) unlocks all four VCE maths subjects — Methods, Specialist, Foundation and General — with Exam 2 simulations and full progress tracking.",
   alternates: { canonical: "/pricing" },
-  openGraph: {
+  ...socialMeta({
     title: "ATAR Hero Pricing — Free & VCE Maths Plans",
     description:
       "Free: preview topics + every VCAA past paper. VCE Maths ($9.99/mo AUD): all 4 VCE maths subjects + Exam 2 simulations + progress tracking.",
     url: "/pricing",
     type: "website",
-  },
+  }),
 };
 
 type Plan = {

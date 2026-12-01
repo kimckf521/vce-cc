@@ -10,7 +10,8 @@ export default function ErrorReporter() {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           ...payload,
-          url: window.location.href,
+          // Path only: query strings can hold one-time tokens.
+          url: window.location.origin + window.location.pathname,
           timestamp: new Date().toISOString(),
         }),
       }).catch(() => {});

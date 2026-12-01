@@ -116,6 +116,9 @@ export default function MarketingMobileMenu({
               <Link href="/pricing" className={itemClass}>
                 Pricing
               </Link>
+              <Link href="/teachers" className={itemClass}>
+                For teachers
+              </Link>
               <Link href="/about" className={itemClass}>
                 About
               </Link>

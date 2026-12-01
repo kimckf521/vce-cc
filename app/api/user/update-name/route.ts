@@ -15,7 +15,7 @@ export async function POST(req: NextRequest) {
   const limited = rateLimit(`update-name:${user.id}`, { maxRequests: 10, windowMs: 60_000 });
   if (limited) return limited;
 
-  const body = await req.json();
+  const body = await req.json().catch(() => null);
   const parsed = updateNameSchema.safeParse(body);
   if (!parsed.success) {
     return NextResponse.json({ error: parsed.error.flatten().fieldErrors.name?.[0] ?? "Invalid input" }, { status: 400 });

@@ -8,6 +8,7 @@ import { SUBJECTS } from "@/lib/subject-context";
 import CountdownLive from "./CountdownLive";
 import EmbedSnippets, { type EmbedSnippet } from "./EmbedSnippets";
 import { buildCountdownExams } from "./countdown-lib";
+import { VCAA_SITE_DOWN, vcaaHomeHref } from "@/lib/vcaa-status";
 
 /**
  * Public VCE exam countdown — an indexable SEO/acquisition page.
@@ -203,12 +204,12 @@ export default function ExamCountdownPage() {
             associated with the Victorian Curriculum and Assessment Authority
             (VCAA). For the official timetable, visit{" "}
             <a
-              href="https://www.vcaa.vic.edu.au"
+              href={vcaaHomeHref()}
               target="_blank"
               rel="noopener noreferrer"
               className="underline hover:text-gray-700 dark:hover:text-gray-300"
             >
-              www.vcaa.vic.edu.au
+              {VCAA_SITE_DOWN ? "VCAA\'s temporary exams site" : "www.vcaa.vic.edu.au"}
             </a>
             .
           </div>

@@ -52,6 +52,15 @@ export async function POST(req: NextRequest) {
 
     const { email, password, name, role, enrolments } = parsed.data;
 
+    // Granting an admin role is a role change, which only SUPER_ADMIN may do
+    // (see PATCH). Without this, any ADMIN could mint a SUPER_ADMIN account.
+    if ((role === "ADMIN" || role === "SUPER_ADMIN") && auth.dbUser.role !== "SUPER_ADMIN") {
+      return NextResponse.json(
+        { error: "Only Super Admin can create admin accounts" },
+        { status: 403 }
+      );
+    }
+
     // Check if email already exists in our DB
     const existing = await prisma.user.findUnique({ where: { email } });
     if (existing) {
@@ -104,6 +113,15 @@ export async function POST(req: NextRequest) {
       include: { enrolments: { include: { subject: true } } },
     });
 
+    await logAdminAction({
+      actorId: auth.dbUser.id,
+      action: "OTHER",
+      targetType: "User",
+      targetId: newUser.id,
+      summary: `Created ${role} account ${newUser.email}`,
+      metadata: { kind: "USER_CREATE", role, enrolments: enrolments.length },
+    });
+
     return NextResponse.json({
       id: newUser.id,
       email: newUser.email,
@@ -114,10 +132,7 @@ export async function POST(req: NextRequest) {
   } catch (err) {
     console.error("[admin/users] Error:", err);
     return NextResponse.json(
-      {
-        error: "Failed to create account",
-        details: err instanceof Error ? err.message : String(err),
-      },
+      { error: "Failed to create account" },
       { status: 500 }
     );
   }

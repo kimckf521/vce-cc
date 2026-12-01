@@ -9,6 +9,8 @@ import { SITE_URL } from "@/lib/site";
 import { examSlug } from "@/lib/exam-slug";
 import { daysBetweenISO, examDatePhrase, melbourneTodayISO, scheduledExamDate } from "@/lib/exam-schedule";
 import JsonLd from "@/components/JsonLd";
+import { VCAA_SITE_DOWN, vcaaHomeHref } from "@/lib/vcaa-status";
+import { socialMeta } from "@/lib/social-meta";
 
 interface PageProps {
   params: Promise<{ curriculum: string; subject: string }>;
@@ -45,7 +47,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     description,
     alternates: { canonical },
     robots: { index: true, follow: true },
-    openGraph: { title, description, url: canonical, type: "website" },
+    ...socialMeta({ title, description, url: canonical, type: "website" }),
   };
 }
 
@@ -319,12 +321,12 @@ export default async function ExamsPage({ params }: PageProps) {
         <em>Copyright Act 1968</em> (Cth). This site is not affiliated with, endorsed by or otherwise associated with the Victorian Curriculum and Assessment Authority (VCAA).{" "}
         © Victorian Curriculum and Assessment Authority. For current and official versions of all VCE examinations, visit{" "}
         <a
-          href="https://www.vcaa.vic.edu.au"
+          href={vcaaHomeHref()}
           target="_blank"
           rel="noopener noreferrer"
           className="underline hover:text-gray-700 dark:hover:text-gray-300"
         >
-          www.vcaa.vic.edu.au
+          {VCAA_SITE_DOWN ? "VCAA\'s temporary exams site" : "www.vcaa.vic.edu.au"}
         </a>
         .
       </div>

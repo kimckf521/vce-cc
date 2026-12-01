@@ -159,6 +159,14 @@ export default function MarketingFooter() {
               </li>
               <li>
                 <Link
+                  href="/teachers"
+                  className="text-gray-500 dark:text-gray-400 hover:text-brand-600 dark:hover:text-brand-400 transition-colors"
+                >
+                  For teachers
+                </Link>
+              </li>
+              <li>
+                <Link
                   href="/faqs"
                   className="text-gray-500 dark:text-gray-400 hover:text-brand-600 dark:hover:text-brand-400 transition-colors"
                 >

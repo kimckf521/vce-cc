@@ -34,10 +34,7 @@ export async function POST(request: NextRequest) {
   // Resolve a usable Stripe customer ID, self-healing if the stored ID is stale.
   const customerId = await getOrCreateStripeCustomer(dbUser);
 
-  const origin =
-    request.headers.get("origin") ??
-    request.nextUrl.origin ??
-    "http://localhost:3000";
+  const origin = request.nextUrl.origin;
 
   const stripe = getStripe();
 

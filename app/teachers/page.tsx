@@ -11,19 +11,20 @@ import {
 import MarketingNav from "@/components/MarketingNav";
 import MarketingFooter from "@/components/MarketingFooter";
 import { SITE_URL } from "@/lib/site";
+import { socialMeta } from "@/lib/social-meta";
 
 export const metadata: Metadata = {
   title: "For Teachers & Tutors — Free VCE Maths Assessment Builder",
   description:
     "Build tests and SACs from an original VCE Maths question bank, then print a student paper and marking guide in one click. Free for VIT-registered teachers and tutors.",
   alternates: { canonical: "/teachers" },
-  openGraph: {
+  ...socialMeta({
     title: "ATAR Hero for Teachers — Free VCE Maths Assessment Builder",
     description:
       "Build tests and SACs from an original question bank across Methods, Specialist and General. Free for VIT-registered teachers and tutors.",
     url: "/teachers",
     type: "website",
-  },
+  }),
 };
 
 const FEATURES = [

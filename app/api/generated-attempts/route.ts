@@ -28,7 +28,7 @@ export async function POST(req: NextRequest) {
   const limited = rateLimit(`gen-attempts:${user.id}`, { maxRequests: 60, windowMs: 60_000 });
   if (limited) return limited;
 
-  const body = await req.json();
+  const body = await req.json().catch(() => null);
 
   // "Save what you can access": marking/bookmarking is allowed iff the user can
   // access the item's topic (canAccessQuestionSetItem) — so free users save on
@@ -73,7 +73,8 @@ export async function POST(req: NextRequest) {
 
   const attempt = await prisma.questionSetAttempt.upsert({
     where: { userId_questionSetItemId: { userId: user.id, questionSetItemId } },
-    update: { status },
+    // lastAttemptedAt feeds the study streak (re-attempts count).
+    update: { status, lastAttemptedAt: new Date() },
     create: { userId: user.id, questionSetItemId, status },
   });
 
@@ -88,7 +89,7 @@ export async function DELETE(req: NextRequest) {
   const limited = rateLimit(`gen-attempts:${user.id}`, { maxRequests: 60, windowMs: 60_000 });
   if (limited) return limited;
 
-  const body = await req.json();
+  const body = await req.json().catch(() => null);
   const parsed = deleteSchema.safeParse(body);
   if (!parsed.success) {
     return NextResponse.json({ error: "Invalid input", details: parsed.error.flatten().fieldErrors }, { status: 400 });

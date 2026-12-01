@@ -86,11 +86,12 @@ export async function POST(
 
   const adminClient = createSupabaseAdmin(supabaseUrl, serviceRoleKey);
 
-  // Ensure bucket exists (auto-create if missing). Uses public bucket so
-  // both admin and the influencer can view their proof via the URL.
+  // Ensure bucket exists (auto-create if missing). PRIVATE: proofs can show
+  // bank details. Viewing goes through /api/payouts/[id]/proof, which checks
+  // the viewer and redirects to a short-lived signed URL.
   const { error: bucketError } = await adminClient.storage.createBucket(
     BUCKET,
-    { public: true }
+    { public: false }
   );
   if (bucketError && !bucketError.message.includes("already exists")) {
     console.warn("[payout-proof] Bucket create warning:", bucketError.message);

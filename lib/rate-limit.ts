@@ -38,3 +38,32 @@ export function rateLimit(
 
   return null;
 }
+
+/**
+ * Best-effort client IP for rate-limit keys. On Vercel the first entry of
+ * x-forwarded-for is the real client. Keying per client matters: a single
+ * shared bucket lets one noisy client silence every other user.
+ */
+export function clientIp(request: Request): string {
+  const fwd = request.headers.get("x-forwarded-for");
+  return fwd?.split(",")[0]?.trim() || request.headers.get("x-real-ip") || "unknown";
+}
+
+/**
+ * Read a JSON body with a hard size cap (bytes). Returns null when the body is
+ * too large or not valid JSON. Avoids logging arbitrarily large payloads.
+ */
+export async function readJsonCapped<T = unknown>(
+  request: Request,
+  maxBytes: number
+): Promise<T | null> {
+  const len = Number(request.headers.get("content-length") ?? "0");
+  if (len > maxBytes) return null;
+  const text = await request.text().catch(() => "");
+  if (!text || text.length > maxBytes) return null;
+  try {
+    return JSON.parse(text) as T;
+  } catch {
+    return null;
+  }
+}

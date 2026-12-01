@@ -52,6 +52,17 @@ export async function POST(request: NextRequest) {
     return NextResponse.json({ error: `Webhook Error: ${message}` }, { status: 400 });
   }
 
+  // A test-mode event must never touch real enrolments (and vice versa). The
+  // signing secret is per-endpoint so this only bites on misconfiguration,
+  // but then it matters: ack with 200 so Stripe stops retrying, change nothing.
+  const keyIsLive = process.env.STRIPE_SECRET_KEY?.startsWith("sk_live_") ?? false;
+  if (event.livemode !== keyIsLive) {
+    console.warn(
+      `[stripe-webhook] Ignoring ${event.type} ${event.id}: livemode=${event.livemode} but key is ${keyIsLive ? "live" : "test"}`
+    );
+    return NextResponse.json({ received: true, ignored: "livemode-mismatch" });
+  }
+
   // Log every received event up front (RECEIVED). After the handler runs we
   // upsert again to flip status to SUCCESS or FAILED. Idempotent via externalId
   // — Stripe replays the same evt_* on retry, so we never double-row.
@@ -82,7 +93,11 @@ export async function POST(request: NextRequest) {
       case "customer.subscription.created":
       case "customer.subscription.updated":
       case "customer.subscription.deleted": {
-        const subscription = event.data.object as Stripe.Subscription;
+        // Stripe doesn't guarantee delivery order, so an older "updated"
+        // payload can arrive after a newer one and roll access back. Sync from
+        // the subscription's CURRENT state instead of the event snapshot.
+        const snapshot = event.data.object as Stripe.Subscription;
+        const subscription = await stripe.subscriptions.retrieve(snapshot.id);
         await syncSubscription(subscription);
         break;
       }
@@ -197,24 +212,21 @@ async function syncSubscription(subscription: Stripe.Subscription) {
   const userId = subscription.metadata.userId;
 
   // Resolve which subjects this subscription unlocks.
-  let subjectSlugs: string[] = [];
+  // Union of metadata and the price's plan: legacy subs carry a single
+  // `subjectSlug` even though their price now unlocks every maths subject, and
+  // syncing only that one slug left the other rows stale.
+  const slugSet = new Set<string>();
   const slugsMeta = subscription.metadata.subjectSlugs;
   const slugMeta = subscription.metadata.subjectSlug;
   if (slugsMeta) {
-    subjectSlugs = slugsMeta
-      .split(",")
-      .map((s) => s.trim())
-      .filter(Boolean);
+    for (const s of slugsMeta.split(",")) if (s.trim()) slugSet.add(s.trim());
   } else if (slugMeta) {
-    subjectSlugs = [slugMeta];
-  } else {
-    const firstItem = subscription.items.data[0];
-    const priceId = firstItem?.price.id;
-    if (priceId) {
-      const plan = getPlanByPriceId(priceId);
-      if (plan) subjectSlugs = [...plan.entry.subjectSlugs];
-    }
+    slugSet.add(slugMeta);
   }
+  const planPriceId = subscription.items.data[0]?.price.id;
+  const plan = planPriceId ? getPlanByPriceId(planPriceId) : null;
+  if (plan) for (const s of plan.entry.subjectSlugs) slugSet.add(s);
+  const subjectSlugs = Array.from(slugSet);
 
   if (subjectSlugs.length === 0) {
     console.warn(
@@ -223,21 +235,15 @@ async function syncSubscription(subscription: Stripe.Subscription) {
     return;
   }
 
-  if (!userId) {
-    console.warn(
-      `[stripe-webhook] Subscription ${subscription.id} has no userId metadata — cannot sync`
-    );
-    return;
-  }
-
-  // Find the user (by ID or by stripeCustomerId as fallback)
+  // Find the user (by metadata userId, or by stripeCustomerId for subs
+  // created outside the app, e.g. in the Stripe dashboard).
   const customerId =
     typeof subscription.customer === "string"
       ? subscription.customer
       : subscription.customer.id;
 
   const user =
-    (await prisma.user.findUnique({ where: { id: userId } })) ??
+    (userId ? await prisma.user.findUnique({ where: { id: userId } }) : null) ??
     (await prisma.user.findUnique({ where: { stripeCustomerId: customerId } }));
 
   if (!user) {
@@ -279,7 +285,14 @@ async function syncSubscription(subscription: Stripe.Subscription) {
     } catch (err) {
       console.error(`[stripe-webhook] Failed to convert referral for user ${user.id}:`, err);
     }
-  } else {
+  } else if (
+    subscription.status === "canceled" ||
+    subscription.status === "incomplete_expired" ||
+    subscription.status === "unpaid"
+  ) {
+    // Only a subscription that has really ended churns the referral.
+    // past_due / incomplete / paused can still recover, and churning is
+    // one-way (the referral would never convert again).
     try {
       await churnReferralIfInHold(user.id);
     } catch (err) {
@@ -338,6 +351,19 @@ async function syncSubscription(subscription: Stripe.Subscription) {
       }
     }
   }
+
+  // Any other rows still pointing at this subscription (e.g. a subject that
+  // dropped out of the slug list) get the same status, never a stale one.
+  await prisma.subjectEnrolment.updateMany({
+    where: { stripeSubscriptionId: subscription.id, userId: user.id },
+    data: {
+      tier,
+      stripePriceId: priceId,
+      subscriptionStatus: subscription.status,
+      currentPeriodEnd,
+      cancelAtPeriodEnd: subscription.cancel_at_period_end,
+    },
+  });
 
   console.log(
     `[stripe-webhook] Synced subscription ${subscription.id} for user ${user.id} (status=${subscription.status}, tier=${tier}, subjects=${subjectSlugs.length})`

@@ -39,10 +39,12 @@ import { SITE_URL } from "@/lib/site";
 // Smaller search engines and legitimate non-AI crawlers (Applebot for Siri,
 // DuckDuckBot for DuckDuckGo search, etc.) are still allowed.
 const AI_CRAWLER_USER_AGENTS = [
-  // OpenAI
+  // OpenAI (training). OAI-SearchBot / ChatGPT-User are NOT listed: they
+  // fetch pages to answer a user's question and cite the source with a link,
+  // and don't feed training. Students increasingly search in ChatGPT, so
+  // blocking them only hands that traffic to competitors. They still obey
+  // the "*" rule below (no app/API/auth paths).
   "GPTBot",
-  "ChatGPT-User",
-  "OAI-SearchBot",
 
   // Anthropic
   "ClaudeBot",
@@ -52,9 +54,8 @@ const AI_CRAWLER_USER_AGENTS = [
   // Google AI training opt-out (NOT Googlebot — that stays allowed for search)
   "Google-Extended",
 
-  // Perplexity
-  "PerplexityBot",
-  "Perplexity-User",
+  // Perplexity: PerplexityBot / Perplexity-User are search + answer fetchers
+  // that cite sources (same reasoning as OAI-SearchBot) — deliberately allowed.
 
   // Apple AI training opt-out (NOT Applebot — that stays allowed for Siri/Spotlight)
   "Applebot-Extended",

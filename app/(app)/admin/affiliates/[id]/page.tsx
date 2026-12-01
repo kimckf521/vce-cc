@@ -10,6 +10,7 @@ import AttributeReferralForm from "./AttributeReferralForm";
 import ReferralActions from "./ReferralActions";
 import PayoutActions from "./PayoutActions";
 import ContractsSection from "./ContractsSection";
+import { proofViewHref } from "@/lib/payout-proof";
 
 export const dynamic = "force-dynamic";
 
@@ -302,7 +303,7 @@ export default async function AdminAffiliateDetailPage({
                       <span>{p.reference ?? "—"}</span>
                       {p.proofUrl && (
                         <a
-                          href={p.proofUrl}
+                          href={proofViewHref(p.id)}
                           target="_blank"
                           rel="noopener noreferrer"
                           className="text-emerald-600 dark:text-emerald-400 hover:underline text-xs font-medium"

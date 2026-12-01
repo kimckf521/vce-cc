@@ -7,7 +7,9 @@ import { prisma } from "@/lib/prisma";
  * A day counts when the user either:
  *   - completed an ExamSession, OR
  *   - made >= 3 attempts that day across Attempt (past-paper questions) and
- *     QuestionSetAttempt (topic drills) combined.
+ *     QuestionSetAttempt (topic drills) combined. An attempt counts on the day
+ *     it was first made AND on the day it was last re-marked
+ *     (`lastAttemptedAt`), so revising old questions keeps a streak alive.
  *
  * The 3-attempt threshold stops a single stray click from farming a streak,
  * while still crediting a genuine drill session — previously only completed
@@ -26,15 +28,18 @@ export async function getStudyStreak(userId: string): Promise<number> {
       WHERE "userId" = ${userId}
       UNION ALL
       SELECT d FROM (
-        SELECT DATE(("createdAt" AT TIME ZONE 'UTC') AT TIME ZONE 'Australia/Melbourne') AS d
-        FROM (
-          SELECT "createdAt" FROM "Attempt" WHERE "userId" = ${userId}
-          UNION ALL
-          SELECT "createdAt" FROM "QuestionSetAttempt" WHERE "userId" = ${userId}
-        ) AS all_attempts
-        GROUP BY 1
-        HAVING COUNT(*) >= 3
-      ) AS attempt_days
+        -- One row per (attempt, Melbourne day): UNION de-duplicates an attempt
+        -- made and re-marked on the same day, so it counts once toward 3/day.
+        SELECT 'a' || "id" AS k, DATE(("createdAt" AT TIME ZONE 'UTC') AT TIME ZONE 'Australia/Melbourne') AS d FROM "Attempt" WHERE "userId" = ${userId}
+        UNION
+        SELECT 'a' || "id", DATE(("lastAttemptedAt" AT TIME ZONE 'UTC') AT TIME ZONE 'Australia/Melbourne') FROM "Attempt" WHERE "userId" = ${userId}
+        UNION
+        SELECT 'q' || "id", DATE(("createdAt" AT TIME ZONE 'UTC') AT TIME ZONE 'Australia/Melbourne') FROM "QuestionSetAttempt" WHERE "userId" = ${userId}
+        UNION
+        SELECT 'q' || "id", DATE(("lastAttemptedAt" AT TIME ZONE 'UTC') AT TIME ZONE 'Australia/Melbourne') FROM "QuestionSetAttempt" WHERE "userId" = ${userId}
+      ) AS attempt_rows
+      GROUP BY d
+      HAVING COUNT(*) >= 3
     ) AS study_days
     ORDER BY d DESC
   `;

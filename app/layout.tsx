@@ -3,7 +3,7 @@ import { Inter } from "next/font/google";
 import dynamic from "next/dynamic";
 import { Analytics } from "@vercel/analytics/react";
 import { SpeedInsights } from "@vercel/speed-insights/next";
-import { GoogleAnalytics } from "@next/third-parties/google";
+import GoogleAnalyticsGate from "@/components/GoogleAnalyticsGate";
 import ThemeProvider from "@/components/ThemeProvider";
 import { SITE_URL, SITE_NAME } from "@/lib/site";
 import "./globals.css";
@@ -53,7 +53,10 @@ export const metadata: Metadata = {
   creator: SITE_NAME,
   publisher: SITE_NAME,
   formatDetection: { email: false, address: false, telephone: false },
-  alternates: { canonical: "/" },
+  // No site-wide canonical: a root `alternates.canonical: "/"` is inherited
+  // by every page that doesn't set its own, declaring it a duplicate of the
+  // homepage (that's how /try ended up canonicalised to "/"). The homepage
+  // sets "/" itself in app/page.tsx.
   manifest: "/site.webmanifest",
   icons: {
     icon: [
@@ -302,7 +305,7 @@ export default function RootLayout({
         <Analytics />
         <SpeedInsights />
         {/* Google Analytics 4 — production only, so localhost + preview deploys stay out of the data. */}
-        {process.env.VERCEL_ENV === "production" && <GoogleAnalytics gaId={GA_ID} />}
+        {process.env.VERCEL_ENV === "production" && <GoogleAnalyticsGate gaId={GA_ID} />}
       </body>
     </html>
   );

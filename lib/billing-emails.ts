@@ -16,6 +16,9 @@ function formatDate(unixSeconds: number | null | undefined): string | null {
     day: "numeric",
     month: "long",
     year: "numeric",
+    // Servers run in UTC; without this a renewal at 9am Melbourne shows as
+    // the previous day.
+    timeZone: "Australia/Melbourne",
   });
 }
 
@@ -229,6 +232,7 @@ export async function sendNewSubscriberAdminEmail(args: {
       day: "numeric",
       month: "long",
       year: "numeric",
+      timeZone: "Australia/Melbourne",
     })}`,
     ...(args.activeSubscriberCount !== null
       ? [`Active subscribers now: ${args.activeSubscriberCount}`]

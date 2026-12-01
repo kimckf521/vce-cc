@@ -4,19 +4,20 @@ import { Sparkles, Target, BookOpen, Heart, Trophy, ShieldCheck, MessageSquare, 
 import MarketingNav from "@/components/MarketingNav";
 import MarketingFooter from "@/components/MarketingFooter";
 import { SITE_URL, ORGANIZATION_ID, WEBSITE_ID } from "@/lib/site";
+import { socialMeta } from "@/lib/social-meta";
 
 export const metadata: Metadata = {
   title: "About",
   description:
     "ATAR Hero is the Year 12 maths revision platform built by VCE specialists who sat the exams themselves. Real VCAA past exams, worked solutions and practice across all 4 VCE maths subjects — Methods, Specialist, Foundation and General.",
   alternates: { canonical: "/about" },
-  openGraph: {
+  ...socialMeta({
     title: "About ATAR Hero — Built by VCE specialists, for Year 12",
     description:
       "Why we built ATAR Hero, what makes it different and who it's for. Real VCAA past exams + worked solutions across all 4 VCE maths subjects.",
     url: "/about",
     type: "website",
-  },
+  }),
 };
 
 // JSON-LD: AboutPage + Organization. Strong E-E-A-T signal for education sites.
@@ -244,7 +245,7 @@ export default function AboutPage() {
           </p>
           <div className="flex flex-col sm:flex-row gap-3 sm:gap-4 justify-center">
             <a
-              href="mailto:hello@atarhero.com.au"
+              href="mailto:support@atarhero.com.au"
               className="rounded-2xl bg-brand-600 px-7 lg:px-9 py-3.5 lg:py-4 text-base lg:text-lg font-semibold text-white shadow-lg shadow-brand-600/20 hover:bg-brand-700 hover:-translate-y-0.5 transition-all inline-flex items-center justify-center gap-2"
             >
               Email us

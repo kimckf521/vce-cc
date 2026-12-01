@@ -1,4 +1,5 @@
 import { NextResponse, type NextRequest } from "next/server";
+import { isAuthorizedCron } from "@/lib/cron-auth";
 import { prisma } from "@/lib/prisma";
 import { getStripe } from "@/lib/stripe";
 
@@ -24,12 +25,9 @@ export const runtime = "nodejs";
 
 export async function GET(request: NextRequest) {
   // Auth — accept either Vercel's cron header or a manual Bearer token
-  const cronSecret = process.env.CRON_SECRET;
-  if (cronSecret) {
-    const auth = request.headers.get("authorization");
-    if (auth !== `Bearer ${cronSecret}`) {
-      return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
-    }
+  // Fail closed: without CRON_SECRET anyone could trigger this job.
+  if (!isAuthorizedCron(request.headers.get("authorization"))) {
+    return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
   }
 
   const now = new Date();
@@ -107,18 +105,15 @@ export async function GET(request: NextRequest) {
     const isStudent = r.affiliate.type === "STUDENT_REFERRAL";
     const isInfluencer = r.affiliate.type === "INFLUENCER_AFFILIATE";
     try {
-      await prisma.$transaction(async (tx) => {
-        // Re-check status inside the txn so reruns don't double-credit
-        const fresh = await tx.referral.findUnique({
-          where: { id: r.id },
-          select: { status: true },
-        });
-        if (!fresh || fresh.status !== "PENDING_HOLD") return;
-
-        await tx.referral.update({
-          where: { id: r.id },
+      const claimed = await prisma.$transaction(async (tx) => {
+        // Atomic claim: the status guard is part of the UPDATE itself, so two
+        // overlapping runs can't both flip (and both credit) the same row. A
+        // read-then-update could, since both reads see PENDING_HOLD.
+        const { count } = await tx.referral.updateMany({
+          where: { id: r.id, status: "PENDING_HOLD" },
           data: { status: "CONVERTED", finalizedAt: now },
         });
+        if (count === 0) return false;
 
         // Auto-increment creditBalance:
         //   - STUDENT: source of platform credit (also pushed to Stripe below)
@@ -133,7 +128,9 @@ export async function GET(request: NextRequest) {
             data: { creditBalance: { increment: r.rewardAmount } },
           });
         }
+        return true;
       });
+      if (!claimed) continue; // another run already finalized it
 
       // Push Stripe customer balance credit (students only — tutors/influencers
       // get cash payouts via the existing admin flow).
@@ -150,7 +147,9 @@ export async function GET(request: NextRequest) {
                 affiliateId: r.affiliateId,
                 type: "STUDENT_REFERRAL_CREDIT",
               },
-            }
+            },
+            // Stripe dedupes retries of the same credit for 24h.
+            { idempotencyKey: `referral-credit-${r.id}` }
           );
         } catch (err) {
           summary.errors.push(`stripe ${r.id}: ${(err as Error).message}`);

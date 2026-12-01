@@ -25,6 +25,8 @@ function SolutionVisual({ imageUrl }: { imageUrl?: string | null }) {
     <img
       src={imageUrl}
       alt="Solution diagram"
+      loading="lazy"
+      decoding="async"
       className="my-4 max-w-full rounded-lg border border-gray-100 dark:border-gray-800"
     />
   );

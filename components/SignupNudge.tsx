@@ -32,8 +32,8 @@ export default function SignupNudge({ variant = "block", className }: Props) {
           <span className="font-semibold text-gray-900 dark:text-gray-100">
             Studying VCE Maths?
           </span>{" "}
-          Create a free account to practise, save your progress, and bookmark
-          questions — free, no card.
+          Create a free account to practise your free preview topic, track
+          your progress and keep a study streak — free, no card.
         </p>
         <Link
           href="/signup"

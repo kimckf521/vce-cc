@@ -1,5 +1,6 @@
 import { createClient } from "@/lib/supabase/server";
 import SignupNudge from "@/components/SignupNudge";
+import StickySignupBar from "@/components/StickySignupBar";
 import { prisma } from "@/lib/prisma";
 import { isAdminRole } from "@/lib/utils";
 import { hasActiveSubscription } from "@/lib/subscription";
@@ -52,12 +53,7 @@ export default async function ContentLayout({
             pixels deep on a long exam page (a visitor may never scroll that
             far), so on <lg viewports this keeps a signup path visible at
             every scroll position instead of only at the very bottom. */}
-        <div className="fixed inset-x-0 bottom-0 z-40 border-t border-brand-100 dark:border-brand-900 bg-white/95 dark:bg-gray-900/95 backdrop-blur-sm px-3 py-2.5 lg:hidden">
-          <SignupNudge
-            variant="compact"
-            className="rounded-none border-0 bg-transparent p-0 dark:bg-transparent"
-          />
-        </div>
+        <StickySignupBar />
       </div>
     );
   }

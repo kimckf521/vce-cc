@@ -2,12 +2,20 @@ import type { Metadata } from "next";
 import MarketingNav from "@/components/MarketingNav";
 import MarketingFooter from "@/components/MarketingFooter";
 import { SITE_URL } from "@/lib/site";
+import { socialMeta } from "@/lib/social-meta";
 
 export const metadata: Metadata = {
   title: "FAQs",
   description:
     "Answers to common questions about ATAR Hero: free vs VCE Maths plans, subscriptions, VCAA past papers, progress tracking and more.",
   alternates: { canonical: "/faqs" },
+  ...socialMeta({
+    title: "FAQs | ATAR Hero",
+    description:
+      "Answers to common questions about ATAR Hero: free vs VCE Maths plans, subscriptions, VCAA past papers, progress tracking and more.",
+    url: "/faqs",
+    type: "website",
+  }),
 };
 
 const faqs: { q: string; a: string }[] = [
@@ -25,7 +33,7 @@ const faqs: { q: string; a: string }[] = [
   },
   {
     q: "What do I get with the VCE Maths plan?",
-    a: "The VCE Maths plan ($9.99/month AUD) unlocks all 4 VCE maths subjects — Methods, Specialist, Foundation and General — with every topic, unlimited practice questions, step-by-step worked solutions for every question, timed practice exams (Exam 1, Exam 2A multiple-choice, Exam 2B short-answer), search across every past question, and full history and progress tracking.",
+    a: "The VCE Maths plan ($9.99/month AUD) unlocks all 4 VCE maths subjects — Methods, Specialist, Foundation and General — with every topic, unlimited practice questions, step-by-step worked solutions for every question, timed practice exams (Exam 1, Exam 2A multiple-choice, Exam 2B extended-response), search across every past question, and full history and progress tracking.",
   },
   {
     q: "How much does VCE Maths cost?",
@@ -50,6 +58,14 @@ const faqs: { q: string; a: string }[] = [
   {
     q: "Which exam years are covered?",
     a: "We cover VCAA exams from 2016 onwards across Methods, Specialist and General (both Exam 1 and Exam 2), plus all available Foundation Mathematics exams (2023–present, since Foundation is a newer study). We keep the library up to date as new past papers become publicly available from VCAA.",
+  },
+  {
+    q: "Can Year 11 (Units 1 & 2) students use ATAR Hero?",
+    a: "Yes, with one thing to know: every question comes from the VCAA Units 3 & 4 exams that Year 12 students sit, so the questions are pitched at Year 12 level. Many Year 11 students use the past papers to get ahead — start with questions on topics you've already covered in class, and use the worked solutions to check each step. Units 1 & 2 are assessed by your school, not by VCAA exams, so there are no official Units 1 & 2 past papers.",
+  },
+  {
+    q: "What do VCAA, SAC, CAS and Exam 1 / Exam 2 mean?",
+    a: "VCAA is the Victorian Curriculum and Assessment Authority, which sets the VCE exams. A SAC (School-Assessed Coursework) is a test or task your school marks during the year. CAS is the Computer Algebra System calculator allowed in some exams. In Methods and Specialist, Exam 1 is the shorter exam without a calculator, and Exam 2 allows a CAS and has a multiple-choice section (Section A, which we call Exam 2A) and an extended-response section (Section B, Exam 2B). In General Mathematics, a CAS is allowed in both exams: Exam 1 is multiple-choice and Exam 2 is extended response.",
   },
   {
     q: "What is VCE Mathematical Methods and what does ATAR Hero cover?",

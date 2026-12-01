@@ -41,7 +41,6 @@ export default function BrandMark({ className, alt = "ATAR Hero" }: BrandMarkPro
         width={422}
         height={512}
         sizes="64px"
-        priority
         className={cn("hidden flex-shrink-0 object-contain dark:block", className)}
       />
     </>

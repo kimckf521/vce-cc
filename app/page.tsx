@@ -6,6 +6,9 @@ import MarketingNav from "@/components/MarketingNav";
 import MarketingFooter from "@/components/MarketingFooter";
 import { createClient } from "@/lib/supabase/server";
 import { cn } from "@/lib/utils";
+import type { Metadata } from "next";
+
+export const metadata: Metadata = { alternates: { canonical: "/" } };
 
 // Freshness cap for the exam-countdown strip's server-rendered day count.
 // Supabase cookie auth makes this page dynamic per-request today, but if it

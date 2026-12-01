@@ -68,38 +68,67 @@ export async function POST(request: NextRequest) {
   // - Tutor:      sum of CONVERTED referrals minus already paid-out commissions.
   // Pending/processing payouts are subtracted in both cases so users can't
   // double-request while one is being processed.
-  const inFlightAgg = await prisma.payout.aggregate({
-    where: {
-      affiliateId: affiliate.id,
-      type: "COMMISSION",
-      status: { in: ["PENDING", "PROCESSING"] },
-    },
-    _sum: { amount: true },
+  // Everything from reading the balance to creating the payout runs in one
+  // transaction that first takes a row lock on the affiliate (the no-op
+  // update). Two simultaneous requests would otherwise both see the same
+  // "available" amount and both create a payout for it.
+  type PayoutResult =
+    | { ok: true; payout: { id: string; amount: number }; available: number }
+    | { ok: false; available: number };
+  const result: PayoutResult = await prisma.$transaction(async (tx) => {
+    const locked = await tx.affiliate.update({
+      where: { id: affiliate.id },
+      data: { updatedAt: new Date() },
+      select: { creditBalance: true },
+    });
+
+    const inFlightAgg = await tx.payout.aggregate({
+      where: {
+        affiliateId: affiliate.id,
+        type: "COMMISSION",
+        status: { in: ["PENDING", "PROCESSING"] },
+      },
+      _sum: { amount: true },
+    });
+    const inFlight = inFlightAgg._sum.amount ?? 0;
+
+    let available: number;
+    if (affiliate.type === "INFLUENCER_AFFILIATE") {
+      available = locked.creditBalance - inFlight;
+    } else {
+      const [convertedAgg, paidAgg] = await Promise.all([
+        tx.referral.aggregate({
+          where: { affiliateId: affiliate.id, status: "CONVERTED" },
+          _sum: { rewardAmount: true },
+        }),
+        tx.payout.aggregate({
+          where: {
+            affiliateId: affiliate.id,
+            type: "COMMISSION",
+            status: { in: ["PENDING", "PROCESSING", "COMPLETED"] },
+          },
+          _sum: { amount: true },
+        }),
+      ]);
+      available = (convertedAgg._sum.rewardAmount ?? 0) - (paidAgg._sum.amount ?? 0);
+    }
+
+    if (available < MIN_PAYOUT_AMOUNT) return { ok: false, available };
+
+    const payout = await tx.payout.create({
+      data: {
+        affiliateId: affiliate.id,
+        amount: available,
+        type: "COMMISSION",
+        status: "PENDING",
+      },
+      select: { id: true, amount: true },
+    });
+    return { ok: true, payout, available };
   });
-  const inFlight = inFlightAgg._sum.amount ?? 0;
 
-  let available: number;
-  if (affiliate.type === "INFLUENCER_AFFILIATE") {
-    available = affiliate.creditBalance - inFlight;
-  } else {
-    const [convertedAgg, paidAgg] = await Promise.all([
-      prisma.referral.aggregate({
-        where: { affiliateId: affiliate.id, status: "CONVERTED" },
-        _sum: { rewardAmount: true },
-      }),
-      prisma.payout.aggregate({
-        where: {
-          affiliateId: affiliate.id,
-          type: "COMMISSION",
-          status: { in: ["PENDING", "PROCESSING", "COMPLETED"] },
-        },
-        _sum: { amount: true },
-      }),
-    ]);
-    available = (convertedAgg._sum.rewardAmount ?? 0) - (paidAgg._sum.amount ?? 0);
-  }
-
-  if (available < MIN_PAYOUT_AMOUNT) {
+  const available = result.available;
+  if (!result.ok) {
     return NextResponse.json(
       {
         error: `Minimum payout is $${MIN_PAYOUT_AMOUNT / 100}. You have $${(available / 100).toFixed(2)} available.`,
@@ -107,15 +136,7 @@ export async function POST(request: NextRequest) {
       { status: 400 }
     );
   }
-
-  const payout = await prisma.payout.create({
-    data: {
-      affiliateId: affiliate.id,
-      amount: available,
-      type: "COMMISSION",
-      status: "PENDING",
-    },
-  });
+  const payout = result.payout;
 
   // Notify the support inbox so admins can process the payout. Pull the
   // affiliate's user info for the email body. Email failures are logged but
@@ -127,10 +148,9 @@ export async function POST(request: NextRequest) {
     });
     const trackLabel = affiliateTypeLabel(affiliate.type);
     const amountFmt = formatCents(available);
-    const origin =
-      request.headers.get("origin") ??
-      request.nextUrl.origin ??
-      "http://localhost:3000";
+    // Our own origin, never the client-supplied Origin header: this URL goes
+    // into an admin email, so a forged header would plant a phishing link.
+    const origin = request.nextUrl.origin;
     const adminUrl = `${origin}/admin/affiliates/${affiliate.id}`;
 
     const text = [

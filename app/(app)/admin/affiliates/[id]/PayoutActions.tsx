@@ -3,6 +3,7 @@
 import { useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import { Paperclip } from "lucide-react";
+import { proofViewHref } from "@/lib/payout-proof";
 
 export default function PayoutActions({
   payoutId,
@@ -108,7 +109,7 @@ export default function PayoutActions({
       {proofUrl ? (
         <span className="inline-flex items-center gap-1">
           <a
-            href={proofUrl}
+            href={proofViewHref(payoutId)}
             target="_blank"
             rel="noopener noreferrer"
             className="text-xs rounded-lg bg-emerald-50 dark:bg-emerald-950 border border-emerald-200 dark:border-emerald-800 text-emerald-700 dark:text-emerald-400 font-medium px-2 py-1 inline-flex items-center gap-1 hover:bg-emerald-100 dark:hover:bg-emerald-900"

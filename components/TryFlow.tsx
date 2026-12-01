@@ -1,17 +1,15 @@
 "use client";
 
-import dynamic from "next/dynamic";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Sparkles, ArrowRight } from "lucide-react";
 import type { QuestionGroupData } from "@/lib/question-groups";
 
-// Same client-only renderer the topic page uses (ssr:false because it reaches
-// for browser APIs). For free/anon users it shows the question + worked
-// solution but no save buttons (canTrackProgress=false).
-const QuestionGroup = dynamic(() => import("@/components/QuestionGroup"), {
-  ssr: false,
-});
+// Statically imported so the questions are in the first HTML. It used to be
+// ssr:false, which shipped a blank page until ~115 KB of JS + KaTeX loaded;
+// QuestionGroup already server-renders fine on the paper and question pages.
+// For anon users it shows the question + worked solution but no save buttons.
+import QuestionGroup from "@/components/QuestionGroup";
 
 type Props = {
   groups: QuestionGroupData[];

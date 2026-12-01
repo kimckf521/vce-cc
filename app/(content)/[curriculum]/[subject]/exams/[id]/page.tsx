@@ -23,6 +23,8 @@ import BackToTopButton from "@/components/BackToTopButton";
 import { getDbSubjectSlug, getSubjectMetadata, getUrlSubjectSlug } from "@/lib/subject-context";
 import { SITE_URL } from "@/lib/site";
 import { examSlug, parseExamSlug } from "@/lib/exam-slug";
+import { VCAA_SITE_DOWN, vcaaHomeHref, workingPdfUrl, isVcaaSiteUrl, VCAA_DOWN_SINCE_LABEL } from "@/lib/vcaa-status";
+import { socialMeta } from "@/lib/social-meta";
 
 interface PageProps {
   params: Promise<{ curriculum: string; subject: string; id: string }>;
@@ -111,20 +113,26 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   // read as a doorway. Describe what the page actually holds TODAY; the copy
   // flips on its own once the questions land, on the same URL.
   const questionCount = await prisma.question.count({ where: { examId: exam.id } });
+  // Once the sitting date has passed, "When the … is sat" is stale in the SERP.
+  const sittingDate = scheduledExamDate(subject, exam.examType)?.date ?? null;
+  const isPastSitting =
+    exam.year >= 2026 && !!sittingDate && daysBetweenISO(melbourneTodayISO(), sittingDate) < 0;
   const title =
     questionCount === 0
       ? `${exam.year} VCAA ${short} ${examLabel} — Date, Structure & Worked Solutions`
       : `${exam.year} VCAA ${short} ${examLabel} — Questions & Worked Solutions`;
   const description =
     questionCount === 0
-      ? `When the ${exam.year} VCAA ${name} ${examLabel} is sat, what it covers, and the topic breakdown from past papers. Worked solutions land here once VCAA publishes the paper. Free.`
+      ? isPastSitting
+        ? `The ${exam.year} VCAA ${name} ${examLabel} has been sat. What it covered, the topic breakdown from past papers, and free worked solutions as they're published.`
+        : `When the ${exam.year} VCAA ${name} ${examLabel} is sat, what it covers, and the topic breakdown from past papers. Worked solutions land here once VCAA publishes the paper. Free.`
       : `Every question from the ${exam.year} VCAA ${name} ${examLabel}, with full worked solutions. Free.`;
   return {
     title,
     description,
     alternates: { canonical },
     robots: { index: true, follow: true },
-    openGraph: { title, description, url: canonical, type: "article" },
+    ...socialMeta({ title, description, url: canonical, type: "article" }),
   };
 }
 
@@ -431,9 +439,9 @@ async function ExamBody({ params }: PageProps) {
           </p>
         </div>
         <div className="flex flex-wrap items-center gap-2">
-          {exam.pdfUrl && (
+          {workingPdfUrl(exam.pdfUrl) && (
             <a
-              href={exam.pdfUrl}
+              href={workingPdfUrl(exam.pdfUrl)!}
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex items-center gap-2 rounded-xl border border-brand-200 dark:border-brand-700 bg-brand-50 dark:bg-brand-950/50 px-3 py-2 text-sm font-medium text-brand-700 dark:text-brand-300 hover:bg-brand-100 dark:hover:bg-brand-900/50 transition-colors"
@@ -441,6 +449,16 @@ async function ExamBody({ params }: PageProps) {
               <FileText className="h-4 w-4" />
               Original exam PDF
             </a>
+          )}
+          {VCAA_SITE_DOWN && isVcaaSiteUrl(exam.pdfUrl) && (
+            <p className="basis-full text-sm text-gray-500 dark:text-gray-400">
+              The original PDF is on VCAA&apos;s website, which has been offline since{" "}
+              {VCAA_DOWN_SINCE_LABEL}. VCAA&apos;s{" "}
+              <a href={vcaaHomeHref()} target="_blank" rel="noopener noreferrer" className="underline">
+                temporary exams site
+              </a>{" "}
+              has the 2026 papers.
+            </p>
           )}
           {exam.answerUrl && (
             <a
@@ -463,12 +481,12 @@ async function ExamBody({ params }: PageProps) {
         <em>Copyright Act 1968</em> (Cth). This site is not affiliated with, endorsed by or otherwise associated with the Victorian Curriculum and Assessment Authority (VCAA).{" "}
         © Victorian Curriculum and Assessment Authority. For current and official versions of all VCE examinations, visit{" "}
         <a
-          href="https://www.vcaa.vic.edu.au"
+          href={vcaaHomeHref()}
           target="_blank"
           rel="noopener noreferrer"
           className="underline hover:text-gray-700 dark:hover:text-gray-300"
         >
-          www.vcaa.vic.edu.au
+          {VCAA_SITE_DOWN ? "VCAA\'s temporary exams site" : "www.vcaa.vic.edu.au"}
         </a>
         .
       </div>

@@ -4,6 +4,8 @@ import { prisma } from "@/lib/prisma";
 import { createClient } from "@/lib/supabase/server";
 import type { TopicQuestionFilters, QuestionGroupData } from "@/lib/question-groups";
 import { fetchQuestionSetGroupsPaginated } from "@/lib/question-set-groups";
+import { canAccessTopic } from "@/lib/subscription";
+import { isAdminRole } from "@/lib/utils";
 
 const BATCH_SIZE = 10;
 
@@ -31,14 +33,27 @@ export async function loadMoreGroups(
 
   if (!topic) return { groups: [], hasMore: false };
 
+  // A server action is a public POST endpoint: anyone holding its action ID
+  // (shipped in the free topic page's JS) can call it with ANY topic slug. The
+  // page's paywall check does not run here, so re-check access — otherwise a
+  // free account can page through every paid topic, solutions included.
+  const user = supabaseResult.data.user;
+  if (!user) return { groups: [], hasMore: false };
+  const resolvedSubjectSlug = subjectSlug ?? topic.subject?.slug;
+  const dbUser = await prisma.user.findUnique({ where: { id: user.id }, select: { role: true } });
+  if (!isAdminRole(dbUser?.role)) {
+    const access = await canAccessTopic(user.id, topicSlug, resolvedSubjectSlug);
+    if (!access.allowed) return { groups: [], hasMore: false };
+  }
+
   const { groups, hasMore } = await fetchQuestionSetGroupsPaginated(
     topic.id,
     topic.name,
     filters,
     offset,
     BATCH_SIZE,
-    supabaseResult.data.user?.id,
-    subjectSlug ?? topic.subject?.slug,
+    user.id,
+    resolvedSubjectSlug,
   );
 
   return { groups, hasMore };

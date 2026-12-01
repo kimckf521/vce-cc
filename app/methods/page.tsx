@@ -1,22 +1,24 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { FREE_PREVIEW_TOPIC_BY_SUBJECT } from "@/lib/subscription";
 import { ArrowRight, BookOpen, FileText, Timer, Target, CheckCircle, TrendingUp } from "lucide-react";
 import MarketingNav from "@/components/MarketingNav";
 import MarketingFooter from "@/components/MarketingFooter";
 import { SITE_URL, ORGANIZATION_ID } from "@/lib/site";
+import { socialMeta } from "@/lib/social-meta";
 
 export const metadata: Metadata = {
   title: "VCE Mathematical Methods — Past exams, worked solutions & practice",
   description:
     "Master VCE Mathematical Methods with every VCAA past exam from 2016 onwards, step-by-step worked solutions for every question and timed practice exams. Built for Year 12 students in Victoria.",
   alternates: { canonical: "/methods" },
-  openGraph: {
+  ...socialMeta({
     title: "VCE Mathematical Methods | ATAR Hero",
     description:
       "Every VCAA Methods past exam from 2016 onwards with worked solutions and timed practice. From zero to hero in VCE.",
     url: "/methods",
     type: "website",
-  },
+  }),
   keywords: [
     "VCE Mathematical Methods",
     "VCE Methods practice",
@@ -185,7 +187,11 @@ export default function MethodsLandingPage() {
                   {t.blurb}
                 </p>
                 <span className="mt-3 inline-flex items-center gap-1 text-sm font-semibold text-brand-600 dark:text-brand-400">
-                  Practise this topic
+                  {/* Say up front which topic is free, so the login/signup wall
+                      after the tap isn't a surprise. */}
+                  {t.slug === FREE_PREVIEW_TOPIC_BY_SUBJECT["mathematical-methods"]
+                    ? "Practise free — free account"
+                    : "Practise with VCE Maths"}
                   <ArrowRight className="h-3.5 w-3.5 group-hover:translate-x-0.5 transition-transform" />
                 </span>
               </Link>

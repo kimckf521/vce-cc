@@ -24,7 +24,10 @@ export async function POST(req: NextRequest) {
     req.headers.get("x-forwarded-for")?.split(",")[0]?.trim() ??
     req.headers.get("x-real-ip") ??
     "unknown";
-  const limited = rateLimit(`check-email:${ip}`, { maxRequests: 20, windowMs: 60_000 });
+  // A real signup needs 1–2 checks; 20/min allowed ~29k lookups/day per IP.
+  const limited =
+    rateLimit(`check-email:${ip}`, { maxRequests: 5, windowMs: 60_000 }) ??
+    rateLimit(`check-email-hour:${ip}`, { maxRequests: 30, windowMs: 60 * 60_000 });
   if (limited) return limited;
 
   let body: unknown;

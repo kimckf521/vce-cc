@@ -12,12 +12,24 @@ import { FREE_PREVIEW_TOPIC_BY_SUBJECT } from "@/lib/subscription";
 import { fetchQuestionGroupsPaginated, type SubtopicInfo } from "@/lib/question-groups";
 import MarketingNav from "@/components/MarketingNav";
 import TryFlow from "@/components/TryFlow";
+import { socialMeta } from "@/lib/social-meta";
 
 export const dynamic = "force-dynamic";
 
 // Don't index the taste — it's the gated topic content, surfaced for anon as a
 // conversion hook. The real indexable surfaces are the landing + past-paper pages.
-export const metadata = { robots: { index: false, follow: false } };
+export async function generateMetadata({ params }: PageProps) {
+  const { subject } = await params;
+  const name = getSubjectMetadata(subject)?.shortName ?? "VCE Maths";
+  const title = `Try ${name} past-exam questions free`;
+  const description = `Practise real VCAA ${name} past-exam questions with worked solutions — no account needed.`;
+  return {
+    title,
+    description,
+    robots: { index: false, follow: false },
+    ...socialMeta({ title: `${title} | ATAR Hero`, description, type: "website" }),
+  };
+}
 
 const TRY_LIMIT = 5;
 

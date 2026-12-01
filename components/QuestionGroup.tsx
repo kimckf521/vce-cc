@@ -8,11 +8,14 @@ import { useRouter } from "next/navigation";
 import { CheckCircle, XCircle, BookmarkIcon, BookOpen, CalendarDays, Link2 } from "lucide-react";
 import { cn } from "@/lib/utils";
 import MathContent from "@/components/MathContent";
+import { stripExtractionLabels } from "@/lib/question-text";
 
 const SolutionModal = dynamic(() => import("@/components/SolutionModal"), { ssr: false });
 import SolutionContent from "@/components/SolutionContent";
-const CartesianGrid = dynamic(() => import("@/components/CartesianGrid"), { ssr: false });
-const FunctionGraph = dynamic(() => import("@/components/FunctionGraph"), { ssr: false });
+// Static, not ssr:false: the blank box + layout shift on load isn't needed —
+// SolutionContent already server-renders these same components.
+import CartesianGrid from "@/components/CartesianGrid";
+import FunctionGraph from "@/components/FunctionGraph";
 
 type AttemptStatus = "ATTEMPTED" | "CORRECT" | "INCORRECT" | "NEEDS_REVIEW" | null;
 
@@ -391,7 +394,10 @@ export default function QuestionGroup({ year, examType, sectionLabel, questionIn
 
   // Extract shared preamble from the first part — renders once above all
   // parts as a "shared context" header for the whole question.
-  const { preamble, question: firstPartQuestion } = parsePreamble(parts[0].content);
+  const { preamble: rawPreamble, question: rawFirstPartQuestion } = parsePreamble(parts[0].content);
+  // Drop extraction labels like "Q7 preamble:" (see lib/question-text.ts).
+  const preamble = rawPreamble ? stripExtractionLabels(rawPreamble) : rawPreamble;
+  const firstPartQuestion = stripExtractionLabels(rawFirstPartQuestion);
 
   // Strip preamble markers from every other part too. When a compound is
   // built from multiple source items (Exam 1), each item's first sub-part
@@ -402,10 +408,13 @@ export default function QuestionGroup({ year, examType, sectionLabel, questionIn
     if (i === 0 && preamble) {
       return { ...p, content: firstPartQuestion };
     }
-    if (i === 0) return p;
+    if (i === 0) return { ...p, content: firstPartQuestion };
     const inner = parsePreamble(p.content);
-    if (!inner.preamble) return p;
-    return { ...p, content: `${inner.preamble}\n\n${inner.question}` };
+    if (!inner.preamble) return { ...p, content: stripExtractionLabels(p.content) };
+    return {
+      ...p,
+      content: `${stripExtractionLabels(inner.preamble)}\n\n${stripExtractionLabels(inner.question)}`,
+    };
   });
 
   const combinedSolutions = parts

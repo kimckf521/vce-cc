@@ -14,10 +14,10 @@ export async function POST(req: NextRequest) {
   });
   if (limited) return limited;
 
-  const body = await req.json();
-  const { examId, completed } = body;
+  const body = await req.json().catch(() => null);
+  const { examId, completed } = (body ?? {}) as { examId?: unknown; completed?: unknown };
 
-  if (!examId || typeof completed !== "boolean") {
+  if (typeof examId !== "string" || !examId || examId.length > 64 || typeof completed !== "boolean") {
     return NextResponse.json({ error: "examId and completed required" }, { status: 400 });
   }
 

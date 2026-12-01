@@ -64,6 +64,18 @@ interface PageProps {
  * uses the full curriculum-prefixed slug. Keep this map in sync with the
  * `Subject` table.
  */
+/**
+ * Question count from the URL, bounded. The count comes straight from the
+ * query string, so without a cap `?count=5000` returns a whole pool in one page.
+ */
+// 100 = the largest freedomMax in lib/exam-config.ts.
+const MAX_PRACTICE_COUNT = 100;
+function clampCount(raw: string | undefined, fallback: number): number {
+  const n = parseInt(raw ?? String(fallback), 10);
+  if (!Number.isFinite(n) || n < 1) return fallback;
+  return Math.min(n, MAX_PRACTICE_COUNT);
+}
+
 function subjectSlugFromUrl(urlSegment: string): string | null {
   const map: Record<string, string> = {
     methods: "mathematical-methods",
@@ -216,8 +228,13 @@ export default async function SessionPage({ params: routeParams, searchParams }:
   // free users can self-mark or bookmark questions in a free session — they
   // can practise but not record progress.
   const hasPaidAccess = await canAccessPaidPractice();
+  // examA / examB are Foundation's section modes. Only Foundation's setup page
+  // links to them, but the URL works for any subject — and for Methods /
+  // Specialist / General, examA is the paid Exam 2A MCQ pool. So they're free
+  // for Foundation only.
   const isFreePracticeMode =
-    mode === "exam1" || mode === "examA" || mode === "examB";
+    mode === "exam1" ||
+    (subjectSlug === "vce-foundation" && (mode === "examA" || mode === "examB"));
   if (!isFreePracticeMode && !hasPaidAccess) {
     return <PaywallScreen feature="practice" backHref={practiceHome} backLabel="Back to practice" />;
   }
@@ -359,7 +376,7 @@ export default async function SessionPage({ params: routeParams, searchParams }:
 
   // Fetch questions based on mode
   if (mode === "exam2ab") {
-    const countA = parseInt(params.countA ?? "20", 10);
+    const countA = clampCount(params.countA, 20);
     const countsA = distributeToCounts(dist, countA);
     // Section B targets the real VCAA mark total (60) rather than a fixed
     // count, so the practice paper hits the right marks regardless of how
@@ -569,10 +586,7 @@ export default async function SessionPage({ params: routeParams, searchParams }:
   // a mode-aware default it fell back to 10 and the paper came up 10 marks
   // short of the real VCAA total. Force 20 for exam2a; other single modes
   // (Freedom version) still honour the user-selected `count` (default 10).
-  const count =
-    mode === "exam2a"
-      ? parseInt(params.count ?? "20", 10)
-      : parseInt(params.count ?? "10", 10);
+  const count = clampCount(params.count, mode === "exam2a" ? 20 : 10);
   const counts = distributeToCounts(dist, count);
 
   let itemTypes: QuestionSetItemType[];

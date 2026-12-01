@@ -2,7 +2,6 @@
 
 import { useEffect, useRef } from "react";
 import { usePathname } from "next/navigation";
-import { createClient } from "@/lib/supabase/client";
 
 /**
  * Measures how long a signed-in student actively spends on each page and sends
@@ -93,19 +92,31 @@ export default function ActivityTracker() {
   };
 
   // Who is signed in (local session read, no network) + GA user_id.
+  //
+  // supabase-js is ~48 KB gzip, so it is only loaded once a Supabase auth
+  // cookie exists — anonymous visitors (most traffic, and they send nothing
+  // anyway) never download it. Re-checked on navigation so a soft-navigation
+  // login (router.push after sign-in) still starts tracking.
+  const authStartedRef = useRef(false);
   useEffect(() => {
-    const supabase = createClient();
+    if (authStartedRef.current) return;
+    if (!/(?:^|;\s*)sb-[^=;]*-auth-token/.test(document.cookie)) return;
+    authStartedRef.current = true;
     const apply = (id: string | null) => {
       if (id === userIdRef.current) return;
       userIdRef.current = id;
       gtag("set", { user_id: id ?? null });
     };
-    supabase.auth.getSession().then(({ data }) => apply(data.session?.user.id ?? null));
-    const { data } = supabase.auth.onAuthStateChange((_event, session) => {
-      apply(session?.user.id ?? null);
+    // The tracker lives in the root layout and never unmounts, so the auth
+    // listener is intentionally kept for the page's lifetime.
+    import("@/lib/supabase/client").then(({ createClient }) => {
+      const supabase = createClient();
+      supabase.auth.getSession().then(({ data }) => apply(data.session?.user.id ?? null));
+      supabase.auth.onAuthStateChange((_event, session) => {
+        apply(session?.user.id ?? null);
+      });
     });
-    return () => data.subscription.unsubscribe();
-  }, []);
+  }, [pathname]);
 
   // New segment per path; flush the previous page's time on navigation.
   useEffect(() => {

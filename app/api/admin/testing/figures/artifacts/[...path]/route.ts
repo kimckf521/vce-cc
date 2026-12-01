@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { readFile } from "fs/promises";
-import { join } from "path";
+import { join, relative, isAbsolute } from "path";
+import { requireAdmin } from "@/lib/auth";
 import { existsSync } from "fs";
 
 const ARTIFACTS_DIR = join(process.cwd(), ".figure-artifacts");
@@ -17,12 +18,16 @@ export async function GET(
   _req: NextRequest,
   { params }: { params: Promise<{ path: string[] }> }
 ) {
+  const auth = await requireAdmin();
+  if (auth.response) return auth.response;
+
   const { path: segments } = await params;
   const filePath = join(ARTIFACTS_DIR, ...segments);
 
-  // Security: ensure path doesn't escape artifacts directory
-  const resolved = join(ARTIFACTS_DIR, ...segments);
-  if (!resolved.startsWith(ARTIFACTS_DIR)) {
+  // Security: ensure path doesn't escape artifacts directory. A plain
+  // startsWith check also accepts siblings like ".figure-artifacts-old".
+  const rel = relative(ARTIFACTS_DIR, filePath);
+  if (!rel || rel.startsWith("..") || isAbsolute(rel)) {
     return NextResponse.json({ error: "Invalid path" }, { status: 403 });
   }
 
@@ -38,7 +43,7 @@ export async function GET(
     return new NextResponse(data, {
       headers: {
         "Content-Type": contentType,
-        "Cache-Control": "public, max-age=3600",
+        "Cache-Control": "private, max-age=3600",
       },
     });
   } catch {

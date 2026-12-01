@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { CalendarDays, Clock, FileText, TrendingUp } from "lucide-react";
+import { VCAA_DOWN_SINCE_LABEL, VCAA_SITE_DOWN, VCAA_TEMP_URL } from "@/lib/vcaa-status";
 
 /**
  * What an exam page shows when the paper has no questions yet.
@@ -75,7 +76,9 @@ export default function UpcomingExamPanel({
       <section className="rounded-2xl border border-gray-200 bg-white p-6 dark:border-gray-800 dark:bg-gray-900 lg:p-7">
         <h2 className="text-lg font-semibold text-gray-900 dark:text-gray-100">
           {hasBeenSat
-            ? `This paper has been sat — we're waiting on VCAA`
+            ? VCAA_SITE_DOWN
+              ? `This paper has been sat — worked solutions are on the way`
+              : `This paper has been sat — we're waiting on VCAA`
             : `This paper hasn't been sat yet`}
         </h2>
 
@@ -113,11 +116,30 @@ export default function UpcomingExamPanel({
           </dl>
         )}
 
-        <p className="mt-5 text-gray-600 dark:text-gray-300">
-          VCAA publishes each paper on its own site about a week after the exam is sat — not
-          on the day. Once the {year} {examLabel} paper is out, worked solutions for every
-          question go up on this page, free, the same as every other year here.
-        </p>
+        {hasBeenSat && VCAA_SITE_DOWN ? (
+          // VCAA's own site has been down since the Nov 2026 incident; the
+          // papers went up on a temporary official page instead.
+          <p className="mt-5 text-gray-600 dark:text-gray-300">
+            VCAA&apos;s website has been offline since {VCAA_DOWN_SINCE_LABEL}, so the official{" "}
+            {year} papers are on{" "}
+            <a
+              href={VCAA_TEMP_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="font-medium text-brand-600 underline dark:text-brand-400"
+            >
+              VCAA&apos;s temporary exams site
+            </a>
+            . Worked solutions for every question in the {year} {examLabel} will go up on this
+            page, free, the same as every other year here.
+          </p>
+        ) : (
+          <p className="mt-5 text-gray-600 dark:text-gray-300">
+            VCAA publishes each paper on its own site about a week after the exam is sat — not
+            on the day. Once the {year} {examLabel} paper is out, worked solutions for every
+            question go up on this page, free, the same as every other year here.
+          </p>
+        )}
       </section>
 
       {/* The reason this page deserves to exist in September: an original
@@ -135,7 +157,7 @@ export default function UpcomingExamPanel({
                 What usually comes up in {subjectDisplayName} {examLabel}
               </h2>
               <p className="mt-1 text-sm text-gray-500 dark:text-gray-400">
-                Every question across {papersAnalysed}{" "}
+                Every question and question part across {papersAnalysed}{" "}
                 {papersAnalysed === 1 ? "paper" : "papers"}
                 {yearsAnalysed ? ` (${yearsAnalysed})` : ""}, counted by topic. Past papers
                 are not a syllabus — but the weighting has been steady, and it tells you
@@ -150,7 +172,7 @@ export default function UpcomingExamPanel({
                 <div className="flex items-baseline justify-between gap-4">
                   <span className="font-medium text-gray-900 dark:text-gray-100">{t.name}</span>
                   <span className="shrink-0 text-sm tabular-nums text-gray-500 dark:text-gray-400">
-                    {t.questionCount} {t.questionCount === 1 ? "question" : "questions"} ·{" "}
+                    {t.questionCount} {t.questionCount === 1 ? "part" : "parts"} ·{" "}
                     {Math.round(t.share * 100)}%
                   </span>
                 </div>

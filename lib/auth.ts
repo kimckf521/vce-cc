@@ -94,3 +94,17 @@ export async function requireAuthenticatedUser(): Promise<AuthResult> {
     dbUser: { id: dbUser.id, role: dbUser.role },
   };
 }
+
+/**
+ * API-route guard for admin-only endpoints: authenticated (as above) AND an
+ * admin role (ADMIN or SUPER_ADMIN). Same usage pattern as
+ * requireAuthenticatedUser — return `auth.response` when it is set.
+ */
+export async function requireAdmin(): Promise<AuthResult> {
+  const auth = await requireAuthenticatedUser();
+  if (auth.response) return auth;
+  if (!isAdminRole(auth.dbUser.role)) {
+    return { response: NextResponse.json({ error: "Forbidden" }, { status: 403 }) };
+  }
+  return auth;
+}

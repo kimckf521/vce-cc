@@ -104,6 +104,7 @@ export default function PrivacyPage() {
             <li>
               <strong>Cookies:</strong> we use strictly necessary cookies for authentication (to
               keep you logged in) and for remembering your theme preference (light/dark mode).
+              Google Analytics also sets its own cookies to measure site usage.
             </li>
           </ul>
 
@@ -132,6 +133,13 @@ export default function PrivacyPage() {
           <ul>
             <li>
               <strong>Supabase</strong> — hosted authentication and database.
+            </li>
+            <li>
+              <strong>Google</strong> — optional &ldquo;Continue with Google&rdquo; sign-in. If you
+              use it, Google shares your name and email address with us.
+            </li>
+            <li>
+              <strong>Resend</strong> — sending account and billing emails.
             </li>
             <li>
               <strong>Stripe</strong> — payment processing and subscription management. Stripe is

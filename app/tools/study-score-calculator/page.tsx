@@ -6,6 +6,7 @@ import MarketingFooter from "@/components/MarketingFooter";
 import JsonLd from "@/components/JsonLd";
 import { SITE_URL, SITE_NAME, OG_IMAGE_PATH, ORGANIZATION_ID, WEBSITE_ID } from "@/lib/site";
 import Calculator from "./Calculator";
+import { VCAA_SITE_DOWN, vcaaHomeHref } from "@/lib/vcaa-status";
 
 /**
  * Public VCE study-score calculator — an indexable SEO/acquisition page.
@@ -257,12 +258,12 @@ export default function StudyScoreCalculatorPage() {
             affiliated with, endorsed by or otherwise associated with the Victorian Curriculum and
             Assessment Authority (VCAA). For official information, visit{" "}
             <a
-              href="https://www.vcaa.vic.edu.au"
+              href={vcaaHomeHref()}
               target="_blank"
               rel="noopener noreferrer"
               className="underline hover:text-gray-700 dark:hover:text-gray-300"
             >
-              www.vcaa.vic.edu.au
+              {VCAA_SITE_DOWN ? "VCAA\'s temporary exams site" : "www.vcaa.vic.edu.au"}
             </a>
             .
           </div>

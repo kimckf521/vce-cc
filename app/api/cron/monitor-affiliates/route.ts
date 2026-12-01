@@ -1,4 +1,5 @@
 import { NextResponse, type NextRequest } from "next/server";
+import { isAuthorizedCron } from "@/lib/cron-auth";
 import { prisma } from "@/lib/prisma";
 import { sendEmail } from "@/lib/email";
 import { affiliateTypeLabel } from "@/lib/affiliate";
@@ -35,12 +36,9 @@ const ALERT_TO_EMAIL =
   process.env.AFFILIATE_ALERT_EMAIL ?? "support@atarhero.com.au";
 
 export async function GET(request: NextRequest) {
-  const cronSecret = process.env.CRON_SECRET;
-  if (cronSecret) {
-    const auth = request.headers.get("authorization");
-    if (auth !== `Bearer ${cronSecret}`) {
-      return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
-    }
+  // Fail closed: without CRON_SECRET anyone could trigger this job.
+  if (!isAuthorizedCron(request.headers.get("authorization"))) {
+    return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
   }
 
   const now = new Date();
@@ -122,10 +120,7 @@ export async function GET(request: NextRequest) {
   let emailResult: { ok: boolean; id?: string | null; error?: string } | null = null;
 
   if (shouldAlert) {
-    const origin =
-      request.headers.get("origin") ??
-      request.nextUrl.origin ??
-      "https://atarhero.com.au";
+    const origin = request.nextUrl.origin;
 
     const lines: string[] = [
       `Affiliate program — daily monitoring alert`,

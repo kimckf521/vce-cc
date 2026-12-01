@@ -9,7 +9,7 @@ import { Paperclip, X, ExternalLink } from "lucide-react";
  * "Open in new tab" link in the modal header for browsers that block embedded
  * PDFs or for users who want to download.
  */
-export default function ProofViewer({ url }: { url: string }) {
+export default function ProofViewer({ url, isPdf }: { url: string; isPdf: boolean }) {
   const [open, setOpen] = useState(false);
 
   // Close on Escape key
@@ -28,9 +28,8 @@ export default function ProofViewer({ url }: { url: string }) {
     };
   }, [open]);
 
-  // Detect PDF by extension; everything else treated as an image.
-  // Stripe Storage URLs include the original extension we set on upload.
-  const isPdf = /\.pdf(\?|$)/i.test(url);
+  // `url` is the permission-checked /api/payouts/[id]/proof redirect, which
+  // carries no extension, so the caller says whether it is a PDF.
 
   return (
     <>

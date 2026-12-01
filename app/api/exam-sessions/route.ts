@@ -3,6 +3,9 @@ import { requireAuthenticatedUser } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
 import { rateLimit } from "@/lib/rate-limit";
 import { z } from "zod";
+import { canAccessTopic } from "@/lib/subscription";
+import { isFreePracticeItemType } from "@/lib/practice-gate";
+import { isAdminRole } from "@/lib/utils";
 
 const sessionQuestionSchema = z.object({
   questionSetItemId: z.string().min(1),
@@ -25,6 +28,38 @@ const createSessionSchema = z.object({
   questions: z.array(sessionQuestionSchema).max(200).optional(),
 });
 
+async function findInaccessibleItems(userId: string, itemIds: string[]): Promise<boolean> {
+  const dbUser = await prisma.user.findUnique({ where: { id: userId }, select: { role: true } });
+  if (isAdminRole(dbUser?.role)) return false;
+
+  const uniqueIds = Array.from(new Set(itemIds));
+  const items = await prisma.questionSetItem.findMany({
+    where: { id: { in: uniqueIds } },
+    select: {
+      id: true,
+      status: true,
+      type: true,
+      topic: { select: { slug: true, subject: { select: { slug: true } } } },
+    },
+  });
+  if (items.length !== uniqueIds.length) return true; // unknown id
+
+  const topicAccess = new Map<string, boolean>();
+  for (const item of items) {
+    if (item.status !== "APPROVED") return true;
+    const subjectSlug = item.topic?.subject?.slug;
+    if (!item.topic || !subjectSlug) return true;
+    if (isFreePracticeItemType(subjectSlug, item.type)) continue;
+    const key = `${subjectSlug}/${item.topic.slug}`;
+    if (!topicAccess.has(key)) {
+      const access = await canAccessTopic(userId, item.topic.slug, subjectSlug);
+      topicAccess.set(key, access.allowed);
+    }
+    if (!topicAccess.get(key)) return true;
+  }
+  return false;
+}
+
 export async function POST(req: NextRequest) {
   const auth = await requireAuthenticatedUser();
   if (auth.response) return auth.response;
@@ -33,13 +68,30 @@ export async function POST(req: NextRequest) {
   const limited = rateLimit(`exam-sessions:${user.id}`, { maxRequests: 20, windowMs: 60_000 });
   if (limited) return limited;
 
-  const body = await req.json();
+  const body = await req.json().catch(() => null);
   const parsed = createSessionSchema.safeParse(body);
   if (!parsed.success) {
     return NextResponse.json({ error: "Invalid input", details: parsed.error.flatten().fieldErrors }, { status: 400 });
   }
 
   const { questions, ...sessionData } = parsed.data;
+
+  // The session review page (/history/[id]) renders every attached item WITH
+  // its solution, so attaching an item must not be a way around the paywall.
+  // Allowed: items the user could have been served — approved items from a
+  // topic they can access, or of a type a free practice mode serves.
+  if (questions && questions.length > 0) {
+    const denied = await findInaccessibleItems(
+      user.id,
+      questions.map((q) => q.questionSetItemId),
+    );
+    if (denied) {
+      return NextResponse.json(
+        { error: "One or more questions can't be saved to this session", code: "PAYWALL" },
+        { status: 403 },
+      );
+    }
+  }
 
   const session = await prisma.examSession.create({
     data: {

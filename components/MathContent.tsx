@@ -177,6 +177,14 @@ function preserveNewlines(content: string): string {
   return out.join("");
 }
 
+// react-markdown's default transform strips data: URIs, which some content
+// images use, so it was replaced with identity — which also let
+// `javascript:` links through. Allow only the schemes content actually needs.
+const SAFE_URL = /^(?:https?:|mailto:|data:image\/(?:png|jpe?g|gif|webp|svg\+xml);|[/#?.]|[^:]*$)/i;
+export function safeUrl(url: string): string {
+  return SAFE_URL.test(url.trim()) ? url : "";
+}
+
 const MathContent = React.memo(
   function MathContent({ content }: { content: string }) {
     return (
@@ -184,7 +192,7 @@ const MathContent = React.memo(
         <ReactMarkdown
           remarkPlugins={[remarkMath, remarkBreaks, remarkGfm]}
           rehypePlugins={[rehypeKatex]}
-          urlTransform={(url) => url}
+          urlTransform={safeUrl}
         >
           {preserveNewlines(normaliseCurrencyMath(content))}
         </ReactMarkdown>
