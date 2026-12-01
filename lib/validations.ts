@@ -324,3 +324,12 @@ export const teacherReviewSchema = z.object({
   action: z.enum(["APPROVE", "REJECT"]),
   note: z.string().trim().max(300).optional(),
 });
+
+// POST /api/activity — one usage segment from components/ActivityTracker.
+// The client caps segments at ~5 min (periodic flush); 30 min is a generous
+// ceiling that still rejects garbage.
+export const activitySegmentSchema = z.object({
+  path: z.string().startsWith("/").max(300),
+  startedAt: z.string().datetime(),
+  durationSeconds: z.number().int().min(1).max(1800),
+});

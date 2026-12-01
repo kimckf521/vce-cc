@@ -10,7 +10,7 @@ export const metadata: Metadata = {
   alternates: { canonical: "/privacy" },
 };
 
-const LAST_UPDATED = "9 April 2026";
+const LAST_UPDATED = "2 December 2026";
 
 // JSON-LD: WebPage + BreadcrumbList for the privacy policy. Helps Google
 // understand page purpose, show "last updated" hints, and render visual
@@ -86,6 +86,9 @@ export default function PrivacyPage() {
             <li>
               <strong>Study activity:</strong> the questions you attempt, your answers, time spent,
               correctness and self-marked status. This powers progress tracking and review history.
+              When you are signed in, we also record which pages and sections you use and how long
+              you actively spend on them (time with the page open and in use, not idle time), so we
+              can see which features help students most.
             </li>
             <li>
               <strong>Billing information:</strong> if you subscribe to a paid plan, payment details
@@ -94,7 +97,9 @@ export default function PrivacyPage() {
             </li>
             <li>
               <strong>Technical data:</strong> IP address, browser type, device type, referrer and
-              pages visited, collected via standard server logs and basic first-party analytics.
+              pages visited, collected via standard server logs, first-party analytics and Google
+              Analytics. When you are signed in, Google Analytics receives an internal account ID
+              (never your name or email) so usage can be analysed per account.
             </li>
             <li>
               <strong>Cookies:</strong> we use strictly necessary cookies for authentication (to
@@ -134,6 +139,9 @@ export default function PrivacyPage() {
             </li>
             <li>
               <strong>Vercel</strong> — web hosting and edge delivery.
+            </li>
+            <li>
+              <strong>Google Analytics</strong> — aggregated website usage statistics.
             </li>
           </ul>
           <p>

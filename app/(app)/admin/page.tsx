@@ -2,6 +2,7 @@ import { redirect } from "next/navigation";
 import Link from "next/link";
 import type { ComponentType, SVGProps } from "react";
 import {
+  Activity,
   ArrowRight,
   CirclePlus,
   CreditCard,
@@ -116,9 +117,16 @@ const QUICK_ACTION_GROUPS: QuickActionGroup[] = [
   },
   {
     heading: "Operations",
-    description: "Audit trail and uploaded extraction artifacts.",
+    description: "Student usage, audit trail and uploaded extraction artifacts.",
     accent: "violet",
     items: [
+      {
+        href: "/admin/usage",
+        icon: Activity,
+        title: "Usage",
+        description: "Time each student spends on the site and which sections they use most.",
+        accent: "violet",
+      },
       {
         href: "/admin/audit",
         icon: ScrollText,

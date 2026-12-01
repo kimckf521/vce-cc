@@ -10,6 +10,7 @@ import "./globals.css";
 
 const ErrorReporter = dynamic(() => import("@/components/ErrorReporter"), { ssr: false });
 const PageViewTracker = dynamic(() => import("@/components/PageViewTracker"), { ssr: false });
+const ActivityTracker = dynamic(() => import("@/components/ActivityTracker"), { ssr: false });
 
 const inter = Inter({ subsets: ["latin"], display: "swap" });
 
@@ -295,6 +296,7 @@ export default function RootLayout({
         <ThemeProvider>
           <ErrorReporter />
           <PageViewTracker />
+          <ActivityTracker />
           {children}
         </ThemeProvider>
         <Analytics />

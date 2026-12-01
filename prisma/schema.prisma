@@ -121,6 +121,7 @@ model User {
   extractionSessions   ExtractionSession[]
   examCompletions      ExamCompletion[]
   enrolments           SubjectEnrolment[]
+  activities           UserActivity[]
   affiliate            Affiliate?
   referral             Referral?            @relation("ReferredUser")
   /// Inverse side of AdminActionLog.actor. Lets us list a user's admin
@@ -750,4 +751,25 @@ model InfluencerContract {
   updatedAt        DateTime  @updatedAt
 
   @@index([affiliateId])
+}
+
+/// Time a signed-in user spends on each page, for the admin Usage dashboard.
+/// One row per visible-and-active segment on a path: the client flushes a
+/// segment on navigation, tab hide, and every few minutes, so a long visit
+/// becomes several rows. `section` is derived server-side from `path`
+/// (lib/activity-sections.ts). Idle time (no input for 5 min) and hidden-tab
+/// time are not counted.
+model UserActivity {
+  id              String   @id @default(cuid())
+  userId          String
+  path            String
+  section         String
+  subjectSlug     String?
+  startedAt       DateTime
+  durationSeconds Int
+  createdAt       DateTime @default(now())
+  user            User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId, startedAt])
+  @@index([startedAt])
 }
