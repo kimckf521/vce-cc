@@ -15,7 +15,7 @@ interface PageProps {
 }
 
 /**
- * "Sat Fri 30 Oct" / "Sat 5 days ago" for a paper with no questions yet —
+ * "Sits Fri, 30 Oct" / "Exam held Fri, 30 Oct" for a paper with no questions yet —
  * shown on the tile in place of a bare "0 questions". Null when VCAA has
  * published no date for that sitting, in which case the tile falls back to
  * neutral copy rather than inventing one.
@@ -30,7 +30,8 @@ function upcomingNoteFor(
   if (days > 1) return `Sits ${examDatePhrase(sitting.date)}`;
   if (days === 1) return "Sits tomorrow";
   if (days === 0) return "Sits today";
-  return `Sat ${examDatePhrase(sitting.date)}`;
+  // Not "Sat …": next to a weekday it reads as "Saturday Friday".
+  return `Exam held ${examDatePhrase(sitting.date)}`;
 }
 
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {

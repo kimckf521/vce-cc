@@ -229,6 +229,15 @@ async function ExamBody({ params }: PageProps) {
   // VCE Foundation has a single paper that itself splits into Section A
   // (MCQ) + Section B (extended response), so it needs the same treatment.
   const isTwoSection = sectionA.length >= 10 && sectionBGroups.length >= 2;
+
+  // Single-section papers render as ONE list in exam order. Rendering the
+  // stray standalone rows first and the multi-part groups after them put e.g.
+  // General 2025 Exam 2 in the order Q3, Q10, Q16, Q1, Q2…
+  const singleSectionGroups = isTwoSection
+    ? []
+    : [...sectionA.map((q) => [q]), ...sectionBGroups].sort(
+        (a, b) => a[0].questionNumber - b[0].questionNumber,
+      );
   const title = `${exam.year} ${subjectShortName} — Exam ${exam.examType === "EXAM_1" ? "1" : "2"}`;
 
   // Per-section label shown inside each question card header (e.g.
@@ -464,8 +473,30 @@ async function ExamBody({ params }: PageProps) {
         .
       </div>
 
+      {/* Single-section paper — one list, in question-number order */}
+      {!isTwoSection && singleSectionGroups.length > 0 && (
+        <div className="space-y-4 lg:space-y-5">
+          {singleSectionGroups.map((group) => (
+            <QuestionGroup
+              key={group[0].id}
+              year={exam.year}
+              examType={exam.examType}
+              sectionLabel={sectionALabel}
+              questionIndex={group[0].questionNumber}
+              topic={group[0].topic.name}
+              subtopics={group[0].subtopics.map((s) => s.name)}
+              parts={toGroupParts(group)}
+              hideBadges
+              permalink={questionPermalink(group[0].id)}
+              solutionDisplay="inline"
+              {...anonProgressProps}
+            />
+          ))}
+        </div>
+      )}
+
       {/* Section A — Multiple Choice */}
-      {sectionA.length > 0 && (
+      {isTwoSection && sectionA.length > 0 && (
         <div className="mb-10 lg:mb-12">
           {isTwoSection && (
             <div className="mb-4 lg:mb-5">
@@ -495,7 +526,7 @@ async function ExamBody({ params }: PageProps) {
       )}
 
       {/* Section B — Extended Response */}
-      {sectionBGroups.length > 0 && (
+      {isTwoSection && sectionBGroups.length > 0 && (
         <div>
           {isTwoSection && (
             <div className="mb-4 lg:mb-5">

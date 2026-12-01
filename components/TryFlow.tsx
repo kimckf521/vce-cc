@@ -2,6 +2,7 @@
 
 import dynamic from "next/dynamic";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { Sparkles, ArrowRight } from "lucide-react";
 import type { QuestionGroupData } from "@/lib/question-groups";
 
@@ -24,6 +25,9 @@ type Props = {
  * writes; reuses QuestionGroup exactly as a free user sees it on the topic page.
  */
 export default function TryFlow({ groups, subjectName }: Props) {
+  // Locked save buttons send the visitor to signup and back here, instead of
+  // a silent dead tap.
+  const pathname = usePathname();
   return (
     <div className="space-y-4 lg:space-y-5">
       {groups.map((group, i) => (
@@ -40,6 +44,8 @@ export default function TryFlow({ groups, subjectName }: Props) {
           parts={group.parts}
           isAdmin={false}
           canTrackProgress={false}
+          lockedCtaHref={`/signup?next=${encodeURIComponent(pathname)}`}
+          lockedTitle="Sign up free to save your progress"
           hideTopicBadge
         />
       ))}

@@ -72,7 +72,7 @@ export default function PrivacyPage() {
           </p>
           <p>
             This policy explains what information we collect, how we use it, who we share it with
-            and the choices you have. By creating an account or using vcemethods.com.au (the
+            and the choices you have. By creating an account or using atarhero.com.au (the
             &lsquo;Service&rsquo;) you agree to this policy.
           </p>
 

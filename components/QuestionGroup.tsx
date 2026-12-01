@@ -105,7 +105,7 @@ interface QuestionGroupProps {
    * for anonymous visitors, or `/pricing` for a free user on a paid topic.
    */
   lockedCtaHref?: string;
-  /** Tooltip for the locked buttons (defaults to "Standard plan required"). */
+  /** Tooltip for the locked buttons (defaults to "Included in the VCE Maths plan"). */
   lockedTitle?: string;
 }
 
@@ -697,7 +697,7 @@ export default function QuestionGroup({ year, examType, sectionLabel, questionIn
           {/* For MCQs: status buttons live here in the header (hidden in exam mode) */}
           {!hasParts && !examMode && (
             <>
-              <button onClick={() => toggleStatus(parts[0].id, "CORRECT")} title={canTrackProgress ? "Mark correct" : (lockedTitle ?? "Standard plan required")}
+              <button onClick={() => toggleStatus(parts[0].id, "CORRECT")} title={canTrackProgress ? "Mark correct" : (lockedTitle ?? "Included in the VCE Maths plan")}
                 className={cn(
                   "rounded-lg p-2.5 lg:p-1.5 transition-colors min-h-[40px] min-w-[40px] flex items-center justify-center",
                   !canTrackProgress && "text-gray-300 dark:text-gray-600",
@@ -706,7 +706,7 @@ export default function QuestionGroup({ year, examType, sectionLabel, questionIn
                 )}>
                 <CheckCircle className="h-4 w-4 lg:h-5 lg:w-5" />
               </button>
-              <button onClick={() => toggleStatus(parts[0].id, "INCORRECT")} title={canTrackProgress ? "Mark incorrect" : (lockedTitle ?? "Standard plan required")}
+              <button onClick={() => toggleStatus(parts[0].id, "INCORRECT")} title={canTrackProgress ? "Mark incorrect" : (lockedTitle ?? "Included in the VCE Maths plan")}
                 className={cn(
                   "rounded-lg p-2.5 lg:p-1.5 transition-colors min-h-[40px] min-w-[40px] flex items-center justify-center",
                   !canTrackProgress && "text-gray-300 dark:text-gray-600",
@@ -715,7 +715,7 @@ export default function QuestionGroup({ year, examType, sectionLabel, questionIn
                 )}>
                 <XCircle className="h-4 w-4 lg:h-5 lg:w-5" />
               </button>
-              <button onClick={() => toggleBookmark(parts[0].id)} title={canTrackProgress ? "Bookmark for review" : (lockedTitle ?? "Standard plan required")}
+              <button onClick={() => toggleBookmark(parts[0].id)} title={canTrackProgress ? "Bookmark for review" : (lockedTitle ?? "Included in the VCE Maths plan")}
                 className={cn(
                   "rounded-lg p-2.5 lg:p-1.5 transition-colors min-h-[40px] min-w-[40px] flex items-center justify-center",
                   !canTrackProgress && "text-gray-300 dark:text-gray-600",
@@ -757,7 +757,7 @@ export default function QuestionGroup({ year, examType, sectionLabel, questionIn
                 </div>
                 {!examMode && (
                 <div className="flex items-center gap-0.5">
-                  <button onClick={() => toggleStatus(p.id, "CORRECT")} title={canTrackProgress ? "Mark correct" : (lockedTitle ?? "Standard plan required")}
+                  <button onClick={() => toggleStatus(p.id, "CORRECT")} title={canTrackProgress ? "Mark correct" : (lockedTitle ?? "Included in the VCE Maths plan")}
                     className={cn(
                       "rounded-lg p-2.5 lg:p-1.5 transition-colors min-h-[40px] min-w-[40px] flex items-center justify-center",
                       !canTrackProgress && "text-gray-300 dark:text-gray-600",
@@ -766,7 +766,7 @@ export default function QuestionGroup({ year, examType, sectionLabel, questionIn
                     )}>
                     <CheckCircle className="h-4 w-4 lg:h-5 lg:w-5" />
                   </button>
-                  <button onClick={() => toggleStatus(p.id, "INCORRECT")} title={canTrackProgress ? "Mark incorrect" : (lockedTitle ?? "Standard plan required")}
+                  <button onClick={() => toggleStatus(p.id, "INCORRECT")} title={canTrackProgress ? "Mark incorrect" : (lockedTitle ?? "Included in the VCE Maths plan")}
                     className={cn(
                       "rounded-lg p-2.5 lg:p-1.5 transition-colors min-h-[40px] min-w-[40px] flex items-center justify-center",
                       !canTrackProgress && "text-gray-300 dark:text-gray-600",
@@ -775,7 +775,7 @@ export default function QuestionGroup({ year, examType, sectionLabel, questionIn
                     )}>
                     <XCircle className="h-4 w-4 lg:h-5 lg:w-5" />
                   </button>
-                  <button onClick={() => toggleBookmark(p.id)} title={canTrackProgress ? "Bookmark for review" : (lockedTitle ?? "Standard plan required")}
+                  <button onClick={() => toggleBookmark(p.id)} title={canTrackProgress ? "Bookmark for review" : (lockedTitle ?? "Included in the VCE Maths plan")}
                     className={cn(
                       "rounded-lg p-2.5 lg:p-1.5 transition-colors min-h-[40px] min-w-[40px] flex items-center justify-center",
                       !canTrackProgress && "text-gray-300 dark:text-gray-600",

@@ -45,6 +45,7 @@ const plans: Plan[] = [
     highlighted: false,
     features: [
       "One free preview topic in each of the 4 maths subjects",
+      "Mark and bookmark questions in your free preview topic",
       "Every VCAA past paper from 2016 — Methods, Specialist, Foundation, General",
       "Timed Exam 1 practice — unlimited",
       "Works on phone, tablet and laptop",
@@ -64,8 +65,8 @@ const plans: Plan[] = [
       "All 4 maths subjects: Methods, Specialist, Foundation and General",
       "Every topic, every subject — worked solutions for the lot",
       "Exam 2A, Exam 2B and full Exam 2 simulations under VCAA timing",
-      "Mark questions correct or incorrect as you self-mark",
-      "Bookmark questions to revisit later",
+      "Mark questions correct or incorrect in every topic",
+      "Bookmark questions from any topic to revisit later",
       "Performance history across all your subjects",
       "Cancel anytime from your profile",
       "7-day money-back guarantee",
@@ -76,7 +77,7 @@ const plans: Plan[] = [
 const faqs = [
   {
     q: "What's included in the free plan?",
-    a: "Free gets you one preview topic in each of the 4 VCE maths subjects, every VCAA past paper from 2016 onwards with worked solutions, and unlimited timed Exam 1 practice. VCE Maths unlocks every topic in all 4 subjects, Exam 2 practice modes, bookmarking, self-marking and your performance history.",
+    a: "Free gets you one preview topic in each of the 4 VCE maths subjects, every VCAA past paper from 2016 onwards with worked solutions, and unlimited timed Exam 1 practice. You can also mark and bookmark questions in your free preview topic. VCE Maths unlocks every topic in all 4 subjects, Exam 2 practice modes, marking and bookmarking on every topic, and your performance history.",
   },
   {
     q: "Which subjects does VCE Maths cover?",

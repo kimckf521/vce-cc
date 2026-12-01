@@ -60,10 +60,10 @@ export default function SignupNudge({ variant = "block", className }: Props) {
         Track your progress. Free.
       </h2>
       <p className="mx-auto mt-1 max-w-xl text-sm text-gray-600 dark:text-gray-400 lg:text-base">
-        Create a free account to mark questions correct or incorrect, build a
-        study streak, and bookmark the ones to revisit — no credit card
-        needed. Unlock every topic and timed Exam 2 practice across all 4 VCE
-        maths subjects when you're ready.
+        Create a free account to mark and bookmark questions in your free
+        preview topic and build a study streak — no credit card needed. Unlock
+        marking and bookmarks on every topic, plus timed Exam 2 practice across
+        all 4 VCE maths subjects, when you're ready.
       </p>
       <Link
         href="/signup"
