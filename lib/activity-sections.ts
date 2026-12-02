@@ -9,6 +9,7 @@ import { isKnownSubject } from "@/lib/subject-context";
  * ACTIVITY_SECTION_LABELS — anything unmatched lands in "other".
  */
 export const ACTIVITY_SECTION_LABELS = {
+  onboarding: "Onboarding",
   dashboard: "Dashboard",
   subject_home: "Subject home",
   topics: "Topics",
@@ -44,6 +45,8 @@ export function classifyPath(path: string): {
   switch (first) {
     case "":
       return { section: "marketing", subjectSlug: null };
+    case "welcome":
+      return { section: "onboarding", subjectSlug: null };
     case "dashboard":
       return { section: "dashboard", subjectSlug: null };
     case "history":
@@ -55,6 +58,8 @@ export function classifyPath(path: string): {
     case "referrals":
       return { section: "referrals", subjectSlug: null };
     case "teacher":
+      return { section: "teacher", subjectSlug: null };
+    case "print":
       return { section: "teacher", subjectSlug: null };
     case "admin":
       return { section: "admin", subjectSlug: null };
@@ -68,6 +73,8 @@ export function classifyPath(path: string): {
     case "general":
     case "foundation":
     case "teachers":
+    case "privacy":
+    case "terms":
       return { section: "marketing", subjectSlug: null };
   }
 
