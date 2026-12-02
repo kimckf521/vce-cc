@@ -5,6 +5,7 @@ import Link from "next/link";
 import { Suspense } from "react";
 import { notFound, permanentRedirect } from "next/navigation";
 import ExamPageSkeleton from "@/components/ExamPageSkeleton";
+import SolutionsOnlyNotice from "@/components/SolutionsOnlyNotice";
 import UpcomingExamPanel, { type TopicShare } from "@/components/UpcomingExamPanel";
 import {
   daysBetweenISO,
@@ -23,6 +24,7 @@ import BackToTopButton from "@/components/BackToTopButton";
 import { getDbSubjectSlug, getSubjectMetadata, getUrlSubjectSlug } from "@/lib/subject-context";
 import { SITE_URL } from "@/lib/site";
 import { examSlug, parseExamSlug } from "@/lib/exam-slug";
+import { isSolutionsOnlyYear, stripVcaaContent } from "@/lib/solutions-only";
 import { VCAA_SITE_DOWN, vcaaHomeHref, workingPdfUrl, VCAA_DOWN_SINCE_LABEL } from "@/lib/vcaa-status";
 import { socialMeta } from "@/lib/social-meta";
 
@@ -113,6 +115,9 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   // read as a doorway. Describe what the page actually holds TODAY; the copy
   // flips on its own once the questions land, on the same URL.
   const questionCount = await prisma.question.count({ where: { examId: exam.id } });
+  // A solutions-only paper (lib/solutions-only.ts) carries our worked solutions
+  // but not VCAA's questions, so it must not claim "Questions" either.
+  const solutionsOnly = isSolutionsOnlyYear(exam.year);
   // Once the sitting date has passed, "When the … is sat" is stale in the SERP.
   const sittingDate = scheduledExamDate(subject, exam.examType)?.date ?? null;
   const isPastSitting =
@@ -120,13 +125,17 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   const title =
     questionCount === 0
       ? `${exam.year} VCAA ${short} ${examLabel} — Date, Structure & Worked Solutions`
-      : `${exam.year} VCAA ${short} ${examLabel} — Questions & Worked Solutions`;
+      : solutionsOnly
+        ? `${exam.year} VCAA ${short} ${examLabel} — Worked Solutions`
+        : `${exam.year} VCAA ${short} ${examLabel} — Questions & Worked Solutions`;
   const description =
     questionCount === 0
       ? isPastSitting
         ? `The ${exam.year} VCAA ${name} ${examLabel} has been sat. What it covered, the topic breakdown from past papers, and free worked solutions as they're published.`
         : `When the ${exam.year} VCAA ${name} ${examLabel} is sat, what it covers, and the topic breakdown from past papers. Worked solutions land here once VCAA publishes the paper. Free.`
-      : `Every question from the ${exam.year} VCAA ${name} ${examLabel}, with full worked solutions. Free.`;
+      : solutionsOnly
+        ? `Step-by-step worked solutions to the ${exam.year} VCAA ${name} ${examLabel}, question by question. Free.`
+        : `Every question from the ${exam.year} VCAA ${name} ${examLabel}, with full worked solutions. Free.`;
   return {
     title,
     description,
@@ -263,19 +272,27 @@ async function ExamBody({ params }: PageProps) {
     ? "Exam 1"
     : "Exam 2";
 
+  // A solutions-only paper must not send VCAA's stem or figure to the client
+  // at all: QuestionGroup is a client component, so anything passed to it is
+  // serialised into the page source even when it is not rendered. Computed out
+  // here because a hoisted function declaration cannot see the null-narrowing.
+  const stripStems = isSolutionsOnlyYear(exam.year);
   function toGroupParts(group: typeof questions) {
-    return group.map((q) => ({
-      id: q.id,
-      questionNumber: q.questionNumber,
-      part: q.part,
-      marks: q.marks,
-      content: q.content,
-      imageUrl: q.imageUrl,
-      difficulty: q.difficulty,
-      solution: q.solution,
-      initialStatus: q.attempts?.[0]?.status ?? null,
-      initialBookmarked: q.attempts?.[0]?.bookmarked ?? false,
-    }));
+    return group.map((q) => {
+      const part = {
+        id: q.id,
+        questionNumber: q.questionNumber,
+        part: q.part,
+        marks: q.marks,
+        content: q.content,
+        imageUrl: q.imageUrl,
+        difficulty: q.difficulty,
+        solution: q.solution,
+        initialStatus: q.attempts?.[0]?.status ?? null,
+        initialBookmarked: q.attempts?.[0]?.bookmarked ?? false,
+      };
+      return stripStems ? stripVcaaContent(part) : part;
+    });
   }
 
   // Sibling papers for lateral internal links: previous/next year of the same
@@ -487,22 +504,34 @@ async function ExamBody({ params }: PageProps) {
         </div>
       </div>
 
-      {/* VCAA Copyright Notice */}
-      <div className="mb-8 rounded-xl border border-gray-200 dark:border-gray-700 bg-gray-50 dark:bg-gray-900 px-4 py-3 text-xs text-gray-500 dark:text-gray-400 leading-relaxed">
-        <span className="font-semibold text-gray-600 dark:text-gray-300">Copyright notice: </span>
-        Exam questions on this page are reproduced from past VCAA {subjectDisplayName} examinations for the purposes of individual study and research under the fair dealing provisions of the{" "}
-        <em>Copyright Act 1968</em> (Cth). This site is not affiliated with, endorsed by or otherwise associated with the Victorian Curriculum and Assessment Authority (VCAA).{" "}
-        © Victorian Curriculum and Assessment Authority. For current and official versions of all VCE examinations, visit{" "}
-        <a
-          href={vcaaHomeHref()}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="underline hover:text-gray-700 dark:hover:text-gray-300"
-        >
-          {VCAA_SITE_DOWN ? "VCAA\'s temporary exams site" : "www.vcaa.vic.edu.au"}
-        </a>
-        .
-      </div>
+      {/* A solutions-only paper (lib/solutions-only.ts) reproduces no VCAA
+          questions, so the standard notice — which says it does — would be
+          false. It gets a prominent prompt to open the official paper instead. */}
+      {isSolutionsOnlyYear(exam.year) ? (
+        <SolutionsOnlyNotice
+          year={exam.year}
+          examLabel={exam.examType === "EXAM_1" ? "Exam 1" : "Exam 2"}
+          subjectDisplayName={subjectDisplayName}
+          paperUrl={workingPdfUrl(exam.pdfUrl)}
+        />
+      ) : (
+        /* VCAA Copyright Notice */
+        <div className="mb-8 rounded-xl border border-gray-200 dark:border-gray-700 bg-gray-50 dark:bg-gray-900 px-4 py-3 text-xs text-gray-500 dark:text-gray-400 leading-relaxed">
+          <span className="font-semibold text-gray-600 dark:text-gray-300">Copyright notice: </span>
+          Exam questions on this page are reproduced from past VCAA {subjectDisplayName} examinations for the purposes of individual study and research under the fair dealing provisions of the{" "}
+          <em>Copyright Act 1968</em> (Cth). This site is not affiliated with, endorsed by or otherwise associated with the Victorian Curriculum and Assessment Authority (VCAA).{" "}
+          © Victorian Curriculum and Assessment Authority. For current and official versions of all VCE examinations, visit{" "}
+          <a
+            href={vcaaHomeHref()}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="underline hover:text-gray-700 dark:hover:text-gray-300"
+          >
+            {VCAA_SITE_DOWN ? "VCAA\'s temporary exams site" : "www.vcaa.vic.edu.au"}
+          </a>
+          .
+        </div>
+      )}
 
       {/* Single-section paper — one list, in question-number order */}
       {!isTwoSection && singleSectionGroups.length > 0 && (
@@ -520,6 +549,7 @@ async function ExamBody({ params }: PageProps) {
               hideBadges
               permalink={questionPermalink(group[0].id)}
               solutionDisplay="inline"
+              solutionsOnly={isSolutionsOnlyYear(exam.year)}
               {...anonProgressProps}
             />
           ))}
@@ -549,6 +579,7 @@ async function ExamBody({ params }: PageProps) {
                 hideBadges
                 permalink={questionPermalink(q.id)}
                 solutionDisplay="inline"
+                solutionsOnly={isSolutionsOnlyYear(exam.year)}
                 {...anonProgressProps}
               />
             ))}
@@ -584,6 +615,7 @@ async function ExamBody({ params }: PageProps) {
                 hideBadges
                 permalink={questionPermalink(group[0].id)}
                 solutionDisplay="inline"
+                solutionsOnly={isSolutionsOnlyYear(exam.year)}
                 {...anonProgressProps}
               />
             ))}

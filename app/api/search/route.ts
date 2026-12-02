@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
+import { NON_PRACTICE_YEARS } from "@/lib/solutions-only";
 import { prisma } from "@/lib/prisma";
 import { Prisma } from "@prisma/client";
 import { rateLimit } from "@/lib/rate-limit";
@@ -59,7 +60,7 @@ export async function GET(req: NextRequest) {
   const contentMatches = await prisma.$queryRaw<{ id: string }[]>`
     SELECT q.id FROM "Question" q
     JOIN "Exam" e ON e.id = q."examId"
-    WHERE e.year != 9999
+    WHERE e.year NOT IN (${Prisma.join([...NON_PRACTICE_YEARS])})
     AND ${contentWhereClause}
   `;
   const contentIds = contentMatches.map((r) => r.id);
@@ -89,7 +90,8 @@ export async function GET(req: NextRequest) {
   }
 
   const where = {
-    exam: { year: { not: 9999 } },
+    // Search results open as practice cards — excludes the 9999 test fixtures AND solutions-only papers (no stem to practise).
+    exam: { year: { notIn: [...NON_PRACTICE_YEARS] } },
     OR: orConditions,
   };
 

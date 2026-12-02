@@ -1,4 +1,5 @@
 import { prisma } from "@/lib/prisma";
+import { NON_PRACTICE_YEARS } from "@/lib/solutions-only";
 
 // ── Types ──────────────────────────────────────────────────────────────
 
@@ -114,7 +115,8 @@ async function fetchGroupKeys(
   const questions = await prisma.question.findMany({
     where: {
       topicId,
-      exam: { year: { not: 9999 } },
+      // Practice surface — excludes the 9999 test fixtures AND solutions-only papers (no stem to practise).
+      exam: { year: { notIn: [...NON_PRACTICE_YEARS] } },
       ...subtopicsWhere,
       ...(difficultyValues.length > 0 && {
         difficulty: { in: difficultyValues as ("EASY" | "MEDIUM" | "HARD")[] },

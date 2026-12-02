@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
+import { NON_PRACTICE_YEARS } from "@/lib/solutions-only";
 import { prisma } from "@/lib/prisma";
 import { requireAuthenticatedUser } from "@/lib/auth";
 import { practiceQuerySchema } from "@/lib/validations";
@@ -43,7 +44,8 @@ export async function GET(req: NextRequest) {
   const topicIds = topics ? topics.split(",").filter(Boolean) : [];
 
   const where = {
-    exam: { year: { not: 9999 } },
+    // Practice surface — excludes the 9999 test fixtures AND solutions-only papers (no stem to practise).
+    exam: { year: { notIn: [...NON_PRACTICE_YEARS] } },
     ...(topicIds.length > 0 && { topicId: { in: topicIds } }),
     ...(difficulty && difficulty !== "ALL" && { difficulty: difficulty as "EASY" | "MEDIUM" | "HARD" }),
   };

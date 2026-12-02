@@ -11,10 +11,13 @@ import JsonLd from "@/components/JsonLd";
 import SignupNudge from "@/components/SignupNudge";
 import { isAdminRole } from "@/lib/utils";
 import { canAccessTopic } from "@/lib/subscription";
+import { workingPdfUrl } from "@/lib/vcaa-status";
 import { getDbSubjectSlug, getSubjectMetadata, getUrlSubjectSlug } from "@/lib/subject-context";
 import { questionBackLink } from "@/lib/question-back-link";
 import { SITE_URL } from "@/lib/site";
 import { sectionSuffix } from "@/lib/exam-structure";
+import { isSolutionsOnlyYear, stripVcaaContent } from "@/lib/solutions-only";
+import SolutionsOnlyNotice from "@/components/SolutionsOnlyNotice";
 import { examSlug } from "@/lib/exam-slug";
 import { socialMeta } from "@/lib/social-meta";
 
@@ -120,7 +123,7 @@ const questionSelect = (userId?: string) => ({
   imageUrl: true,
   difficulty: true,
   examId: true,
-  exam: { select: { year: true, examType: true } },
+  exam: { select: { year: true, examType: true, pdfUrl: true } },
   topic: { select: { name: true, slug: true } },
   subject: { select: { slug: true } },
   subtopics: { select: { name: true } },
@@ -206,19 +209,27 @@ export default async function QuestionPage({ params, searchParams }: PageProps) 
 
   const subjectShort = getSubjectMetadata(subjectSlug)?.shortName ?? "Methods";
 
+  // A solutions-only paper must not send VCAA's stem or figure to the client
+  // at all: QuestionGroup is a client component, so anything passed to it is
+  // serialised into the page source even when it is not rendered. Computed out
+  // here because a hoisted function declaration cannot see the null-narrowing.
+  const stripStems = isSolutionsOnlyYear(question.exam.year);
   function toGroupParts(qs: typeof parts) {
-    return qs.map((q) => ({
-      id: q.id,
-      questionNumber: q.questionNumber,
-      part: q.part,
-      marks: q.marks,
-      content: q.content,
-      imageUrl: q.imageUrl,
-      difficulty: q.difficulty,
-      solution: q.solution,
-      initialStatus: q.attempts?.[0]?.status ?? null,
-      initialBookmarked: q.attempts?.[0]?.bookmarked ?? false,
-    }));
+    return qs.map((q) => {
+      const part = {
+        id: q.id,
+        questionNumber: q.questionNumber,
+        part: q.part,
+        marks: q.marks,
+        content: q.content,
+        imageUrl: q.imageUrl,
+        difficulty: q.difficulty,
+        solution: q.solution,
+        initialStatus: q.attempts?.[0]?.status ?? null,
+        initialBookmarked: q.attempts?.[0]?.bookmarked ?? false,
+      };
+      return stripStems ? stripVcaaContent(part) : part;
+    });
   }
 
   // Self-marking and bookmarking are paid-only. Admins and active subscribers
@@ -330,6 +341,15 @@ export default async function QuestionPage({ params, searchParams }: PageProps) 
         {question.subtopics.length > 0 && ` · ${question.subtopics.map((s) => s.name).join(", ")}`}
       </p>
 
+      {isSolutionsOnlyYear(question.exam.year) && (
+        <SolutionsOnlyNotice
+          year={question.exam.year}
+          examLabel={examLabel}
+          subjectDisplayName={subjectName}
+          paperUrl={workingPdfUrl(question.exam.pdfUrl)}
+        />
+      )}
+
       <QuestionGroup
         year={question.exam.year}
         examType={question.exam.examType}
@@ -339,6 +359,7 @@ export default async function QuestionPage({ params, searchParams }: PageProps) 
         parts={toGroupParts(parts)}
         canTrackProgress={canTrackProgress}
         solutionDisplay="inline"
+        solutionsOnly={isSolutionsOnlyYear(question.exam.year)}
         lockedCtaHref={
           user
             ? "/pricing"

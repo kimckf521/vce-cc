@@ -70,6 +70,19 @@ interface QuestionGroupProps {
    * (hidden until "Show solution" is clicked) is identical either way.
    */
   solutionDisplay?: "modal" | "inline";
+  /**
+   * Render the worked solution WITHOUT the question it answers: no stem, no
+   * shared preamble, no MCQ options, no figure. Used for papers in their VCAA
+   * release window (see lib/solutions-only.ts), where the founder's copyright
+   * posture is to publish ATAR Hero's own solutions keyed by question number and
+   * never reproduce VCAA's wording. The stem is OMITTED rather than paraphrased —
+   * paraphrase would breach the exact-wording fidelity standard.
+   *
+   * The solution is always visible (there is nothing else on the card to read
+   * first) and always server-rendered, and the marks, part labels and self-mark
+   * buttons stay, so a student can check their own paper against it.
+   */
+  solutionsOnly?: boolean;
   /** Exam mode: hide instant MCQ feedback, hide status buttons */
   examMode?: boolean;
   /** Reveal correct/incorrect answers (after exam submit) */
@@ -323,7 +336,10 @@ const FREQ_LABEL: Record<"rare" | "normal" | "often", string> = {
   often: "Every year",
 };
 
-export default function QuestionGroup({ year, examType, sectionLabel, questionIndex, frequency, topic, subtopics, calculatorAllowed, parts, showSolutionButton = true, examMode, revealAnswers, onMcqSelect, isAdmin, disableServerRefresh, hideBadges, hideTopicBadge, canTrackProgress = true, permalink, lockedCtaHref, lockedTitle, solutionDisplay = "modal" }: QuestionGroupProps) {
+export default function QuestionGroup({ year, examType, sectionLabel, questionIndex, frequency, topic, subtopics, calculatorAllowed, parts, showSolutionButton = true, examMode, revealAnswers, onMcqSelect, isAdmin, disableServerRefresh, hideBadges, hideTopicBadge, canTrackProgress = true, permalink, lockedCtaHref, lockedTitle, solutionDisplay: requestedSolutionDisplay = "modal", solutionsOnly = false }: QuestionGroupProps) {
+  // A solutions-only card has nothing but the solution, so a modal behind a
+  // button would hide the entire card. Force the always-mounted inline block.
+  const solutionDisplay = solutionsOnly ? "inline" : requestedSolutionDisplay;
   const router = useRouter();
   const [showSolution, setShowSolution] = useState(false);
   const [statuses, setStatuses] = useState<Record<string, AttemptStatus>>(
@@ -738,14 +754,17 @@ export default function QuestionGroup({ year, examType, sectionLabel, questionIn
         </div>
       </div>
 
-      {/* Shared preamble (above all parts) */}
-      {preamble && (
+      {/* Shared preamble (above all parts) — VCAA stem text, so never on a
+          solutions-only card. */}
+      {preamble && !solutionsOnly && (
         <div className="px-5 lg:px-7 pb-2">
           <PartContent content={preamble} imageUrl={parts[0].imageUrl} />
         </div>
       )}
 
-      {/* Question body — all parts */}
+      {/* Question body — all parts. On a single-part solutions-only card there
+          is no part row and no stem, so the block would be empty padding. */}
+      {!(solutionsOnly && !hasParts) && (
       <div className="px-5 lg:px-7 pb-4 lg:pb-6 space-y-4 lg:space-y-5">
         {renderedParts.map((p, i) => (
           <div key={p.id}>
@@ -798,8 +817,10 @@ export default function QuestionGroup({ year, examType, sectionLabel, questionIn
               </div>
             )}
 
-            {/* Part content — interactive for MCQ, standard otherwise */}
+            {/* Part content — interactive for MCQ, standard otherwise. Absent
+                on a solutions-only card: the stem and MCQ options are VCAA text. */}
             {(() => {
+              if (solutionsOnly) return null;
               const mcqParsed = parseMCQContent(p.content);
               if (mcqParsed) {
                 return (
@@ -837,6 +858,7 @@ export default function QuestionGroup({ year, examType, sectionLabel, questionIn
           </div>
         ))}
       </div>
+      )}
 
       {/* Save error message — a 403 (paid-topic save) carries an upgrade link. */}
       {saveError && (
@@ -856,7 +878,7 @@ export default function QuestionGroup({ year, examType, sectionLabel, questionIn
       {/* Single solution button at the bottom. In "inline" mode this toggles
           the always-mounted block below rather than opening the modal, so
           the label flips to "Hide solution" once revealed. */}
-      {hasSolution && showSolutionButton && (
+      {hasSolution && showSolutionButton && !solutionsOnly && (
         <div className="px-5 lg:px-7 pb-5 lg:pb-6 pt-1 border-t border-gray-50 dark:border-gray-800">
           <button
             onClick={() =>
@@ -877,7 +899,7 @@ export default function QuestionGroup({ year, examType, sectionLabel, questionIn
            identical to a modal reveal for real visitors: hidden until they
            click "Show solution" above. */
         hasSolution && (
-          <div className={cn("px-5 lg:px-7 pb-5 lg:pb-6", !showSolution && "hidden")}>
+          <div className={cn("px-5 lg:px-7 pb-5 lg:pb-6", !showSolution && !solutionsOnly && "hidden")}>
             <SolutionContent solutions={combinedSolutions} />
           </div>
         )
