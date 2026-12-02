@@ -100,10 +100,10 @@ export default async function MathematicsAreaPage({ params }: PageProps) {
           Why study with ATAR Hero?
         </h2>
         <p className="text-gray-500 dark:text-gray-400">
-          Every question on ATAR Hero is from a real VCAA exam. No look-alikes,
-          no recycled textbook problems — just the actual papers, organised by
-          topic and subtopic, with step-by-step worked solutions that explain
-          the why behind every answer.
+          Every past paper on ATAR Hero is a real VCAA exam — the actual papers,
+          organised by topic and subtopic, with step-by-step worked solutions
+          that explain the why behind every answer. Our topic drills add
+          original questions we write to the same standard.
         </p>
         <p className="text-gray-500 dark:text-gray-400">
           One subscription ($9.99/month AUD) unlocks all four maths subjects.

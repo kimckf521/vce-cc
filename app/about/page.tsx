@@ -7,9 +7,9 @@ import { SITE_URL, ORGANIZATION_ID, WEBSITE_ID } from "@/lib/site";
 import { socialMeta } from "@/lib/social-meta";
 
 export const metadata: Metadata = {
-  title: "About",
+  title: { absolute: "About ATAR Hero — VCE Maths Revision for Year 12" },
   description:
-    "ATAR Hero is the Year 12 maths revision platform built by VCE specialists who sat the exams themselves. Real VCAA past exams, worked solutions and practice across all 4 VCE maths subjects — Methods, Specialist, Foundation and General.",
+    "ATAR Hero is an independent VCE maths revision site: VCAA past exams, step-by-step worked solutions and timed practice for all four VCE maths subjects.",
   alternates: { canonical: "/about" },
   ...socialMeta({
     title: "About ATAR Hero — Built by VCE specialists, for Year 12",
@@ -140,7 +140,7 @@ export default function AboutPage() {
               <strong className="text-gray-900 dark:text-gray-100">
                 ATAR Hero is the thing we wished existed.
               </strong>{" "}
-              Every VCAA past exam from 2016 onwards across all four VCE maths subjects.
+              Every VCAA past exam from 2016 onwards for Methods, Specialist and General, and every Foundation paper since 2023.
               Step-by-step worked solutions for every question. Timed practice that
               mirrors the real exam format. Progress tracking that tells you where your
               gaps actually are. One subscription, no upsells, built for the student

@@ -4,11 +4,20 @@ import ContactForm from "@/components/ContactForm";
 import HomeCountdownStrip from "@/components/HomeCountdownStrip";
 import MarketingNav from "@/components/MarketingNav";
 import MarketingFooter from "@/components/MarketingFooter";
+import JsonLd from "@/components/JsonLd";
+import { COURSE_JSONLD } from "@/lib/structured-data";
 import { createClient } from "@/lib/supabase/server";
 import { cn } from "@/lib/utils";
 import type { Metadata } from "next";
 
-export const metadata: Metadata = { alternates: { canonical: "/" } };
+// The layout's default title ("From Zero to Hero in VCE") names no subject;
+// the homepage gets a keyword title. `absolute` skips the "| ATAR Hero" template.
+export const metadata: Metadata = {
+  title: { absolute: "ATAR Hero — VCE Maths Past Exams & Worked Solutions" },
+  description:
+    "Practise VCAA past-exam questions by topic with step-by-step worked solutions and timed Exam 1 and 2 practice. Methods, Specialist, General and Foundation.",
+  alternates: { canonical: "/" },
+};
 
 // Freshness cap for the exam-countdown strip's server-rendered day count.
 // Supabase cookie auth makes this page dynamic per-request today, but if it
@@ -29,7 +38,7 @@ const features = [
     icon: FileText,
     title: "Real VCAA past exams",
     description:
-      "Every VCAA Exam 1 and Exam 2 from 2016 onwards across all 4 maths subjects — actual questions, not lookalikes.",
+      "Every VCAA Exam 1 and Exam 2 from 2016 onwards for Methods, Specialist and General, and from 2023 for Foundation — actual questions, not lookalikes.",
     iconBg: "bg-brand-100 dark:bg-brand-900/60",
     iconColor: "text-brand-600 dark:text-brand-400",
   },
@@ -173,6 +182,7 @@ export default async function HomePage() {
   const { data: { user } } = await supabase.auth.getUser();
   return (
     <div className="min-h-screen bg-white dark:bg-gray-900">
+      <JsonLd data={COURSE_JSONLD} />
       <MarketingNav />
 
       {/* Hero */}
@@ -470,7 +480,7 @@ export default async function HomePage() {
               Real exams. Real solutions. Checked.
             </h2>
             <p className="text-base lg:text-lg text-gray-500 dark:text-gray-400 max-w-2xl mx-auto leading-relaxed">
-              No made-up questions, no skipped steps. Here&apos;s why you can trust what you practise.
+              Real past papers, no skipped steps. Here&apos;s why you can trust what you practise.
             </p>
           </div>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-5 lg:gap-6">
@@ -482,7 +492,7 @@ export default async function HomePage() {
                 Real VCAA past exams
               </h3>
               <p className="text-sm lg:text-base text-gray-500 dark:text-gray-400 leading-relaxed">
-                Every VCAA Exam 1 and Exam 2 from 2016 onwards, across all 4 maths subjects — the real papers, not imitations.
+                Every VCAA Exam 1 and Exam 2 from 2016 onwards for Methods, Specialist and General, and every Foundation paper since it began in 2023 — the real papers, not imitations.
               </p>
             </div>
             <div className="rounded-2xl border border-gray-100 dark:border-gray-800 bg-gray-50 dark:bg-gray-800/50 p-6 lg:p-7">

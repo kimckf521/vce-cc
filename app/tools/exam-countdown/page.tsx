@@ -24,10 +24,11 @@ import { VCAA_SITE_DOWN, vcaaHomeHref } from "@/lib/vcaa-status";
 
 export const revalidate = 3600;
 
-const PAGE_TITLE =
-  "VCE Maths Exam Countdown 2026 — Methods, Specialist, General & Foundation";
+// Year-free on purpose: the 2026 exams are over, and the title should not go
+// stale each November. ~55 chars with the "| ATAR Hero" template suffix.
+const PAGE_TITLE = "VCE Maths Exam Countdown & Official Dates";
 const PAGE_DESCRIPTION =
-  "Live countdown to every 2026 VCE maths exam — Mathematical Methods, Specialist, General and Foundation. Official VCAA dates and sitting times, days remaining, and a free embeddable widget for school and study sites.";
+  "Live countdown to the VCE maths exams: Methods, Specialist, General and Foundation. Official VCAA dates and sitting times, plus a free embeddable widget.";
 
 export const metadata: Metadata = {
   title: PAGE_TITLE,
@@ -145,10 +146,12 @@ export default function ExamCountdownPage() {
   };
 
   // Embed snippets carry the canonical origin so copied code works anywhere.
+  // The credit line sits OUTSIDE the iframe: the link inside the frame lives on
+  // our own noindex embed page, so it earns nothing for the host page's link.
   const embedSnippets: EmbedSnippet[] = SUBJECTS.map((s) => ({
     slug: s.urlSlug,
     shortName: s.shortName,
-    code: `<iframe src="${SITE_URL}/tools/exam-countdown/embed?subject=${s.urlSlug}" width="600" height="180" style="border:0;max-width:100%;" loading="lazy" title="VCE ${s.shortName} exam countdown — ATAR Hero"></iframe>`,
+    code: `<iframe src="${SITE_URL}/tools/exam-countdown/embed?subject=${s.urlSlug}" width="600" height="180" style="border:0;max-width:100%;" loading="lazy" title="VCE ${s.shortName} exam countdown — ATAR Hero"></iframe>\n<p style="margin:4px 0 0;font-size:13px;"><a href="${SITE_URL}/tools/exam-countdown">VCE ${s.shortName} exam countdown</a> by ATAR Hero</p>`,
   }));
 
   return (

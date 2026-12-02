@@ -8,9 +8,9 @@ import { SITE_URL, ORGANIZATION_ID } from "@/lib/site";
 import { socialMeta } from "@/lib/social-meta";
 
 export const metadata: Metadata = {
-  title: "VCE General Mathematics — Past exams, worked solutions & practice",
+  title: "VCE General Maths: Past Exams & Revision",
   description:
-    "Master VCE General Mathematics with every VCAA past exam from 2016 onwards, step-by-step worked solutions and timed practice. The underrated maths that scales well for ATAR.",
+    "VCAA General Mathematics past exams from 2016 with step-by-step worked solutions, topic drills and timed practice. For Victorian Year 12 students.",
   alternates: { canonical: "/general" },
   ...socialMeta({
     title: "VCE General Mathematics | ATAR Hero",
@@ -189,6 +189,9 @@ export default function GeneralLandingPage() {
               <Link
                 key={t.slug}
                 href={`/vce/general/topics/${t.slug}`}
+                // Topic pages are gated and robots-disallowed; don't pass link
+                // equity into a login redirect (SEO audit 2026-12-03, T2).
+                rel="nofollow"
                 className="group rounded-2xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-900 p-6 hover:border-brand-300 dark:hover:border-brand-600 hover:shadow-md transition-all"
               >
                 <h3 className="text-lg lg:text-xl font-bold text-gray-900 dark:text-gray-100 mb-2 group-hover:text-brand-600 dark:group-hover:text-brand-400 transition-colors">

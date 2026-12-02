@@ -1,7 +1,18 @@
-import { type NextRequest } from "next/server";
+import { NextResponse, type NextRequest } from "next/server";
 import { updateSession } from "@/lib/supabase/middleware";
 
 export async function middleware(request: NextRequest) {
+  // Every page path on the site is lowercase (slugs, cuids, uuids), so a path
+  // with capitals is a mistyped or hand-written link. 308 it to the lowercase
+  // URL instead of letting it fall through to the login redirect or a 404.
+  // The matcher entry at the bottom only sends such paths here; API routes,
+  // Next internals and files (anything with a dot) are excluded there.
+  const { pathname } = request.nextUrl;
+  if (/[A-Z]/.test(pathname)) {
+    const url = request.nextUrl.clone();
+    url.pathname = pathname.toLowerCase();
+    return NextResponse.redirect(url, 308);
+  }
   return await updateSession(request);
 }
 
@@ -36,5 +47,8 @@ export const config = {
     "/referrals/:path*",
     "/login",
     "/signup",
+    // Any page path containing a capital letter (see the redirect above).
+    // Excludes /api, /_next and anything with a dot (static files).
+    "/((?!api/|_next/)[^.]*[A-Z][^.]*)",
   ],
 };

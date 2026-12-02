@@ -122,12 +122,15 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   const sittingDate = scheduledExamDate(subject, exam.examType)?.date ?? null;
   const isPastSitting =
     exam.year >= 2026 && !!sittingDate && daysBetweenISO(melbourneTodayISO(), sittingDate) < 0;
+  // Kept under ~60 chars including the "| ATAR Hero" template suffix. With no
+  // questions yet the page holds a topic breakdown, not solutions, so the
+  // title says solutions are coming rather than promising them.
   const title =
     questionCount === 0
-      ? `${exam.year} VCAA ${short} ${examLabel} — Date, Structure & Worked Solutions`
-      : solutionsOnly
-        ? `${exam.year} VCAA ${short} ${examLabel} — Worked Solutions`
-        : `${exam.year} VCAA ${short} ${examLabel} — Questions & Worked Solutions`;
+      ? isPastSitting
+        ? `${exam.year} VCAA ${short} ${examLabel} — Solutions Coming`
+        : `${exam.year} VCAA ${short} ${examLabel} — Date & Topic Breakdown`
+      : `${exam.year} VCAA ${short} ${examLabel} — Worked Solutions`;
   const description =
     questionCount === 0
       ? isPastSitting

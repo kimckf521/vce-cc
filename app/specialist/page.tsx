@@ -8,9 +8,9 @@ import { SITE_URL, ORGANIZATION_ID } from "@/lib/site";
 import { socialMeta } from "@/lib/social-meta";
 
 export const metadata: Metadata = {
-  title: "VCE Specialist Mathematics — Past exams, worked solutions & practice",
+  title: "VCE Specialist Revision: Past Exams & Practice",
   description:
-    "Master VCE Specialist Mathematics with every VCAA past exam from 2016 onwards, worked solutions for every question and timed practice. Built for ATAR-chasing Year 12 students taking Specialist alongside Methods.",
+    "VCAA Specialist Mathematics past exams from 2016 with step-by-step worked solutions, topic drills and timed practice. For Victorian Year 12 students.",
   alternates: { canonical: "/specialist" },
   ...socialMeta({
     title: "VCE Specialist Mathematics | ATAR Hero",
@@ -188,6 +188,9 @@ export default function SpecialistLandingPage() {
               <Link
                 key={t.slug}
                 href={`/vce/specialist/topics/${t.slug}`}
+                // Topic pages are gated and robots-disallowed; don't pass link
+                // equity into a login redirect (SEO audit 2026-12-03, T2).
+                rel="nofollow"
                 className="group rounded-2xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-900 p-6 hover:border-brand-300 dark:hover:border-brand-600 hover:shadow-md transition-all"
               >
                 <h3 className="text-lg lg:text-xl font-bold text-gray-900 dark:text-gray-100 mb-2 group-hover:text-brand-600 dark:group-hover:text-brand-400 transition-colors">

@@ -16,9 +16,9 @@ import { VCAA_SITE_DOWN, vcaaHomeHref } from "@/lib/vcaa-status";
  */
 
 export const metadata: Metadata = {
-  title: "VCE Study Score Calculator — Methods, Specialist, General & Foundation",
+  title: "VCE Maths Study Score Calculator (All 4 Subjects)",
   description:
-    "Free VCE study score calculator for the four VCE maths subjects. Enter your SAC and exam percentages and we estimate your study score, likely range and state percentile from published VCAA grade distributions (2023–2025).",
+    "Free VCE maths study score calculator. Enter your SAC and exam percentages to estimate your study score and percentile from published VCAA data (2023–2025).",
   keywords: [
     "VCE study score calculator",
     "study score calculator maths",

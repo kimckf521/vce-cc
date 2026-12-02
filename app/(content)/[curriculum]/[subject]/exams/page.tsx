@@ -38,10 +38,16 @@ function upcomingNoteFor(
 
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
   const { curriculum, subject } = await params;
-  const name = getSubjectMetadata(subject)?.displayName ?? "VCE Mathematics";
+  const meta = getSubjectMetadata(subject);
+  const name = meta?.displayName ?? "VCE Mathematics";
   const canonical = `${SITE_URL}/${curriculum}/${subject}/exams`;
-  const title = `${name} Past Exam Papers & Worked Solutions`;
-  const description = `Every VCAA ${name} past exam, free — practise by year with full worked solutions for every question.`;
+  // Short subject name keeps the title under ~60 chars with the
+  // "| ATAR Hero" template suffix (the full name ran to 70+).
+  const short = meta?.shortName ?? "Maths";
+  const shortLabel = short === "General" || short === "Foundation" ? `${short} Maths` : short;
+  const since = subject === "foundation" ? "2023" : "2016";
+  const title = `VCE ${shortLabel} Past Papers & Worked Solutions`;
+  const description = `Every VCAA ${name.replace(/^VCE /, "")} past exam since ${since}, free. Practise year by year with step-by-step worked solutions${subject === "foundation" ? "" : " for Exam 1 and Exam 2"}.`;
   return {
     title,
     description,
@@ -309,7 +315,7 @@ export default async function ExamsPage({ params }: PageProps) {
   return (
     <div>
       <JsonLd data={jsonLd} />
-      <h1 className="text-2xl lg:text-3xl font-bold text-gray-900 dark:text-gray-100 mb-2">Past papers</h1>
+      <h1 className="text-2xl lg:text-3xl font-bold text-gray-900 dark:text-gray-100 mb-2">{subjectDisplayName} past papers</h1>
       <p className="text-gray-500 dark:text-gray-400 lg:text-base mb-6">
         Every VCAA {subjectDisplayName} exam, with questions and solutions.
       </p>

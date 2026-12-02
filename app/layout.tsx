@@ -92,16 +92,13 @@ export const metadata: Metadata = {
       "All 4 VCE maths subjects. VCAA past exams, worked solutions and timed practice for Year 12. From zero to hero.",
     images: ["/og-image.png"],
   },
+  // Preview directives only. index/follow are the default, and stating them
+  // here leaked into the 404 page next to Next's own `noindex` (two
+  // conflicting robots tags). Pages that must not be indexed set their own.
   robots: {
-    index: true,
-    follow: true,
-    googleBot: {
-      index: true,
-      follow: true,
-      "max-image-preview": "large",
-      "max-snippet": -1,
-      "max-video-preview": -1,
-    },
+    "max-image-preview": "large",
+    "max-snippet": -1,
+    "max-video-preview": -1,
   },
   category: "education",
 };
@@ -114,13 +111,21 @@ const jsonLd = {
       "@id": `${SITE_URL}/#organization`,
       name: SITE_NAME,
       url: SITE_URL,
-      logo: `${SITE_URL}/og-image.png`,
+      // The square brand mark, not the 1200x630 social card.
+      logo: `${SITE_URL}/logo-light.png`,
       description:
         "ATAR Hero — go from zero to hero in VCE. VCE Maths revision platform covering Methods, Specialist, Foundation and General, with VCAA past exam questions, worked solutions and practice exams for Year 12 students in Victoria, Australia.",
       areaServed: { "@type": "Country", name: "Australia" },
       audience: {
         "@type": "EducationalAudience",
         educationalRole: "student",
+      },
+      contactPoint: {
+        "@type": "ContactPoint",
+        contactType: "customer support",
+        email: "support@atarhero.com.au",
+        areaServed: "AU",
+        availableLanguage: "en-AU",
       },
     },
     {
@@ -132,135 +137,6 @@ const jsonLd = {
         "ATAR Hero — past VCAA exams across all 4 VCE maths subjects, worked solutions and timed practice for Year 12 students in Victoria. From zero to hero.",
       publisher: { "@id": `${SITE_URL}/#organization` },
       inLanguage: "en-AU",
-    },
-    {
-      "@type": "Course",
-      "@id": `${SITE_URL}/#course`,
-      name: "VCE Maths Revision",
-      description:
-        "Year 12 VCE maths preparation across Mathematical Methods, Specialist Mathematics, Foundation Mathematics and General Mathematics — with VCAA past exam questions, step-by-step worked solutions and timed practice exams.",
-      provider: { "@id": `${SITE_URL}/#organization` },
-      educationalLevel: "Senior Secondary School",
-      inLanguage: "en-AU",
-      audience: {
-        "@type": "EducationalAudience",
-        educationalRole: "student",
-      },
-      offers: [
-        {
-          "@type": "Offer",
-          name: "Free",
-          category: "Free",
-          price: "0",
-          priceCurrency: "AUD",
-          availability: "https://schema.org/InStock",
-        },
-        {
-          "@type": "Offer",
-          name: "VCE Maths",
-          category: "Subscription",
-          price: "9.99",
-          priceCurrency: "AUD",
-          availability: "https://schema.org/InStock",
-        },
-      ],
-      hasCourseInstance: {
-        "@type": "CourseInstance",
-        courseMode: "online",
-        inLanguage: "en-AU",
-        courseWorkload: "PT100H",
-      },
-      hasPart: [
-        { "@id": `${SITE_URL}/#course-methods` },
-        { "@id": `${SITE_URL}/#course-specialist` },
-        { "@id": `${SITE_URL}/#course-general` },
-        { "@id": `${SITE_URL}/#course-foundation` },
-      ],
-    },
-    {
-      "@type": "Course",
-      "@id": `${SITE_URL}/#course-methods`,
-      name: "VCE Mathematical Methods",
-      alternateName: "VCE Methods",
-      description:
-        "VCE Mathematical Methods revision: functions, calculus, algebra, probability and statistics. Real VCAA past exam questions, step-by-step worked solutions and timed practice exams for Year 12 students.",
-      provider: { "@id": `${SITE_URL}/#organization` },
-      educationalLevel: "Senior Secondary School",
-      inLanguage: "en-AU",
-      isPartOf: { "@id": `${SITE_URL}/#course` },
-      url: `${SITE_URL}/methods`,
-      audience: {
-        "@type": "EducationalAudience",
-        educationalRole: "student",
-      },
-      hasCourseInstance: {
-        "@type": "CourseInstance",
-        courseMode: "online",
-        inLanguage: "en-AU",
-      },
-    },
-    {
-      "@type": "Course",
-      "@id": `${SITE_URL}/#course-specialist`,
-      name: "VCE Specialist Mathematics",
-      description:
-        "VCE Specialist Mathematics revision: complex numbers, vectors, differential equations, mechanics and discrete maths. Real VCAA past exam questions, worked solutions and timed practice for Year 12.",
-      provider: { "@id": `${SITE_URL}/#organization` },
-      educationalLevel: "Senior Secondary School",
-      inLanguage: "en-AU",
-      isPartOf: { "@id": `${SITE_URL}/#course` },
-      url: `${SITE_URL}/specialist`,
-      audience: {
-        "@type": "EducationalAudience",
-        educationalRole: "student",
-      },
-      hasCourseInstance: {
-        "@type": "CourseInstance",
-        courseMode: "online",
-        inLanguage: "en-AU",
-      },
-    },
-    {
-      "@type": "Course",
-      "@id": `${SITE_URL}/#course-general`,
-      name: "VCE General Mathematics",
-      description:
-        "VCE General Mathematics revision: applied maths across financial, statistical, geometric and algebraic contexts. Real VCAA past exam questions, worked solutions and timed practice for Year 12.",
-      provider: { "@id": `${SITE_URL}/#organization` },
-      educationalLevel: "Senior Secondary School",
-      inLanguage: "en-AU",
-      isPartOf: { "@id": `${SITE_URL}/#course` },
-      url: `${SITE_URL}/general`,
-      audience: {
-        "@type": "EducationalAudience",
-        educationalRole: "student",
-      },
-      hasCourseInstance: {
-        "@type": "CourseInstance",
-        courseMode: "online",
-        inLanguage: "en-AU",
-      },
-    },
-    {
-      "@type": "Course",
-      "@id": `${SITE_URL}/#course-foundation`,
-      name: "VCE Foundation Mathematics",
-      description:
-        "VCE Foundation Mathematics revision: real-world maths for everyday life — financial maths, measurement, statistics and algebra. Worked solutions and timed practice for Year 12 students.",
-      provider: { "@id": `${SITE_URL}/#organization` },
-      educationalLevel: "Senior Secondary School",
-      inLanguage: "en-AU",
-      isPartOf: { "@id": `${SITE_URL}/#course` },
-      url: `${SITE_URL}/foundation`,
-      audience: {
-        "@type": "EducationalAudience",
-        educationalRole: "student",
-      },
-      hasCourseInstance: {
-        "@type": "CourseInstance",
-        courseMode: "online",
-        inLanguage: "en-AU",
-      },
     },
   ],
 };
@@ -289,7 +165,9 @@ export default function RootLayout({
             __html: `(function(){try{var t=localStorage.getItem("theme");if(t==="dark"||(t!=="light"&&matchMedia("(prefers-color-scheme:dark)").matches))document.documentElement.classList.add("dark")}catch(e){}})()`,
           }}
         />
-        {/* Structured data: EducationalOrganization + WebSite */}
+        {/* Structured data: EducationalOrganization + WebSite. The Course graph
+            lives on the homepage only (lib/structured-data.ts): a worked
+            solution or question page is not a course. */}
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}

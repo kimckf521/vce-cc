@@ -8,9 +8,9 @@ import { SITE_URL, ORGANIZATION_ID } from "@/lib/site";
 import { socialMeta } from "@/lib/social-meta";
 
 export const metadata: Metadata = {
-  title: "VCE Foundation Mathematics — Past exams, worked solutions & practice",
+  title: "VCE Foundation Maths: Past Exams & Revision",
   description:
-    "Master VCE Foundation Mathematics with every available VCAA past exam, step-by-step worked solutions and timed practice. Real-world maths for everyday life. New for 2023 — and growing fast.",
+    "VCAA Foundation Mathematics past exams since 2023 with step-by-step worked solutions, topic drills and timed practice. For Victorian Year 11 and 12 students.",
   alternates: { canonical: "/foundation" },
   ...socialMeta({
     title: "VCE Foundation Mathematics | ATAR Hero",
@@ -188,6 +188,9 @@ export default function FoundationLandingPage() {
               <Link
                 key={t.slug}
                 href={`/vce/foundation/topics/${t.slug}`}
+                // Topic pages are gated and robots-disallowed; don't pass link
+                // equity into a login redirect (SEO audit 2026-12-03, T2).
+                rel="nofollow"
                 className="group rounded-2xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-900 p-6 hover:border-brand-300 dark:hover:border-brand-600 hover:shadow-md transition-all"
               >
                 <h3 className="text-lg lg:text-xl font-bold text-gray-900 dark:text-gray-100 mb-2 group-hover:text-brand-600 dark:group-hover:text-brand-400 transition-colors">

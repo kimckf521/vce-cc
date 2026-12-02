@@ -10,9 +10,9 @@ import { SITE_URL } from "@/lib/site";
 import { socialMeta } from "@/lib/social-meta";
 
 export const metadata: Metadata = {
-  title: "Pricing — Free & VCE Maths Plans",
+  title: "Pricing — Free Plan & VCE Maths $9.99/month",
   description:
-    "Free includes one preview topic per subject and every VCAA past paper. VCE Maths ($9.99/month AUD) unlocks all four VCE maths subjects — Methods, Specialist, Foundation and General — with Exam 2 simulations and full progress tracking.",
+    "Start free: every VCAA past paper plus a preview topic in each maths subject. VCE Maths is $9.99/month AUD for all four subjects. Cancel anytime.",
   alternates: { canonical: "/pricing" },
   ...socialMeta({
     title: "ATAR Hero Pricing — Free & VCE Maths Plans",
@@ -47,7 +47,7 @@ const plans: Plan[] = [
     features: [
       "One free preview topic in each of the 4 maths subjects",
       "Mark and bookmark questions in your free preview topic",
-      "Every VCAA past paper from 2016 — Methods, Specialist, Foundation, General",
+      "Every VCAA past paper — Methods, Specialist and General from 2016, Foundation from 2023",
       "Timed Exam 1 practice — unlimited",
       "Works on phone, tablet and laptop",
       "Dark mode",
@@ -78,7 +78,7 @@ const plans: Plan[] = [
 const faqs = [
   {
     q: "What's included in the free plan?",
-    a: "Free gets you one preview topic in each of the 4 VCE maths subjects, every VCAA past paper from 2016 onwards with worked solutions, and unlimited timed Exam 1 practice. You can also mark and bookmark questions in your free preview topic. VCE Maths unlocks every topic in all 4 subjects, Exam 2 practice modes, marking and bookmarking on every topic, and your performance history.",
+    a: "Free gets you one preview topic in each of the 4 VCE maths subjects, every VCAA past paper (from 2016; Foundation from 2023) with worked solutions, and unlimited timed Exam 1 practice. You can also mark and bookmark questions in your free preview topic. VCE Maths unlocks every topic in all 4 subjects, Exam 2 practice modes, marking and bookmarking on every topic, and your performance history.",
   },
   {
     q: "Which subjects does VCE Maths cover?",
@@ -199,7 +199,7 @@ export default async function PricingPage() {
                   <div className="absolute -top-3 left-1/2 -translate-x-1/2">
                     <span className="inline-flex items-center gap-1.5 rounded-full bg-brand-600 px-3 py-1 text-xs font-semibold text-white shadow-sm">
                       <Sparkles className="h-3 w-3" />
-                      Most popular
+                      All 4 subjects
                     </span>
                   </div>
                 )}
