@@ -1,5 +1,6 @@
 import { NextResponse, type NextRequest } from "next/server";
 import { updateSession } from "@/lib/supabase/middleware";
+import { isKnownSubject } from "@/lib/subject-context";
 
 export async function middleware(request: NextRequest) {
   // Every page path on the site is lowercase (slugs, cuids, uuids), so a path
@@ -12,6 +13,15 @@ export async function middleware(request: NextRequest) {
     const url = request.nextUrl.clone();
     url.pathname = pathname.toLowerCase();
     return NextResponse.redirect(url, 308);
+  }
+  // /vce/<typo> would otherwise reach (app)/layout.tsx, whose logged-out
+  // redirect to /login runs before [subject]/layout.tsx can notFound() it, so
+  // a mistyped subject answered 307 -> /login. Answer 404 here instead, by
+  // rewriting to a path no route serves (the URL in the address bar stays).
+  // The "/vce/:path*" matcher entry is what sends bare two-segment paths here.
+  const vceSubject = /^\/vce\/([^/]+)\/?$/.exec(pathname)?.[1];
+  if (vceSubject && vceSubject !== "mathematics" && !isKnownSubject(vceSubject)) {
+    return NextResponse.rewrite(new URL("/__unknown-subject", request.url));
   }
   return await updateSession(request);
 }
@@ -47,6 +57,11 @@ export const config = {
     "/referrals/:path*",
     "/login",
     "/signup",
+    // Subject home (/vce/methods): session refresh, and the unknown-subject
+    // 404 above. Written as :path* on purpose: Next 14 compiled a bare
+    // "/vce/:subject" to a regexp that never matched /vce/<anything>. Deeper
+    // /vce paths already pass through middleware via the entries above.
+    "/vce/:path*",
     // Any page path containing a capital letter (see the redirect above).
     // Excludes /api, /_next and anything with a dot (static files).
     "/((?!api/|_next/)[^.]*[A-Z][^.]*)",
