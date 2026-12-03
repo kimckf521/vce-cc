@@ -1,8 +1,10 @@
 "use client";
 
+import { useEffect } from "react";
 import Script from "next/script";
 import { usePathname } from "next/navigation";
 import { TOKEN_PATHS } from "@/components/GoogleAnalyticsGate";
+import { flushAdConversions } from "@/lib/ad-conversions";
 
 // OpenAI Ads pixel, as given by the OpenAI Ads "Set up your data source"
 // screen. Same rules as Google Analytics: production only (see layout.tsx),
@@ -15,7 +17,20 @@ const SNIPPET = `!function(w,d,s,u){if(w.oaiq)return;var q=function(){q.q.push(a
 
 export default function OpenAIPixelGate() {
   const pathname = usePathname() ?? "";
-  if (TOKEN_PATHS.some((re) => re.test(pathname))) return null;
+  const blocked = TOKEN_PATHS.some((re) => re.test(pathname));
+
+  // Send a conversion parked on a page without the pixel (lib/ad-conversions).
+  // The snippet defines window.oaiq only once it runs, so retry briefly.
+  useEffect(() => {
+    if (blocked || flushAdConversions()) return;
+    let tries = 0;
+    const id = window.setInterval(() => {
+      if (flushAdConversions() || ++tries >= 40) window.clearInterval(id);
+    }, 250);
+    return () => window.clearInterval(id);
+  }, [pathname, blocked]);
+
+  if (blocked) return null;
   return (
     <Script id="openai-pixel" strategy="afterInteractive">
       {SNIPPET}

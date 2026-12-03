@@ -8,6 +8,7 @@ import BrandMark from "@/components/BrandMark";
 import SocialAuth from "@/components/SocialAuth";
 import { createClient } from "@/lib/supabase/client";
 import { sanitizeNext, postAuthDestination } from "@/lib/next-param";
+import { queueRegistrationConversion } from "@/lib/ad-conversions";
 
 // Cookie name for persisting referral code across email-confirmation flow.
 // Read on the server in /api/auth/sync-user as a fallback when the body
@@ -109,6 +110,7 @@ function SignupForm() {
         body: JSON.stringify(referralCode ? { referralCode } : {}),
       });
       const { isNewRegistration = true } = await res.json().catch(() => ({}));
+      if (isNewRegistration) queueRegistrationConversion();
       router.push(postAuthDestination(isNewRegistration, next));
       router.refresh();
     } else {

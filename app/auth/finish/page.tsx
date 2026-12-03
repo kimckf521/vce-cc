@@ -4,6 +4,7 @@ import { Suspense, useEffect, useRef } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import BrandMark from "@/components/BrandMark";
 import { sanitizeNext, postAuthDestination } from "@/lib/next-param";
+import { queueRegistrationConversion } from "@/lib/ad-conversions";
 
 /**
  * Post-auth finisher for OAuth / magic-link sign-ins. The `/auth/callback`
@@ -33,6 +34,7 @@ function Finisher() {
         // Best-effort: the session already exists, so proceed regardless —
         // the destination's own layout will provision/guard as needed.
       }
+      if (isNewRegistration) queueRegistrationConversion();
       router.replace(postAuthDestination(isNewRegistration, next));
       router.refresh();
     })();
