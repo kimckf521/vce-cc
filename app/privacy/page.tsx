@@ -10,7 +10,7 @@ export const metadata: Metadata = {
   alternates: { canonical: "/privacy" },
 };
 
-const LAST_UPDATED = "2 December 2026";
+const LAST_UPDATED = "4 December 2026";
 
 // JSON-LD: WebPage + BreadcrumbList for the privacy policy. Helps Google
 // understand page purpose, show "last updated" hints, and render visual
@@ -104,7 +104,8 @@ export default function PrivacyPage() {
             <li>
               <strong>Cookies:</strong> we use strictly necessary cookies for authentication (to
               keep you logged in) and for remembering your theme preference (light/dark mode).
-              Google Analytics also sets its own cookies to measure site usage.
+              Google Analytics also sets its own cookies to measure site usage, and the OpenAI
+              Ads pixel may set its own cookies to measure how our ads perform.
             </li>
           </ul>
 
@@ -150,6 +151,11 @@ export default function PrivacyPage() {
             </li>
             <li>
               <strong>Google Analytics</strong> — aggregated website usage statistics.
+            </li>
+            <li>
+              <strong>OpenAI</strong> — the OpenAI Ads pixel, which tells us whether visitors
+              arrived from our ads on ChatGPT. It receives technical data such as your IP address,
+              browser type and the pages you visit on our site.
             </li>
           </ul>
           <p>

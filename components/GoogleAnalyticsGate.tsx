@@ -8,7 +8,7 @@ import { GoogleAnalytics } from "@next/third-parties/google";
 // full URL including the query string, so loading GA on these pages would
 // copy live tokens into Google Analytics. GA loads normally once the visitor
 // moves on to a clean URL (soft navigation renders this gate again).
-const TOKEN_PATHS = [/^\/auth\//, /^\/teachers\/verify/, /^\/reset-password/];
+export const TOKEN_PATHS = [/^\/auth\//, /^\/teachers\/verify/, /^\/reset-password/];
 
 export default function GoogleAnalyticsGate({ gaId }: { gaId: string }) {
   const pathname = usePathname() ?? "";

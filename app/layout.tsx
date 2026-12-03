@@ -4,6 +4,7 @@ import dynamic from "next/dynamic";
 import { Analytics } from "@vercel/analytics/react";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 import GoogleAnalyticsGate from "@/components/GoogleAnalyticsGate";
+import OpenAIPixelGate from "@/components/OpenAIPixelGate";
 import ThemeProvider from "@/components/ThemeProvider";
 import { SITE_URL, SITE_NAME } from "@/lib/site";
 import "./globals.css";
@@ -184,6 +185,8 @@ export default function RootLayout({
         <SpeedInsights />
         {/* Google Analytics 4 — production only, so localhost + preview deploys stay out of the data. */}
         {process.env.VERCEL_ENV === "production" && <GoogleAnalyticsGate gaId={GA_ID} />}
+        {/* OpenAI Ads pixel — production only, same token-page rule as GA. */}
+        {process.env.VERCEL_ENV === "production" && <OpenAIPixelGate />}
       </body>
     </html>
   );
