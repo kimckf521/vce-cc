@@ -175,6 +175,17 @@ These are run ad-hoc with `tsx --env-file=.env.local scripts/<name>.ts`.
 8. Upload PDF: `npm run upload-solutions -- --file 2025-mm1-sol.pdf`
 9. Repeat for Exam 2
 
+## After Seeding: Question Slugs
+
+Question pages live at keyword URLs such as `/vce/methods/questions/2023-exam-2-section-b-q3`. The slug is stored on the question row and never rewritten once set (see `lib/question-slug.ts`). After seeding a new paper, give its questions their slugs:
+
+```bash
+npm run backfill-question-slugs            # dry run: shows the new slugs
+npm run backfill-question-slugs -- --write # saves them
+```
+
+Until then the new questions are served at their id URLs, which still work. Then tell search engines about the new pages with `npm run indexnow -- <paths>`.
+
 ## After Publishing: Notify Search Engines (IndexNow)
 
 Once new or changed pages are live in production, tell Bing and the other

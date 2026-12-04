@@ -71,9 +71,13 @@ export function staticPages(): SitemapEntry[] {
   return STATIC_PATHS.map((path) => ({ url: `${SITE_URL}${path}` }));
 }
 
-/** Public URL of a question page. The one place question URLs are built here. */
-export function questionUrl(subjectUrlSlug: string, leaderId: string): string {
-  return `${SITE_URL}/${DEFAULT_CURRICULUM_SLUG}/${subjectUrlSlug}/questions/${leaderId}`;
+/**
+ * Public URL of a question page: its group's keyword slug
+ * (lib/question-slug.ts), or the leader's id for a group seeded since the
+ * last slug backfill. The one place question URLs are built here.
+ */
+export function questionUrl(subjectUrlSlug: string, slugOrId: string): string {
+  return `${SITE_URL}/${DEFAULT_CURRICULUM_SLUG}/${subjectUrlSlug}/questions/${slugOrId}`;
 }
 
 export type SubjectContent = {
@@ -100,6 +104,7 @@ export async function loadSubjectContent(urlSlug: string): Promise<SubjectConten
         examId: true,
         questionNumber: true,
         part: true,
+        slug: true,
         updatedAt: true,
         // Worked solutions live on their own row and are edited through
         // their own admin path — a solution fix must bump lastmod even
@@ -126,7 +131,7 @@ export async function loadSubjectContent(urlSlug: string): Promise<SubjectConten
   // the whole group, so only the GROUP LEADER (first part by part order) is
   // listed — the other parts canonicalise to it. Listing every part would
   // hand Google 3-4 competing near-duplicates per question.
-  const groupLeaders = new Map<string, { id: string; lastMod: Date }>();
+  const groupLeaders = new Map<string, { id: string; slug: string | null; lastMod: Date }>();
   let subjectLastMod: Date | null = null;
 
   for (const row of rows) {
@@ -146,8 +151,12 @@ export async function loadSubjectContent(urlSlug: string): Promise<SubjectConten
     const key =
       row.part === null ? `${row.examId}::mcq::${row.id}` : `${row.examId}::${row.questionNumber}`;
     const g = groupLeaders.get(key);
-    if (!g) groupLeaders.set(key, { id: row.id, lastMod: updatedAt });
-    else if (updatedAt > g.lastMod) g.lastMod = updatedAt;
+    if (!g) groupLeaders.set(key, { id: row.id, slug: row.slug, lastMod: updatedAt });
+    else {
+      if (updatedAt > g.lastMod) g.lastMod = updatedAt;
+      // The slug sits on one row of the group, not necessarily the first.
+      if (!g.slug && row.slug) g.slug = row.slug;
+    }
   }
 
   return {
@@ -160,8 +169,8 @@ export async function loadSubjectContent(urlSlug: string): Promise<SubjectConten
       url: `${base}/exams/${slug}`,
       lastModified: freshest(lastMod),
     })),
-    questions: Array.from(groupLeaders.values()).map(({ id, lastMod }) => ({
-      url: questionUrl(urlSlug, id),
+    questions: Array.from(groupLeaders.values()).map(({ id, slug, lastMod }) => ({
+      url: questionUrl(urlSlug, slug ?? id),
       lastModified: freshest(lastMod),
     })),
   };

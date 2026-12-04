@@ -24,6 +24,7 @@ import BackToTopButton from "@/components/BackToTopButton";
 import { getDbSubjectSlug, getSubjectMetadata, getUrlSubjectSlug } from "@/lib/subject-context";
 import { SITE_URL } from "@/lib/site";
 import { examSlug, parseExamSlug } from "@/lib/exam-slug";
+import { groupSlugLookup } from "@/lib/question-slug";
 import { isSolutionsOnlyYear, stripVcaaContent } from "@/lib/solutions-only";
 import { VCAA_SITE_DOWN, vcaaHomeHref, workingPdfUrl, VCAA_DOWN_SINCE_LABEL } from "@/lib/vcaa-status";
 import { socialMeta } from "@/lib/social-meta";
@@ -208,6 +209,7 @@ async function ExamBody({ params }: PageProps) {
       id: true,
       questionNumber: true,
       part: true,
+      slug: true,
       marks: true,
       content: true,
       imageUrl: true,
@@ -323,8 +325,11 @@ async function ExamBody({ params }: PageProps) {
   // question URL and Search Console reported "Referring page: None detected"
   // on pages that are plainly linked from here. The question page falls back
   // to its own paper for the back link, so the affordance survives the loss.
+  // Question pages live at their group's keyword slug (lib/question-slug.ts);
+  // a group seeded since the last slug backfill falls back to its id.
+  const questionSlugOf = groupSlugLookup(questions);
   const questionPermalink = (leaderId: string) =>
-    `/${curriculum}/${subjectSlug}/questions/${leaderId}`;
+    `/${curriculum}/${subjectSlug}/questions/${questionSlugOf(leaderId) ?? leaderId}`;
 
   // Anonymous visitors get locked mark/bookmark buttons whose click becomes a
   // signup CTA (carrying a return-to), instead of live buttons that 401 with a

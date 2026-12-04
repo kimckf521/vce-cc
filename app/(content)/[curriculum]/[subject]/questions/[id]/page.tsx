@@ -20,7 +20,7 @@ import { isSolutionsOnlyYear, stripVcaaContent } from "@/lib/solutions-only";
 import SolutionsOnlyNotice from "@/components/SolutionsOnlyNotice";
 import { examSlug } from "@/lib/exam-slug";
 import { socialMeta } from "@/lib/social-meta";
-import { isQuestionSlug } from "@/lib/question-slug";
+import { groupSlugLookup, isQuestionSlug } from "@/lib/question-slug";
 
 interface PageProps {
   params: Promise<{ curriculum: string; subject: string; id: string }>;
@@ -64,6 +64,30 @@ async function resolveQuestionId(param: string, dbSubjectSlug: string): Promise<
   return q?.id ?? null;
 }
 
+/**
+ * The keyword slug of a question's group, or null for a group seeded since
+ * the last backfill run. One row per group carries it, normally the leader;
+ * the lookup does not assume which (lib/question-slug.ts).
+ */
+async function groupSlug(q: {
+  slug: string | null;
+  part: string | null;
+  examId: string;
+  questionNumber: number;
+}): Promise<string | null> {
+  if (q.slug || q.part === null) return q.slug;
+  const owner = await prisma.question.findFirst({
+    where: {
+      examId: q.examId,
+      questionNumber: q.questionNumber,
+      part: { not: null },
+      slug: { not: null },
+    },
+    select: { slug: true },
+  });
+  return owner?.slug ?? null;
+}
+
 export async function generateMetadata({ params, searchParams }: PageProps): Promise<Metadata> {
   const { curriculum, subject, id: param } = await params;
   const { from } = await searchParams;
@@ -76,6 +100,7 @@ export async function generateMetadata({ params, searchParams }: PageProps): Pro
       id: true,
       questionNumber: true,
       part: true,
+      slug: true,
       examId: true,
       exam: { select: { year: true, examType: true } },
       topic: { select: { name: true } },
@@ -91,18 +116,21 @@ export async function generateMetadata({ params, searchParams }: PageProps): Pro
   // generateMetadata, which resolves before the page body's own mirror of this
   // check — so this is the redirect that actually determines the response.
   const trueSubject = (q.subject ? getUrlSubjectSlug(q.subject.slug) : null) ?? subject;
-  if (trueSubject !== subject) {
-    permanentRedirect(`/${curriculum}/${trueSubject}/questions/${id}${qs}`);
-  }
   const canonicalId = await groupLeaderId(q);
+  // The page's URL is its group's keyword slug; a group seeded since the last
+  // slug backfill falls back to its leader's id.
+  const canonicalKey = (await groupSlug(q)) ?? canonicalId;
   // A follower part serves a BYTE-IDENTICAL document to its group leader (the
   // page renders the whole group whichever part is asked for), so every part is
   // another indexable URL for one question. rel=canonical alone did not hold:
   // Google overrode it and parked 913 pages in "Duplicate, Google chose
   // different canonical than user", repeatedly electing a follower that is in
   // no sitemap and has no inbound links. Redirect for real instead of asking.
-  if (canonicalId !== id) {
-    permanentRedirect(`/${curriculum}/${subject}/questions/${canonicalId}${qs}`);
+  //
+  // Every non-canonical form (an id URL, a follower part, the wrong subject)
+  // reaches the slug URL in ONE 308, never a chain.
+  if (trueSubject !== subject || param !== canonicalKey) {
+    permanentRedirect(`/${curriculum}/${trueSubject}/questions/${canonicalKey}${qs}`);
   }
   const short = getSubjectMetadata(subject)?.shortName ?? "Methods";
   const examLabel = q.exam.examType === "EXAM_1" ? "Exam 1" : "Exam 2";
@@ -119,7 +147,7 @@ export async function generateMetadata({ params, searchParams }: PageProps): Pro
     select: { part: true, questionNumber: true },
   });
   const paperLabel = `${examLabel}${sectionSuffix(paperRows, q.part)}`;
-  const canonical = `${SITE_URL}/${curriculum}/${subject}/questions/${canonicalId}`;
+  const canonical = `${SITE_URL}/${curriculum}/${subject}/questions/${canonicalKey}`;
   const title = `${q.exam.year} VCAA ${short} ${paperLabel} Q${q.questionNumber} — Worked Solution`;
   const description = `Step-by-step worked solution to ${q.exam.year} VCAA ${short} ${paperLabel} Question ${q.questionNumber} (${q.topic.name}). Free.`;
   return {
@@ -135,6 +163,7 @@ const questionSelect = (userId?: string) => ({
   id: true,
   questionNumber: true,
   part: true,
+  slug: true,
   marks: true,
   content: true,
   imageUrl: true,
@@ -212,11 +241,14 @@ export default async function QuestionPage({ params, searchParams }: PageProps) 
   // Placed before the auth/subscription work so a follower request pays for
   // nothing it is about to throw away.
   const leaderId = question.part === null ? question.id : parts[0].id;
-  if (leaderId !== id) {
+  // The group's keyword slug sits on one of `parts` (lib/question-slug.ts).
+  const canonicalKey = parts.find((p) => p.slug)?.slug ?? leaderId;
+  if (canonicalKey !== param) {
     permanentRedirect(
-      `/${curriculum}/${subjectSlug}/questions/${leaderId}${from ? `?from=${encodeURIComponent(from)}` : ""}`
+      `/${curriculum}/${subjectSlug}/questions/${canonicalKey}${from ? `?from=${encodeURIComponent(from)}` : ""}`
     );
   }
+  const leaderPath = `/${curriculum}/${subjectSlug}/questions/${canonicalKey}`;
 
   const examLabel = question.exam.examType === "EXAM_1" ? "Exam 1" : "Exam 2";
   const sectionLabel: "Exam 1" | "Exam 2A" | "Exam 2B" =
@@ -273,7 +305,7 @@ export default async function QuestionPage({ params, searchParams }: PageProps) 
   // and compute group-leader neighbours in JS.
   const examQuestions = await prisma.question.findMany({
     where: { examId: question.examId },
-    select: { id: true, questionNumber: true, part: true },
+    select: { id: true, questionNumber: true, part: true, slug: true },
     orderBy: [{ questionNumber: "asc" }, { part: "asc" }],
   });
   // Without the subject and section the h1 read "2023 Exam 2 — Question 1" on
@@ -315,11 +347,12 @@ export default async function QuestionPage({ params, searchParams }: PageProps) 
     subjectSlug,
     { href: paperHref, label: "Back to paper" }
   );
+  const slugOf = groupSlugLookup(examQuestions);
   const siblingHref = (qid: string) =>
-    `/${curriculum}/${subjectSlug}/questions/${qid}${from ? `?from=${encodeURIComponent(from)}` : ""}`;
+    `/${curriculum}/${subjectSlug}/questions/${slugOf(qid) ?? qid}${from ? `?from=${encodeURIComponent(from)}` : ""}`;
 
   const subjectName = getSubjectMetadata(subjectSlug)?.displayName ?? "VCE Mathematics";
-  const canonicalUrl = `${SITE_URL}/${curriculum}/${subjectSlug}/questions/${leaderId}`;
+  const canonicalUrl = `${SITE_URL}${leaderPath}`;
   const jsonLd = [
     {
       "@context": "https://schema.org",
@@ -382,7 +415,7 @@ export default async function QuestionPage({ params, searchParams }: PageProps) 
         lockedCtaHref={
           user
             ? "/pricing"
-            : `/signup?next=${encodeURIComponent(`/${curriculum}/${subjectSlug}/questions/${leaderId}`)}`
+            : `/signup?next=${encodeURIComponent(leaderPath)}`
         }
         lockedTitle={user ? "Upgrade to save your progress" : "Sign up free to save your progress"}
       />

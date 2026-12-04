@@ -85,16 +85,23 @@ async function main() {
     console.log("\nDry run. Add --write to save.");
     return;
   }
-  // Only rows still without a slug are updated, so a concurrent run cannot
-  // overwrite a slug another run just set.
+  // Raw SQL on purpose: Prisma's update/updateMany would also set the
+  // @updatedAt column, and Question.updatedAt is the sitemap's <lastmod>.
+  // Adding a slug does not change the page, so it must not look like an edit
+  // (the first run did exactly that to 1,511 rows on 2026-12-05 and the
+  // values had to be restored). Only rows still without a slug are updated,
+  // so a concurrent run cannot overwrite a slug another run just set.
   const BATCH = 200;
   let written = 0;
   for (let i = 0; i < updates.length; i += BATCH) {
     const batch = updates.slice(i, i + BATCH);
     const results = await prisma.$transaction(
-      batch.map((u) => prisma.question.updateMany({ where: { id: u.id, slug: null }, data: { slug: u.slug } }))
+      batch.map(
+        (u) =>
+          prisma.$executeRaw`UPDATE "Question" SET "slug" = ${u.slug} WHERE "id" = ${u.id} AND "slug" IS NULL`
+      )
     );
-    written += results.reduce((n, r) => n + r.count, 0);
+    written += results.reduce((n, r) => n + r, 0);
   }
   console.log(`\nWrote ${written} slug(s).`);
 }
