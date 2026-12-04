@@ -46,12 +46,17 @@ const AI_CRAWLER_USER_AGENTS = [
   // the "*" rule below (no app/API/auth paths).
   "GPTBot",
 
-  // Anthropic
+  // Anthropic (training). Claude-SearchBot (search) and Claude-User
+  // (user-initiated fetch) are NOT listed, for the same reason as
+  // OAI-SearchBot: per Anthropic's crawler docs, blocking them removes the
+  // site from Claude's search answers. They obey the "*" rule below.
   "ClaudeBot",
   "Claude-Web",
   "anthropic-ai",
 
-  // Google AI training opt-out (NOT Googlebot — that stays allowed for search)
+  // Google AI training opt-out (NOT Googlebot — that stays allowed for search).
+  // Per Google's gen-AI controls doc, Google-Extended does not affect Search
+  // inclusion, AI Overviews or AI Mode; those follow Googlebot.
   "Google-Extended",
 
   // Perplexity: PerplexityBot / Perplexity-User are search + answer fetchers
@@ -158,6 +163,15 @@ export default function robots(): MetadataRoute.Robots {
           "/vce/*/bookmark",
           "/vce/*/history",
         ],
+      },
+
+      // OpenAI's ad-review bot. It only visits landing pages submitted as
+      // ChatGPT ads (we run them, see components/OpenAIPixelGate.tsx) and
+      // its data is not used for training. Its own group means it ignores the
+      // "*" disallows, so an ad pointing at /signup can still be reviewed.
+      {
+        userAgent: "OAI-AdsBot",
+        allow: "/",
       },
 
       // Layer 2: Block AI training crawlers site-wide. Even the public
