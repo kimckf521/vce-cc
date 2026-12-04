@@ -174,3 +174,18 @@ These are run ad-hoc with `tsx --env-file=.env.local scripts/<name>.ts`.
 7. Review and seed: `npm run seed-solutions -- --file 2025-EXAM_1-solutions`
 8. Upload PDF: `npm run upload-solutions -- --file 2025-mm1-sol.pdf`
 9. Repeat for Exam 2
+
+## After Publishing: Notify Search Engines (IndexNow)
+
+Once new or changed pages are live in production, tell Bing and the other
+IndexNow engines to recrawl them. List the changed pages rather than the whole
+sitemap:
+
+```bash
+npm run indexnow -- /vce/methods/exams/2026-exam-1 /vce/methods/exams/2026-exam-2
+```
+
+`npm run indexnow` with no arguments submits every URL in the live sitemap
+(used once, when IndexNow was set up on 2026-12-05). The key file lives in
+`public/`, and the script checks it is being served before submitting.
+
