@@ -74,6 +74,11 @@ model Question {
   // Authoritatively derived from topicId/examId but stored for indexing.
   // Nullable during Phase 1 migration.
   subjectId      String?
+  // Keyword slug of the question's public page (lib/question-slug.ts), e.g.
+  // "2023-exam-2-section-b-q3". Set once per question group, on its leader, by
+  // scripts/backfill-question-slugs.ts and never rewritten. Null on the other
+  // parts of a group and on questions seeded since the last backfill run.
+  slug           String?
   updatedAt      DateTime   @updatedAt
   attempts       Attempt[]
   exam           Exam       @relation(fields: [examId], references: [id], onDelete: Cascade)
@@ -87,6 +92,8 @@ model Question {
   @@index([examId, questionNumber])
   @@index([topicId, examId])
   @@index([subjectId])
+  @@unique([examId, slug])
+  @@index([slug])
 }
 
 model Solution {

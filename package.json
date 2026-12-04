@@ -22,6 +22,7 @@
     "multi-subject-backfill": "tsx --env-file=.env.local scripts/seed-and-backfill-multi-subject.ts",
     "seed-specialist": "tsx --env-file=.env.local scripts/seed-specialist-mathematics.ts",
     "indexnow": "tsx scripts/indexnow.ts",
+    "backfill-question-slugs": "tsx --env-file=.env.local scripts/backfill-question-slugs.ts",
     "seed-foundation": "tsx --env-file=.env.local scripts/seed-foundation-mathematics.ts",
     "seed-general": "tsx --env-file=.env.local scripts/seed-general-mathematics.ts",
     "backfill-tech": "tsx --env-file=.env.local scripts/backfill-tech-classification.ts",

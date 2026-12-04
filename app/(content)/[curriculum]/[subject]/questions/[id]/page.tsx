@@ -20,6 +20,7 @@ import { isSolutionsOnlyYear, stripVcaaContent } from "@/lib/solutions-only";
 import SolutionsOnlyNotice from "@/components/SolutionsOnlyNotice";
 import { examSlug } from "@/lib/exam-slug";
 import { socialMeta } from "@/lib/social-meta";
+import { isQuestionSlug } from "@/lib/question-slug";
 
 interface PageProps {
   params: Promise<{ curriculum: string; subject: string; id: string }>;
@@ -49,10 +50,26 @@ async function groupLeaderId(q: {
   return leader?.id ?? q.id;
 }
 
+/**
+ * The question id behind the route param, which is either a keyword slug
+ * (lib/question-slug.ts) or a question id. A slug is looked up within the
+ * URL's subject only: the same slug exists once in every subject.
+ */
+async function resolveQuestionId(param: string, dbSubjectSlug: string): Promise<string | null> {
+  if (!isQuestionSlug(param)) return param;
+  const q = await prisma.question.findFirst({
+    where: { slug: param, exam: { subject: { slug: dbSubjectSlug } } },
+    select: { id: true },
+  });
+  return q?.id ?? null;
+}
+
 export async function generateMetadata({ params, searchParams }: PageProps): Promise<Metadata> {
-  const { curriculum, subject, id } = await params;
+  const { curriculum, subject, id: param } = await params;
   const { from } = await searchParams;
   const qs = from ? `?from=${encodeURIComponent(from)}` : "";
+  const id = await resolveQuestionId(param, getDbSubjectSlug(subject));
+  if (!id) return { robots: { index: false, follow: false } };
   const q = await prisma.question.findUnique({
     where: { id },
     select: {
@@ -134,8 +151,10 @@ const questionSelect = (userId?: string) => ({
 } as const);
 
 export default async function QuestionPage({ params, searchParams }: PageProps) {
-  const { curriculum, subject: subjectSlug, id } = await params;
+  const { curriculum, subject: subjectSlug, id: param } = await params;
   const dbSubjectSlug = getDbSubjectSlug(subjectSlug);
+  const id = await resolveQuestionId(param, dbSubjectSlug);
+  if (!id) notFound();
   const { from } = await searchParams;
 
   // Parallel: fetch question metadata (lightweight) + auth
