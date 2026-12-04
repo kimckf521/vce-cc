@@ -207,14 +207,12 @@ export default async function QuestionPage({ params, searchParams }: PageProps) 
 
   if (!question) notFound();
 
-  // Mirror of the generateMetadata cross-subject redirect (defense in depth;
-  // this one preserves the ?from= param when it fires).
-  const trueSubjectSlug = question.subject ? getUrlSubjectSlug(question.subject.slug) : null;
-  if (trueSubjectSlug && trueSubjectSlug !== subjectSlug) {
-    permanentRedirect(
-      `/${curriculum}/${trueSubjectSlug}/questions/${id}${from ? `?from=${encodeURIComponent(from)}` : ""}`
-    );
-  }
+  // Mirror of the generateMetadata cross-subject redirect. It fires below,
+  // together with the slug redirect, so a wrong-subject id URL still reaches
+  // its slug in ONE 308. In production the page body can redirect before
+  // generateMetadata does, so this copy must be just as direct.
+  const trueSubjectSlug =
+    (question.subject ? getUrlSubjectSlug(question.subject.slug) : null) ?? subjectSlug;
 
   let parts: (typeof question)[];
   if (isSectionB) {
@@ -243,9 +241,9 @@ export default async function QuestionPage({ params, searchParams }: PageProps) 
   const leaderId = question.part === null ? question.id : parts[0].id;
   // The group's keyword slug sits on one of `parts` (lib/question-slug.ts).
   const canonicalKey = parts.find((p) => p.slug)?.slug ?? leaderId;
-  if (canonicalKey !== param) {
+  if (trueSubjectSlug !== subjectSlug || canonicalKey !== param) {
     permanentRedirect(
-      `/${curriculum}/${subjectSlug}/questions/${canonicalKey}${from ? `?from=${encodeURIComponent(from)}` : ""}`
+      `/${curriculum}/${trueSubjectSlug}/questions/${canonicalKey}${from ? `?from=${encodeURIComponent(from)}` : ""}`
     );
   }
   const leaderPath = `/${curriculum}/${subjectSlug}/questions/${canonicalKey}`;
