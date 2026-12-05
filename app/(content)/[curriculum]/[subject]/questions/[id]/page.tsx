@@ -10,7 +10,8 @@ import BackLink from "@/components/BackLink";
 import JsonLd from "@/components/JsonLd";
 import SignupNudge from "@/components/SignupNudge";
 import { isAdminRole } from "@/lib/utils";
-import { canAccessTopic } from "@/lib/subscription";
+import { FREE_PREVIEW_TOPIC_BY_SUBJECT, hasActiveSubscription } from "@/lib/subscription";
+import { progressLockProps } from "@/lib/progress-lock";
 import { workingPdfUrl } from "@/lib/vcaa-status";
 import { getDbSubjectSlug, getSubjectMetadata, getUrlSubjectSlug } from "@/lib/subject-context";
 import { questionBackLink } from "@/lib/question-back-link";
@@ -286,12 +287,13 @@ export default async function QuestionPage({ params, searchParams }: PageProps) 
   const dbUser = user
     ? await prisma.user.findUnique({ where: { id: user.id }, select: { role: true } })
     : null;
-  // Mark/bookmark unlocked where the user can access this question's topic
-  // ("save what you can access") — free users get live buttons on Algebra
-  // questions, locked on paid-topic questions.
-  const canTrackProgress =
+  // Mark/bookmark unlocked where the user can save on this question's topic
+  // ("save what you can access"): free accounts on the preview topic only.
+  // Locked buttons lead where the save would work (lib/progress-lock.ts) — the
+  // same rule as the past-paper page and /api/attempts.
+  const savesEverywhere =
     isAdminRole(dbUser?.role) ||
-    (!!user && (await canAccessTopic(user.id, question.topic.slug, dbSubjectSlug)).allowed);
+    (!!user && (await hasActiveSubscription(user.id, dbSubjectSlug)));
 
   // Prev/next question-group navigation. Papers come in two shapes:
   // two-section (Section A MCQ + Section B extended, numbering RESTARTS
@@ -407,15 +409,15 @@ export default async function QuestionPage({ params, searchParams }: PageProps) 
         topic={question.topic.name}
         subtopics={question.subtopics.map((s) => s.name)}
         parts={toGroupParts(parts)}
-        canTrackProgress={canTrackProgress}
         solutionDisplay="inline"
         solutionsOnly={isSolutionsOnlyYear(question.exam.year)}
-        lockedCtaHref={
-          user
-            ? "/pricing"
-            : `/signup?next=${encodeURIComponent(leaderPath)}`
-        }
-        lockedTitle={user ? "Upgrade to save your progress" : "Sign up free to save your progress"}
+        {...progressLockProps({
+          signedIn: !!user,
+          savesEverywhere,
+          topicSlug: question.topic.slug,
+          freeTopicSlug: FREE_PREVIEW_TOPIC_BY_SUBJECT[dbSubjectSlug] ?? null,
+          returnPath: leaderPath,
+        })}
       />
 
       {/* Lateral navigation: neighbours in this paper + the full paper. */}

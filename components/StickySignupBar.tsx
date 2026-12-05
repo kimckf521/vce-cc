@@ -39,8 +39,8 @@ export default function StickySignupBar() {
     <div className="fixed inset-x-0 bottom-0 z-40 border-t border-brand-100 dark:border-brand-900 bg-white/95 dark:bg-gray-900/95 backdrop-blur-sm pl-4 pr-1 py-2 lg:hidden">
       <div className="flex items-center gap-2">
         <p className="min-w-0 flex-1 text-sm leading-snug text-gray-700 dark:text-gray-300">
-          <span className="font-semibold text-gray-900 dark:text-gray-100">Track your progress</span>{" "}
-          — free account, no card.
+          <span className="font-semibold text-gray-900 dark:text-gray-100">Free account:</span>{" "}
+          timed Exam 1 practice — no card.
         </p>
         <Link
           href="/signup"

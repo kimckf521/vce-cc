@@ -53,6 +53,23 @@ export function isRehostedVcaaCopy(url: string | null | undefined): boolean {
 }
 
 /**
+ * Can this official document be shown inside our own page (an <iframe>)?
+ * vic.gov.au — VCAA's temporary exams page, which hosts the 2026 papers and
+ * the Foundation reports — sends `X-Frame-Options: SAMEORIGIN` (checked
+ * 2026-12-02), so the browser would show a blank frame; a .docx never renders
+ * inline. Those open in their own tab instead.
+ */
+export function canEmbedDocument(url: string): boolean {
+  try {
+    const u = new URL(url);
+    if (!/\.pdf$/i.test(u.pathname)) return false;
+    return !(u.hostname === "vic.gov.au" || u.hostname.endsWith(".vic.gov.au"));
+  } catch {
+    return false;
+  }
+}
+
+/**
  * An exam PDF / examiner-report link we can show, or null when it points at
  * the offline VCAA site or at a re-hosted copy.
  */

@@ -28,6 +28,9 @@ import { groupSlugLookup } from "@/lib/question-slug";
 import { isSolutionsOnlyYear, stripVcaaContent } from "@/lib/solutions-only";
 import { VCAA_SITE_DOWN, vcaaHomeHref, workingPdfUrl, VCAA_DOWN_SINCE_LABEL } from "@/lib/vcaa-status";
 import { socialMeta } from "@/lib/social-meta";
+import { FREE_PREVIEW_TOPIC_BY_SUBJECT, hasActiveSubscription } from "@/lib/subscription";
+import { isAdminRole } from "@/lib/utils";
+import { progressLockProps } from "@/lib/progress-lock";
 
 interface PageProps {
   params: Promise<{ curriculum: string; subject: string; id: string }>;
@@ -135,7 +138,11 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   const description =
     questionCount === 0
       ? isPastSitting
-        ? `The ${exam.year} VCAA ${name} ${examLabel} has been sat. What it covered, the topic breakdown from past papers, and free worked solutions as they're published.`
+        ? // "What it covered" was a promise the page can't keep (it shows the
+          // past-paper topic breakdown, not this paper's content).
+          `The ${exam.year} VCAA ${name} ${examLabel} has been sat. ${
+            workingPdfUrl(exam.pdfUrl) ? "A link to the official paper, the" : "The"
+          } topic breakdown from past papers, and free worked solutions as they're published.`
         : `When the ${exam.year} VCAA ${name} ${examLabel} is sat, what it covers, and the topic breakdown from past papers. Worked solutions land here once VCAA publishes the paper. Free.`
       : solutionsOnly
         ? `Step-by-step worked solutions to the ${exam.year} VCAA ${name} ${examLabel}, question by question. Free.`
@@ -202,6 +209,17 @@ async function ExamBody({ params }: PageProps) {
         .then(Boolean)
     : Promise.resolve(false);
 
+  // Admins and VCE Maths subscribers can save progress on every question; free
+  // accounts only on the preview topic (lib/progress-lock.ts). Resolved once,
+  // in parallel with the questions fetch.
+  const dbSubjectSlug = getDbSubjectSlug(subjectSlug);
+  const savesEverywherePromise = user
+    ? Promise.all([
+        prisma.user.findUnique({ where: { id: user.id }, select: { role: true } }),
+        hasActiveSubscription(user.id, dbSubjectSlug),
+      ]).then(([dbUser, isSubscriber]) => isAdminRole(dbUser?.role) || isSubscriber)
+    : Promise.resolve(false);
+
   // Fetch all questions for this exam ordered by question number then part
   const questions = await prisma.question.findMany({
     where: { examId: exam.id },
@@ -215,7 +233,7 @@ async function ExamBody({ params }: PageProps) {
       imageUrl: true,
       difficulty: true,
       exam: { select: { year: true, examType: true } },
-      topic: { select: { name: true } },
+      topic: { select: { name: true, slug: true } },
       subtopics: { select: { name: true } },
       solution: { select: { content: true, imageUrl: true, videoUrl: true } },
       attempts: user ? { where: { userId: user.id }, select: { status: true, bookmarked: true } } : false,
@@ -225,6 +243,7 @@ async function ExamBody({ params }: PageProps) {
 
   // Await the completion check kicked off above (ran in parallel with the questions fetch)
   const isCompleted = await completionPromise;
+  const savesEverywhere = await savesEverywherePromise;
 
   // Section A: standalone MCQs (part === null)
   const sectionA = questions.filter((q) => q.part === null);
@@ -331,18 +350,18 @@ async function ExamBody({ params }: PageProps) {
   const questionPermalink = (leaderId: string) =>
     `/${curriculum}/${subjectSlug}/questions/${questionSlugOf(leaderId) ?? leaderId}`;
 
-  // Anonymous visitors get locked mark/bookmark buttons whose click becomes a
-  // signup CTA (carrying a return-to), instead of live buttons that 401 with a
-  // dead-end "please log in" message. Logged-in users keep live buttons.
-  const anonProgressProps = user
-    ? {}
-    : {
-        canTrackProgress: false,
-        lockedCtaHref: `/signup?next=${encodeURIComponent(
-          `/${curriculum}/${subjectSlug}/exams/${slug}`,
-        )}`,
-        lockedTitle: "Sign up free to save your progress",
-      };
+  // Mark/bookmark buttons: live where this user can save, otherwise locked with
+  // a click that leads somewhere the save would actually work — signup for the
+  // free preview topic, /pricing for everything else (lib/progress-lock.ts).
+  const freeTopicSlug = FREE_PREVIEW_TOPIC_BY_SUBJECT[dbSubjectSlug] ?? null;
+  const progressProps = (leader: { topic: { slug: string } }) =>
+    progressLockProps({
+      signedIn: !!user,
+      savesEverywhere,
+      topicSlug: leader.topic.slug,
+      freeTopicSlug,
+      returnPath: `/${curriculum}/${subjectSlug}/exams/${slug}`,
+    });
 
   const canonicalUrl = `${SITE_URL}/${curriculum}/${subjectSlug}/exams/${slug}`;
   const jsonLd = [
@@ -506,7 +525,7 @@ async function ExamBody({ params }: PageProps) {
               className="inline-flex items-center gap-2 rounded-xl border border-gray-200 dark:border-gray-700 bg-gray-50 dark:bg-gray-900 px-3 py-2 text-sm font-medium text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors"
             >
               <FileText className="h-4 w-4" />
-              Examiner report
+              Examiner report{/\.docx?$/i.test(workingPdfUrl(exam.answerUrl)!) ? " (Word)" : ""}
             </a>
           )}
         </div>
@@ -558,7 +577,7 @@ async function ExamBody({ params }: PageProps) {
               permalink={questionPermalink(group[0].id)}
               solutionDisplay="inline"
               solutionsOnly={isSolutionsOnlyYear(exam.year)}
-              {...anonProgressProps}
+              {...progressProps(group[0])}
             />
           ))}
         </div>
@@ -588,7 +607,7 @@ async function ExamBody({ params }: PageProps) {
                 permalink={questionPermalink(q.id)}
                 solutionDisplay="inline"
                 solutionsOnly={isSolutionsOnlyYear(exam.year)}
-                {...anonProgressProps}
+                {...progressProps(q)}
               />
             ))}
           </div>
@@ -624,7 +643,7 @@ async function ExamBody({ params }: PageProps) {
                 permalink={questionPermalink(group[0].id)}
                 solutionDisplay="inline"
                 solutionsOnly={isSolutionsOnlyYear(exam.year)}
-                {...anonProgressProps}
+                {...progressProps(group[0])}
               />
             ))}
           </div>
