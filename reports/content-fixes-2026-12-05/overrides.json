@@ -1,0 +1,15 @@
+{
+ "acceptLow": [
+  "cmpjfvkuj002x2uxg1n7hfrju"
+ ],
+ "finalAnswerChanged": [
+  "cmpjg10u8004j3oywwhznhe09"
+ ],
+ "decision": {
+  "cmn63msrj00171zyic4mhd0xc": "FIX",
+  "cmpjg67tt002h10ttibnqve21": "NEEDS_FOUNDER"
+ },
+ "solution": {
+  "cmn63msrj00171zyic4mhd0xc": "**Step 1** *(1 mark)*\n\nFind key features. The domain is $[-3, 0]$.\n\n$x$-intercepts: $f(x) = 0$ gives $(x+2)^2(x-1) = 0$, so $x = -2$ (within domain) and $x = 1$ (outside domain). Also check endpoints: $f(-3) = (1)^2(-4) = -4$ and $f(0) = (4)(-1) = -4$. So $y$-intercept is $(0, -4)$ and the left endpoint is $(-3, -4)$.\n\n**Step 2** *(1 mark)*\n\nFind stationary points using $f'(x) = 3x^2 + 6x = 3x(x+2) = 0$, giving $x = 0$ or $x = -2$.\n\nAt $x = -2$: $f(-2) = 0$ — this is a stationary point (turning point) at $(-2, 0)$.\n\nAt $x = 0$: $f(0) = -4$ — this is a stationary point at the endpoint $(0, -4)$.\n\n**Step 3** *(1 mark)*\n\nSketch on $[-3, 0]$ only (closed endpoints): the graph starts at $(-3, -4)$, rises to the $x$-intercept and stationary point $(-2, 0)$, then falls back to $(0, -4)$, flattening out so that it reaches $(0, -4)$ with a horizontal tangent (a stationary point at the endpoint, not a sharp end). The point $(-2, 0)$ is a local maximum (the graph touches the $x$-axis there). Label: $(-3, -4)$, $(-2, 0)$, $(0, -4)$."
+ }
+}

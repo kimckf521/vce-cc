@@ -1,0 +1,57 @@
+{
+ "needsFounder": [
+  {
+   "label": "General Mathematics 2024 E1 Q36",
+   "reason": "Listed a non-official MST (A-B, B-C, C-D, D-E, F-G, F-H, C-F) that relies on a non-existent B-C edge; the official tree is A-B, A-C, B-F, F-G, F-H, C-D, D-E (115 m). ALSO: the stored question transcribes edge B-F (16) as B-C and garbles the option edge lists (A and C are identical, D is wrong); founder should replace them with the official figure.",
+   "proposedSolution": "**Answer: D**\n\nUsing Kruskal's algorithm, add edges from shortest to longest, skipping any edge that would form a cycle:\n\n- $F$–$G$ (14), $A$–$B$ (15), $A$–$C$ (16), $B$–$F$ (16), $F$–$H$ (17), $C$–$D$ (18)\n- $C$–$F$ (18) and $G$–$H$ (18) are rejected because they would form cycles\n- $D$–$E$ (19) connects the last house\n\nThe minimum spanning tree is $A$–$B$, $A$–$C$, $B$–$F$, $F$–$G$, $F$–$H$, $C$–$D$, $D$–$E$, with total length $14 + 15 + 16 + 16 + 17 + 18 + 19 = 115$ m. This is the graph in option D.\n\nOption A contains a cycle, B uses $G$–$H$ (18) instead of $F$–$H$ (17), and C uses $E$–$H$ (20) instead of $F$–$H$ (17)."
+  },
+  {
+   "label": "Mathematical Methods 2017 E2 Q6",
+   "reason": "The stored question omits the graph of f and all five option graphs, and the text descriptions of options A-E do not match the official page (e.g. A is described as passing through the origin; the official f has a negative y-intercept and a positive x-intercept with a horizontal tangent). The stored solution relies on that invented graph. The question/figures need fixing first; a proposed solution that matches the official figures is supplied for use once they are restored.",
+   "proposedSolution": "**Answer: C**\n\nThe graph of $f$ is increasing. It crosses the $y$-axis below the origin and meets the positive $x$-axis at a point where it has a horizontal tangent, then keeps rising slowly.\n\nThe graph of $f^{-1}$ is the reflection of this graph in the line $y = x$, so:\n\n- $f^{-1}$ is also increasing. This rules out A, B and D (decreasing curves) and E (decreasing branches with an asymptote).\n- The intercepts swap: $f^{-1}$ crosses the negative $x$-axis and meets the positive $y$-axis.\n- The horizontal tangent of $f$ on the $x$-axis becomes a vertical tangent of $f^{-1}$ on the $y$-axis, so the curve becomes steep at its $y$-intercept.\n\nOption C shows exactly these features."
+  },
+  {
+   "label": "methods 2021 E2 Q8",
+   "reason": "The question text says f is 'increasing and concave up for x > a', but the official graph is increasing and concave DOWN (log-like, f -> -infinity as x -> a+). The text option descriptions also do not match the official graphs (e.g. A has no vertical asymptote; D has a branch for x < a), and the graphs are missing, so the stem and options need fixing. I also wrote a corrected solution, based on the official graph, that replaces the self-contradictory explanation.",
+   "proposedSolution": "**Answer: E**\n\nIn the given graph, $f$ is defined only for $x > a$, with a vertical asymptote at $x = a$ ($f(x) \\to -\\infty$ as $x \\to a^+$). It is increasing and concave down: it rises steeply near $x = a$ and then flattens out.\n\n- $f$ is increasing, so $f'(x) > 0$ for $x > a$.\n- $f$ is concave down, so $f'$ is decreasing.\n- Near $x = a$ the graph is almost vertical, so $f'(x) \\to \\infty$ as $x \\to a^+$. As $x$ increases the graph flattens, so $f'(x) \\to 0$ from above.\n\nSo the graph of $f'$ exists only for $x > a$, has the vertical asymptote $x = a$, and is positive and decreasing towards the $x$-axis. That is E. A and B show increasing curves over values $x < a$, C shows negative gradient values, and D includes a branch for $x < a$, where $f$ is not defined."
+  }
+ ],
+ "noChange": [
+  {
+   "label": "General/Further 2021 E1 Q20",
+   "reason": "The audit's claim is wrong: the official question states the boat cost 72 000 dollars (not 720 000). The stored working (72 000 -> 64 800 -> 58 320) is correct and complete."
+  },
+  {
+   "label": "Mathematical Methods 2018 E1 Q3b",
+   "reason": "The endpoints, minimum, intercepts and cosine shape over exactly one cycle are all correct and complete for the three marks. The audit flags only the absence of a rendered graph on the platform, not an error in the solution."
+  },
+  {
+   "label": "Mathematical Methods 2018 E2 Q2c",
+   "reason": "The audit describes an older version (0.0457, about 1560). The current stored working uses the correct values (0.0050, integral 1535.10, average 255.85) and is consistent with the final answer."
+  },
+  {
+   "label": "Mathematical Methods 2018 E2 Q5",
+   "reason": "The audit refers to an older version labelled 'Answer: E'. The current stored solution already says Answer: A, which matches its working (p = -16) and the official key."
+  },
+  {
+   "label": "methods 2019 E1 Q4b",
+   "reason": "The audit only flags the missing rendered graph (a platform/visual issue). The stored solution's transformation, endpoints, minimum and intersection coordinates are all correct and fully specify the sketch for the 2 marks."
+  },
+  {
+   "label": "methods 2019 E1 Q5a.ii",
+   "reason": "The audit concedes the prose specification is mathematically adequate; the only issue is the absent rendered graph, which is a platform visual matter, not a solution defect."
+  },
+  {
+   "label": "methods 2021 E1 Q4a",
+   "reason": "The audit confirms the sketch specification is correct; its only concern is the missing rendered graph, which is a platform visual issue. The asymptotes, intercepts and branch positions fully describe the sketch for the 3 marks."
+  },
+  {
+   "label": "Mathematical Methods 2022 E2 Q4d",
+   "reason": "Domain and rule are correct and the working is complete. Writing f^(-1): R -> R uses R as the codomain, which is the standard VCE convention (the same paper writes h^(-1): R -> R in part e), so the audit point is not an error."
+  },
+  {
+   "label": "Mathematical Methods 2025 E2 Q4e.ii",
+   "reason": "The current solution already draws the tangent at x = x1 approx 5.83 (point approx (5.83, 0.56), gradient approx 0.90, x-intercept x2 approx 5.2), all verified numerically; the audit's wrong-tangent finding refers to an older version. The only remaining issue is the lack of a rendered graph, which text cannot fix."
+  }
+ ]
+}
