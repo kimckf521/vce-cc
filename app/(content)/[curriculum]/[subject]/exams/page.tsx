@@ -4,7 +4,7 @@ import { PenLine, Calculator, CheckCircle, FileText } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
 import { prisma } from "@/lib/prisma";
 import { createClient } from "@/lib/supabase/server";
-import { getDbSubjectSlug, getSubjectMetadata } from "@/lib/subject-context";
+import { getDbSubjectSlug, getSubjectMetadata, subjectSearchName } from "@/lib/subject-context";
 import { SITE_URL } from "@/lib/site";
 import { examSlug } from "@/lib/exam-slug";
 import { daysBetweenISO, examDatePhrase, melbourneTodayISO, scheduledExamDate } from "@/lib/exam-schedule";
@@ -43,11 +43,14 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   const canonical = `${SITE_URL}/${curriculum}/${subject}/exams`;
   // Short subject name keeps the title under ~60 chars with the
   // "| ATAR Hero" template suffix (the full name ran to 70+).
-  const short = meta?.shortName ?? "Maths";
-  const shortLabel = short === "General" || short === "Foundation" ? `${short} Maths` : short;
+  // This hub is THE page for "past exams" queries; the subject landing pages
+  // (/methods etc.) target revision instead, so the two stop competing (GSC,
+  // Sep–Dec 2026: both sat around position 10–20 for the same queries).
+  // "Past Exams", not "Past Papers": in GSC, "past exams" queries outnumber
+  // "past papers" queries by more than 10 to 1.
   const since = subject === "foundation" ? "2023" : "2016";
-  const title = `VCE ${shortLabel} Past Papers & Worked Solutions`;
-  const description = `Every VCAA ${name.replace(/^VCE /, "")} past exam since ${since}, free. Practise year by year with step-by-step worked solutions${subject === "foundation" ? "" : " for Exam 1 and Exam 2"}.`;
+  const title = `VCE ${subjectSearchName(meta)} Past Exams & Worked Solutions`;
+  const description = `Every VCAA ${name.replace(/^VCE /, "")} past exam since ${since}, free, with answers and step-by-step worked solutions${subject === "foundation" ? "" : " for Exam 1 and Exam 2"}. Practise year by year.`;
   return {
     title,
     description,
@@ -289,7 +292,7 @@ export default async function ExamsPage({ params }: PageProps) {
       "@type": "BreadcrumbList",
       itemListElement: [
         { "@type": "ListItem", position: 1, name: "Home", item: `${SITE_URL}/` },
-        { "@type": "ListItem", position: 2, name: `${subjectDisplayName} past papers`, item: hubUrl },
+        { "@type": "ListItem", position: 2, name: `${subjectDisplayName} past exams`, item: hubUrl },
       ],
     },
     {
@@ -315,7 +318,7 @@ export default async function ExamsPage({ params }: PageProps) {
   return (
     <div>
       <JsonLd data={jsonLd} />
-      <h1 className="text-2xl lg:text-3xl font-bold text-gray-900 dark:text-gray-100 mb-2">{subjectDisplayName} past papers</h1>
+      <h1 className="text-2xl lg:text-3xl font-bold text-gray-900 dark:text-gray-100 mb-2">{subjectDisplayName} past exams</h1>
       <p className="text-gray-500 dark:text-gray-400 lg:text-base mb-6">
         Every VCAA {subjectDisplayName} exam, with questions and solutions.
       </p>

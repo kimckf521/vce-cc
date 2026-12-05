@@ -71,7 +71,7 @@ export default function MarketingFooter() {
               reach every subject's public exam library from any page. */}
           <div>
             <h3 className="text-sm font-semibold text-gray-900 dark:text-gray-100 uppercase tracking-wide">
-              Past papers
+              Past exams
             </h3>
             <ul className="mt-4 space-y-3 text-sm lg:text-base">
               <li>
@@ -79,7 +79,7 @@ export default function MarketingFooter() {
                   href="/vce/methods/exams"
                   className="text-gray-500 dark:text-gray-400 hover:text-brand-600 dark:hover:text-brand-400 transition-colors"
                 >
-                  Methods past papers
+                  Methods past exams
                 </Link>
               </li>
               <li>
@@ -87,7 +87,7 @@ export default function MarketingFooter() {
                   href="/vce/specialist/exams"
                   className="text-gray-500 dark:text-gray-400 hover:text-brand-600 dark:hover:text-brand-400 transition-colors"
                 >
-                  Specialist past papers
+                  Specialist past exams
                 </Link>
               </li>
               <li>
@@ -95,7 +95,7 @@ export default function MarketingFooter() {
                   href="/vce/general/exams"
                   className="text-gray-500 dark:text-gray-400 hover:text-brand-600 dark:hover:text-brand-400 transition-colors"
                 >
-                  General past papers
+                  General Maths past exams
                 </Link>
               </li>
               <li>
@@ -103,7 +103,7 @@ export default function MarketingFooter() {
                   href="/vce/foundation/exams"
                   className="text-gray-500 dark:text-gray-400 hover:text-brand-600 dark:hover:text-brand-400 transition-colors"
                 >
-                  Foundation past papers
+                  Foundation Maths past exams
                 </Link>
               </li>
             </ul>

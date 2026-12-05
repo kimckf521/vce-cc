@@ -177,6 +177,17 @@ export function getSubjectMetadata(slug: string): SubjectMetadata | undefined {
 }
 
 /**
+ * The subject name as students type it into Google, for SEO titles:
+ * "General Maths" / "Foundation Maths" (queries almost always add "maths"),
+ * but plain "Methods" / "Specialist", which keeps titles under ~60 chars with
+ * the "| ATAR Hero" suffix.
+ */
+export function subjectSearchName(meta: SubjectMetadata | undefined): string {
+  const short = meta?.shortName ?? "Maths";
+  return short === "General" || short === "Foundation" ? `${short} Maths` : short;
+}
+
+/**
  * Resolve the active subject for code paths outside the `[subject]/...` route
  * tree (Dashboard, Navbar, server actions called from user-scoped pages).
  *

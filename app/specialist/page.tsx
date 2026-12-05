@@ -8,9 +8,12 @@ import { SITE_URL, ORGANIZATION_ID } from "@/lib/site";
 import { socialMeta } from "@/lib/social-meta";
 
 export const metadata: Metadata = {
-  title: "VCE Specialist Revision: Past Exams & Practice",
+  // Revision intent on purpose: "past exams" queries belong to the
+  // /vce/specialist/exams hub; this page and the hub were competing for them
+  // (GSC, Sep–Dec 2026).
+  title: "VCE Specialist Maths Revision & Practice Questions",
   description:
-    "VCAA Specialist Mathematics past exams from 2016 with step-by-step worked solutions, topic drills and timed practice. For Victorian Year 12 students.",
+    "Revise VCE Specialist Maths by topic: real VCAA exam questions with step-by-step worked solutions, topic drills and timed practice. For Year 12 students.",
   alternates: { canonical: "/specialist" },
   ...socialMeta({
     title: "VCE Specialist Mathematics | ATAR Hero",
@@ -132,7 +135,7 @@ export default function SpecialistLandingPage() {
               href="/vce/specialist/exams"
               className="rounded-2xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 px-8 py-4 text-base lg:text-lg font-semibold text-gray-700 dark:text-gray-300 hover:border-brand-300 dark:hover:border-brand-600 transition-colors"
             >
-              Browse Specialist past papers
+              Browse Specialist past exams
             </Link>
           </div>
         </div>
@@ -249,7 +252,7 @@ export default function SpecialistLandingPage() {
             className="inline-flex items-center gap-2 rounded-2xl bg-brand-600 px-8 py-4 text-base lg:text-lg font-semibold text-white shadow-lg shadow-brand-600/20 hover:bg-brand-700 transition-all"
           >
             <FileText className="h-4 w-4" />
-            View all VCE Specialist past papers
+            View all VCE Specialist past exams
             <ArrowRight className="h-4 w-4" />
           </Link>
         </div>

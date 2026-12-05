@@ -8,9 +8,12 @@ import { SITE_URL, ORGANIZATION_ID } from "@/lib/site";
 import { socialMeta } from "@/lib/social-meta";
 
 export const metadata: Metadata = {
-  title: "VCE Foundation Maths: Past Exams & Revision",
+  // Revision intent on purpose: "past exams" queries belong to the
+  // /vce/foundation/exams hub; this page and the hub were competing for them
+  // (GSC, Sep–Dec 2026).
+  title: "VCE Foundation Maths Revision & Practice Questions",
   description:
-    "VCAA Foundation Mathematics past exams since 2023 with step-by-step worked solutions, topic drills and timed practice. For Victorian Year 11 and 12 students.",
+    "Revise VCE Foundation Maths by topic: real VCAA exam questions with step-by-step worked solutions, topic drills and timed practice. For Year 11 and 12.",
   alternates: { canonical: "/foundation" },
   ...socialMeta({
     title: "VCE Foundation Mathematics | ATAR Hero",
@@ -130,7 +133,7 @@ export default function FoundationLandingPage() {
               href="/vce/foundation/exams"
               className="rounded-2xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 px-8 py-4 text-base lg:text-lg font-semibold text-gray-700 dark:text-gray-300 hover:border-brand-300 dark:hover:border-brand-600 transition-colors"
             >
-              Browse Foundation past papers
+              Browse Foundation past exams
             </Link>
           </div>
         </div>
@@ -249,7 +252,7 @@ export default function FoundationLandingPage() {
             className="inline-flex items-center gap-2 rounded-2xl bg-brand-600 px-8 py-4 text-base lg:text-lg font-semibold text-white shadow-lg shadow-brand-600/20 hover:bg-brand-700 transition-all"
           >
             <FileText className="h-4 w-4" />
-            View all VCE Foundation past papers
+            View all VCE Foundation past exams
             <ArrowRight className="h-4 w-4" />
           </Link>
         </div>

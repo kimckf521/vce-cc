@@ -8,9 +8,12 @@ import { SITE_URL, ORGANIZATION_ID } from "@/lib/site";
 import { socialMeta } from "@/lib/social-meta";
 
 export const metadata: Metadata = {
-  title: "VCE General Maths: Past Exams & Revision",
+  // Revision intent on purpose: "past exams" queries belong to the
+  // /vce/general/exams hub, and both pages chasing them left each stuck near
+  // position 10 (GSC, Sep–Dec 2026).
+  title: "VCE General Maths Revision & Practice Questions",
   description:
-    "VCAA General Mathematics past exams from 2016 with step-by-step worked solutions, topic drills and timed practice. For Victorian Year 12 students.",
+    "Revise VCE General Maths by topic: real VCAA exam questions with step-by-step worked solutions, topic drills and timed practice. For Year 12 students.",
   alternates: { canonical: "/general" },
   ...socialMeta({
     title: "VCE General Mathematics | ATAR Hero",
@@ -131,7 +134,7 @@ export default function GeneralLandingPage() {
               href="/vce/general/exams"
               className="rounded-2xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 px-8 py-4 text-base lg:text-lg font-semibold text-gray-700 dark:text-gray-300 hover:border-brand-300 dark:hover:border-brand-600 transition-colors"
             >
-              Browse General Maths past papers
+              Browse General Maths past exams
             </Link>
           </div>
         </div>
@@ -250,7 +253,7 @@ export default function GeneralLandingPage() {
             className="inline-flex items-center gap-2 rounded-2xl bg-brand-600 px-8 py-4 text-base lg:text-lg font-semibold text-white shadow-lg shadow-brand-600/20 hover:bg-brand-700 transition-all"
           >
             <FileText className="h-4 w-4" />
-            View all VCE General Maths past papers
+            View all VCE General Maths past exams
             <ArrowRight className="h-4 w-4" />
           </Link>
         </div>

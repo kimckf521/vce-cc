@@ -21,7 +21,7 @@ import BackLink from "@/components/BackLink";
 import JsonLd from "@/components/JsonLd";
 import ExamCompleteButton from "@/components/ExamCompleteButton";
 import BackToTopButton from "@/components/BackToTopButton";
-import { getDbSubjectSlug, getSubjectMetadata, getUrlSubjectSlug } from "@/lib/subject-context";
+import { getDbSubjectSlug, getSubjectMetadata, getUrlSubjectSlug, subjectSearchName } from "@/lib/subject-context";
 import { SITE_URL } from "@/lib/site";
 import { examSlug, parseExamSlug } from "@/lib/exam-slug";
 import { groupSlugLookup } from "@/lib/question-slug";
@@ -89,8 +89,12 @@ function slugRedirectTarget(
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
   const { curriculum, subject, id } = await params;
   const meta = getSubjectMetadata(subject);
-  const name = meta?.displayName ?? "VCE Mathematics";
-  const short = meta?.shortName ?? "Methods";
+  // Without "VCE ": the descriptions already say "VCAA", and "VCAA VCE
+  // General Mathematics" read as a stutter in the snippet.
+  const name = (meta?.displayName ?? "VCE Mathematics").replace(/^VCE /, "");
+  // "General Maths", not "General": that is what students search
+  // ("general maths exam 2 2026").
+  const short = subjectSearchName(meta);
   const exam = await resolveExam(subject, id);
   // Throw (rather than return noindex) so the response is a real 404. This
   // only works because the route has NO loading.tsx: a route-level Suspense
@@ -144,9 +148,10 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
             workingPdfUrl(exam.pdfUrl) ? "A link to the official paper, the" : "The"
           } topic breakdown from past papers, and free worked solutions as they're published.`
         : `When the ${exam.year} VCAA ${name} ${examLabel} is sat, what it covers, and the topic breakdown from past papers. Worked solutions land here once VCAA publishes the paper. Free.`
-      : solutionsOnly
-        ? `Step-by-step worked solutions to the ${exam.year} VCAA ${name} ${examLabel}, question by question. Free.`
-        : `Every question from the ${exam.year} VCAA ${name} ${examLabel}, with full worked solutions. Free.`;
+      : // "answers" is how many students search ("methods exam 1 2026 answers").
+        solutionsOnly
+        ? `Answers and step-by-step worked solutions to the ${exam.year} VCAA ${name} ${examLabel}, question by question. Free.`
+        : `Every question from the ${exam.year} VCAA ${name} ${examLabel}, with answers and full worked solutions. Free.`;
   return {
     title,
     description,
@@ -373,7 +378,7 @@ async function ExamBody({ params }: PageProps) {
         {
           "@type": "ListItem",
           position: 2,
-          name: `${subjectDisplayName} past papers`,
+          name: `${subjectDisplayName} past exams`,
           item: examsHref ? `${SITE_URL}${examsHref}` : `${SITE_URL}/${curriculum}/${subjectSlug}/exams`,
         },
         { "@type": "ListItem", position: 3, name: title, item: canonicalUrl },
@@ -702,7 +707,8 @@ async function ExamBody({ params }: PageProps) {
               href={examsHref}
               className="inline-flex items-center rounded-xl border border-gray-200 dark:border-gray-700 px-3 py-2 text-sm font-medium text-gray-700 dark:text-gray-300 hover:border-brand-300 dark:hover:border-brand-700 hover:text-brand-700 dark:hover:text-brand-300 transition-colors"
             >
-              All {subjectShortName} papers
+              {/* Anchor text for the hub's target query, from every paper page. */}
+              All {subjectSearchName(subjectMeta)} past exams
             </Link>
           </div>
         </nav>

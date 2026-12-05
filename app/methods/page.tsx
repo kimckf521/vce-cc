@@ -8,9 +8,12 @@ import { SITE_URL, ORGANIZATION_ID } from "@/lib/site";
 import { socialMeta } from "@/lib/social-meta";
 
 export const metadata: Metadata = {
-  title: "VCE Methods Revision: Past Exams & Practice",
+  // Revision intent on purpose: "past exams" queries belong to the
+  // /vce/methods/exams hub, and both pages chasing them left each stuck around
+  // position 15–20 (GSC, Sep–Dec 2026).
+  title: "VCE Maths Methods Revision & Practice Questions",
   description:
-    "VCAA Mathematical Methods past exams from 2016 with step-by-step worked solutions, topic drills and timed practice. For Victorian Year 12 students.",
+    "Revise VCE Maths Methods by topic: real VCAA exam questions with step-by-step worked solutions, topic drills and timed practice. For Year 12 students.",
   alternates: { canonical: "/methods" },
   ...socialMeta({
     title: "VCE Mathematical Methods | ATAR Hero",
@@ -129,7 +132,7 @@ export default function MethodsLandingPage() {
               href="/vce/methods/exams"
               className="rounded-2xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 px-8 py-4 text-base lg:text-lg font-semibold text-gray-700 dark:text-gray-300 hover:border-brand-300 dark:hover:border-brand-600 transition-colors"
             >
-              Browse Methods past papers
+              Browse Methods past exams
             </Link>
           </div>
         </div>
@@ -239,7 +242,7 @@ export default function MethodsLandingPage() {
             className="inline-flex items-center gap-2 rounded-2xl bg-brand-600 px-8 py-4 text-base lg:text-lg font-semibold text-white shadow-lg shadow-brand-600/20 hover:bg-brand-700 transition-all"
           >
             <FileText className="h-4 w-4" />
-            View all VCE Methods past papers
+            View all VCE Methods past exams
             <ArrowRight className="h-4 w-4" />
           </Link>
         </div>
