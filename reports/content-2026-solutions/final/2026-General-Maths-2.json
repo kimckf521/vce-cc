@@ -1,0 +1,544 @@
+[
+ {
+  "section": null,
+  "questionNumber": 1,
+  "part": "a",
+  "marks": 1,
+  "topicSlug": "data-analysis-probability-and-statistics",
+  "difficulty": "EASY",
+  "answer": "0.66",
+  "solution": "**Step 1** *(1 mark)*\n\nRange = largest value − smallest value.\n\n$7.82 - 7.16 = 0.66$"
+ },
+ {
+  "section": null,
+  "questionNumber": 1,
+  "part": "b",
+  "marks": 1,
+  "topicSlug": "data-analysis-probability-and-statistics",
+  "difficulty": "EASY",
+  "answer": "25%",
+  "solution": "**Step 1** *(1 mark)*\n\nThree of the 12 countries (7.82, 7.64 and 7.56) are above 7.55.\n\n$\\dfrac{3}{12} \\times 100\\% = 25\\%$"
+ },
+ {
+  "section": null,
+  "questionNumber": 2,
+  "part": "a",
+  "marks": 1,
+  "topicSlug": "data-analysis-probability-and-statistics",
+  "difficulty": "EASY",
+  "answer": "46",
+  "solution": "**Step 1** *(1 mark)*\n\nAdd the frequencies of every class below 5.00.\n\n$0 + 1 + 1 + 14 + 30 = 46$ countries"
+ },
+ {
+  "section": null,
+  "questionNumber": 2,
+  "part": "b",
+  "marks": 1,
+  "topicSlug": "data-analysis-probability-and-statistics",
+  "difficulty": "EASY",
+  "answer": "Add bars: 2.00–3.00 height 1, 4.00–5.00 height 30, 5.00–6.00 height 38, 7.00–8.00 height 12",
+  "solution": "**Step 1** *(1 mark)*\n\nThe bars already drawn are for 1.00–2.00, 3.00–4.00 and 6.00–7.00. Draw the missing bars with heights equal to the class frequencies:\n\n- 2.00–3.00: height 1\n- 4.00–5.00: height 30\n- 5.00–6.00: height 38\n- 7.00–8.00: height 12\n\nThe classes 0–1.00, 8.00–9.00 and 9.00–10.00 have frequency 0, so they have no bar."
+ },
+ {
+  "section": null,
+  "questionNumber": 2,
+  "part": "c",
+  "marks": 1,
+  "topicSlug": "data-analysis-probability-and-statistics",
+  "difficulty": "MEDIUM",
+  "answer": "No – the median is in the 5.00–5.99 class",
+  "solution": "**Step 1** *(1 mark)*\n\nWith $n = 141$, the median is the $\\dfrac{141+1}{2} = 71\\text{st}$ value.\n\nCumulative frequencies: 46 countries score below 5.00 and $46 + 38 = 84$ score below 6.00, so the 71st value lies in the 5.00–5.99 class.\n\nThe median must be between 5.00 and 5.99, so it cannot be 6.19. The student is **not** correct."
+ },
+ {
+  "section": null,
+  "questionNumber": 2,
+  "part": "d",
+  "marks": 1,
+  "topicSlug": "data-analysis-probability-and-statistics",
+  "difficulty": "MEDIUM",
+  "answer": "6.02",
+  "solution": "**Step 1** *(1 mark)*\n\nThe mean is as large as possible when every score takes the largest value in its class (1.99, 2.99, …, 7.99).\n\n$$\\bar{x}_{\\max} = \\dfrac{1(1.99) + 1(2.99) + 14(3.99) + 30(4.99) + 38(5.99) + 45(6.99) + 12(7.99)}{141} = \\dfrac{848.59}{141} \\approx 6.02$$"
+ },
+ {
+  "section": null,
+  "questionNumber": 3,
+  "part": "a",
+  "marks": 1,
+  "topicSlug": "data-analysis-probability-and-statistics",
+  "difficulty": "EASY",
+  "answer": "13.5%",
+  "solution": "**Step 1** *(1 mark)*\n\n$z = \\dfrac{80-72}{8} = 1$ and $z = \\dfrac{88-72}{8} = 2$\n\nBetween $z = 1$ and $z = 2$ lies $\\dfrac{95\\% - 68\\%}{2} = 13.5\\%$."
+ },
+ {
+  "section": null,
+  "questionNumber": 3,
+  "part": "b",
+  "marks": 1,
+  "topicSlug": "data-analysis-probability-and-statistics",
+  "difficulty": "EASY",
+  "answer": "320",
+  "solution": "**Step 1** *(1 mark)*\n\n$z = \\dfrac{64-72}{8} = -1$, and $\\dfrac{100\\% - 68\\%}{2} = 16\\%$ of scores lie below $z = -1$.\n\n$0.16 \\times 2000 = 320$ students"
+ },
+ {
+  "section": null,
+  "questionNumber": 3,
+  "part": "c",
+  "marks": 2,
+  "topicSlug": "data-analysis-probability-and-statistics",
+  "difficulty": "MEDIUM",
+  "answer": "93.6",
+  "solution": "**Step 1** *(1 mark)*\n\nConvert the standardised quartiles to scores using $x = \\bar{x} + z s$.\n\n$Q_3 = 72 + 0.675 \\times 8 = 77.4$\n\n$Q_1 = 72 - 0.675 \\times 8 = 66.6$\n\n$\\text{IQR} = 77.4 - 66.6 = 10.8$\n\n**Step 2** *(1 mark)*\n\n$\\text{upper fence} = Q_3 + 1.5 \\times \\text{IQR} = 77.4 + 1.5 \\times 10.8 = 93.6$"
+ },
+ {
+  "section": null,
+  "questionNumber": 4,
+  "part": "a",
+  "marks": 1,
+  "topicSlug": "data-analysis-probability-and-statistics",
+  "difficulty": "EASY",
+  "answer": "14%",
+  "solution": "**Step 1** *(1 mark)*\n\nShort sleepers in total: $7 + 27 + 16 = 50$. Of these, 7 reported high happiness.\n\n$\\dfrac{7}{50} \\times 100\\% = 14\\%$"
+ },
+ {
+  "section": null,
+  "questionNumber": 4,
+  "part": "b",
+  "marks": 1,
+  "topicSlug": "data-analysis-probability-and-statistics",
+  "difficulty": "MEDIUM",
+  "answer": "20%",
+  "solution": "**Step 1** *(1 mark)*\n\nCombine the very long and long rows.\n\nTotal: $(17 + 7 + 6) + (17 + 23 + 10) = 30 + 50 = 80$\n\nLow happiness: $6 + 10 = 16$\n\n$\\dfrac{16}{80} \\times 100\\% = 20\\%$"
+ },
+ {
+  "section": null,
+  "questionNumber": 5,
+  "part": "a",
+  "marks": 1,
+  "topicSlug": "data-analysis-probability-and-statistics",
+  "difficulty": "EASY",
+  "answer": "Line through (0, 4.36) and (200 000, 7.44)",
+  "solution": "**Step 1** *(1 mark)*\n\nFind two points on the line that are far apart.\n\nAt $\\text{income} = 0$: $\\text{happiness index} = 4.36$\n\nAt $\\text{income} = 200\\,000$: $4.36 + 0.0000154 \\times 200\\,000 = 7.44$\n\nRule a straight line through $(0, 4.36)$ and $(200\\,000, 7.44)$, extending it across the plotted data (it reaches about 8.21 at an income of 250 000)."
+ },
+ {
+  "section": null,
+  "questionNumber": 5,
+  "part": "b",
+  "marks": 1,
+  "topicSlug": "data-analysis-probability-and-statistics",
+  "difficulty": "EASY",
+  "answer": "5.67",
+  "solution": "**Step 1** *(1 mark)*\n\n$\\text{happiness index} = 4.36 + 0.0000154 \\times 85\\,000 = 4.36 + 1.309 = 5.669 \\approx 5.67$"
+ },
+ {
+  "section": null,
+  "questionNumber": 5,
+  "part": "c",
+  "marks": 1,
+  "topicSlug": "data-analysis-probability-and-statistics",
+  "difficulty": "EASY",
+  "answer": "0.154",
+  "solution": "**Step 1** *(1 mark)*\n\nThe slope is the increase per one-dollar increase in income, so for a 10 000 increase:\n\n$0.0000154 \\times 10\\,000 = 0.154$"
+ },
+ {
+  "section": null,
+  "questionNumber": 5,
+  "part": "d",
+  "marks": 1,
+  "topicSlug": "data-analysis-probability-and-statistics",
+  "difficulty": "MEDIUM",
+  "answer": "1.34",
+  "solution": "**Step 1** *(1 mark)*\n\nThe coefficient of determination is $r^2 = 0.6569$. The slope is positive, so $r = \\sqrt{0.6569} \\approx 0.81049$.\n\nRearrange $b = r\\dfrac{s_y}{s_x}$:\n\n$$s_y = \\dfrac{b \\, s_x}{r} = \\dfrac{0.0000154 \\times 70\\,707.65}{0.81049\\ldots} \\approx 1.34$$"
+ },
+ {
+  "section": null,
+  "questionNumber": 5,
+  "part": "e",
+  "marks": 1,
+  "topicSlug": "data-analysis-probability-and-statistics",
+  "difficulty": "EASY",
+  "answer": "1.81",
+  "solution": "**Step 1** *(1 mark)*\n\nPredicted value: $4.36 + 0.0000154 \\times 69\\,015 = 5.4228\\ldots$\n\n$\\text{residual} = \\text{actual} - \\text{predicted} = 7.23 - 5.4228\\ldots \\approx 1.81$"
+ },
+ {
+  "section": null,
+  "questionNumber": 5,
+  "part": "f",
+  "marks": 1,
+  "topicSlug": "data-analysis-probability-and-statistics",
+  "difficulty": "MEDIUM",
+  "answer": "0.77",
+  "solution": "**Step 1** *(1 mark)*\n\nDoubling the income means an increase of 50 000.\n\n$\\text{predicted increase} = 0.0000154 \\times 50\\,000 = 0.77$"
+ },
+ {
+  "section": null,
+  "questionNumber": 5,
+  "part": "g",
+  "marks": 2,
+  "topicSlug": "data-analysis-probability-and-statistics",
+  "difficulty": "MEDIUM",
+  "answer": "happiness index = −4.069 + 2.699 × log10(income)",
+  "solution": "**Step 1** *(1 mark)*\n\nUsing CAS, perform linear regression with $\\log_{10}(\\text{income})$ as the explanatory ($x$) variable and happiness index as the response ($y$) variable.\n\nIntercept $a = -4.0690\\ldots \\approx -4.069$\n\n**Step 2** *(1 mark)*\n\nSlope $b = 2.6989\\ldots \\approx 2.699$\n\n$$\\text{happiness index} = -4.069 + 2.699 \\times \\log_{10}(\\text{income})$$"
+ },
+ {
+  "section": null,
+  "questionNumber": 6,
+  "part": null,
+  "marks": 2,
+  "topicSlug": "data-analysis-probability-and-statistics",
+  "difficulty": "EASY",
+  "answer": "Increasing trend, seasonality, no outliers",
+  "solution": "**Step 1** *(2 marks)*\n\nAny three of the following features:\n\n- **Increasing (upward) trend**: the index rises from about 4.4 at the start to about 8–10 by the end.\n- **Seasonality**: peaks and troughs repeat roughly every 12 months (for example, peaks near months 7, 21, 32 and 42).\n- **No outliers**: no point sits well away from the overall pattern.\n- **Irregular fluctuation**: small random variation from month to month on top of the trend and seasonal pattern.",
+  "note": "Qualitative judgement from the plot: the peaks are about 10 to 14 months apart, read here as seasonality. VCAA may accept other valid sets of features."
+ },
+ {
+  "section": null,
+  "questionNumber": 7,
+  "part": null,
+  "marks": 2,
+  "topicSlug": "data-analysis-probability-and-statistics",
+  "difficulty": "HARD",
+  "answer": "5.59",
+  "solution": "**Step 1** *(1 mark)*\n\nSeasonal indices sum to 12, so the December index is $12 - 10.813 = 1.187$.\n\nThe seasonal index is the actual value ÷ the yearly mean, so the yearly mean is $\\dfrac{6.91}{1.187} = 5.8214\\ldots$ and the yearly total is $12 \\times 5.8214\\ldots = 69.8568\\ldots$\n\nSeptember + October $= 69.8568\\ldots - 58.14 = 11.7168\\ldots$\n\n(Check: September $= 0.961 \\times 5.8214\\ldots \\approx 5.594$ and October $\\approx 6.122$.)\n\n**Step 2** *(1 mark)*\n\nThe three-mean smoothed value for September is the average of August, September and October.\n\n$$\\dfrac{5.04 + 11.7168\\ldots}{3} = 5.5856\\ldots \\approx 5.59$$"
+ },
+ {
+  "section": null,
+  "questionNumber": 8,
+  "part": "a",
+  "marks": 1,
+  "topicSlug": "algebra-number-and-structure",
+  "difficulty": "EASY",
+  "answer": "43350",
+  "solution": "**Step 1** *(1 mark)*\n\n$V_1 = 0.85 \\times 60\\,000 = 51\\,000$\n\n$V_2 = 0.85 \\times 51\\,000 = 43\\,350$\n\nThe van is worth \\$43 350 after two years."
+ },
+ {
+  "section": null,
+  "questionNumber": 8,
+  "part": "b",
+  "marks": 1,
+  "topicSlug": "algebra-number-and-structure",
+  "difficulty": "EASY",
+  "answer": "15%",
+  "solution": "**Step 1** *(1 mark)*\n\nEach year the value is multiplied by $0.85 = 1 - 0.15$, so it loses 15% of its value.\n\nThe annual depreciation rate is 15%."
+ },
+ {
+  "section": null,
+  "questionNumber": 8,
+  "part": "c",
+  "marks": 1,
+  "topicSlug": "algebra-number-and-structure",
+  "difficulty": "EASY",
+  "answer": "V_n = 60000 × 0.85^n",
+  "solution": "**Step 1** *(1 mark)*\n\nFor $u_{n+1} = R\\,u_n$ the rule is $u_n = R^n u_0$:\n\n$V_n = 60\\,000 \\times 0.85^n$"
+ },
+ {
+  "section": null,
+  "questionNumber": 9,
+  "part": "a",
+  "marks": 1,
+  "topicSlug": "algebra-number-and-structure",
+  "difficulty": "EASY",
+  "answer": "560",
+  "solution": "**Step 1** *(1 mark)*\n\nAccount A: $4000 + 5 \\times (0.045 \\times 4000) = 4000 + 900 = 4900$\n\nAccount B: $3500 + 5 \\times (0.048 \\times 3500) = 3500 + 840 = 4340$\n\nDifference: $4900 - 4340 = 560$, so A exceeds B by \\$560."
+ },
+ {
+  "section": null,
+  "questionNumber": 9,
+  "part": "b",
+  "marks": 2,
+  "topicSlug": "algebra-number-and-structure",
+  "difficulty": "MEDIUM",
+  "answer": "T_0 = 7500, T_{n+1} = T_n + 348",
+  "solution": "**Step 1** *(1 mark)*\n\nInitial combined value: $T_0 = 4000 + 3500 = 7500$\n\n**Step 2** *(1 mark)*\n\nSimple interest adds a fixed amount each year:\n\n$0.045 \\times 4000 + 0.048 \\times 3500 = 180 + 168 = 348$\n\n$$T_0 = 7500, \\quad T_{n+1} = T_n + 348$$"
+ },
+ {
+  "section": null,
+  "questionNumber": 10,
+  "part": "a",
+  "marks": 1,
+  "topicSlug": "algebra-number-and-structure",
+  "difficulty": "MEDIUM",
+  "answer": "No – the decreases are not constant",
+  "solution": "**Step 1** *(1 mark)*\n\nFind the decrease between consecutive points.\n\n$250\\,000 - 249\\,050 = 950$\n\n$249\\,050 - 248\\,096.20 = 953.80$\n\n$248\\,096.20 - 247\\,138.58 = 957.62$\n\nThe decreases are not equal, so the gradient changes. The points do **not** lie on a straight line."
+ },
+ {
+  "section": null,
+  "questionNumber": 10,
+  "part": "b",
+  "marks": 1,
+  "topicSlug": "algebra-number-and-structure",
+  "difficulty": "EASY",
+  "answer": "250000 + interest − 1950 = 249050, so interest = 1000",
+  "solution": "**Step 1** *(1 mark)*\n\nValue after one month = initial value + interest − payment:\n\n$249\\,050 = 250\\,000 + I - 1950$\n\n$I = 249\\,050 - 250\\,000 + 1950 = 1000$\n\nSo the interest in the first month is \\$1000."
+ },
+ {
+  "section": null,
+  "questionNumber": 10,
+  "part": "c",
+  "marks": 1,
+  "topicSlug": "algebra-number-and-structure",
+  "difficulty": "MEDIUM",
+  "answer": "A_0 = 250000, A_{n+1} = 1.004A_n − 1950",
+  "solution": "**Step 1** *(1 mark)*\n\nMonthly interest rate: $\\dfrac{1000}{250\\,000} = 0.004 = 0.4\\%$, so $R = 1.004$.\n\n$$A_0 = 250\\,000, \\quad A_{n+1} = 1.004A_n - 1950$$\n\n(Check: $1.004 \\times 249\\,050 - 1950 = 248\\,096.20$.)"
+ },
+ {
+  "section": null,
+  "questionNumber": 10,
+  "part": "d",
+  "marks": 1,
+  "topicSlug": "algebra-number-and-structure",
+  "difficulty": "HARD",
+  "answer": "1936.40",
+  "solution": "**Step 1** *(1 mark)*\n\nUsing a financial solver with $PV = -250\\,000$, $PMT = 1950$, $FV = 0$, $I\\% = 5.12$, $P/Y = C/Y = 12$:\n\n$N = 185.99\\ldots$, so there are 185 full payments of \\$1950 and one final, smaller payment.\n\nUsing CAS, after 185 payments the balance is about $1928.17$. One more month of interest gives\n\n$1928.17\\ldots \\times \\left(1 + \\dfrac{0.0512}{12}\\right) \\approx 1936.40$\n\nThe final payment is \\$1936.40."
+ },
+ {
+  "section": null,
+  "questionNumber": 11,
+  "part": null,
+  "marks": 2,
+  "topicSlug": "algebra-number-and-structure",
+  "difficulty": "HARD",
+  "answer": "Larger repayment = \\$1404.83; total repayments = 602",
+  "solution": "**Step 1** *(1 mark)*\n\nUsing a financial solver ($PV = 500\\,000$, $PMT = -1303.02$, $I\\% = 4.66$, $P/Y = C/Y = 26$, $FV = 0$): $N = 649.99\\ldots$, so the loan is scheduled for 650 repayments.\n\nThe balance after the reduction is $500\\,000 - 97\\,764.34 = 402\\,235.66$. Solving with $FV = -402\\,235.66$ gives $N = 200$ repayments made so far.\n\nRemaining repayments originally: $650 - 200 = 450$. With 48 fewer: $450 - 48 = 402$.\n\nSolve with $N = 402$, $PV = 402\\,235.66$, $FV = 0$: $PMT \\approx -1404.83$.\n\nThe larger fortnightly repayment is \\$1404.83.\n\n**Step 2** *(1 mark)*\n\nTotal number of repayments $= 200 + 402 = 602$ (that is, $650 - 48$)."
+ },
+ {
+  "section": null,
+  "questionNumber": 12,
+  "part": "a",
+  "marks": 1,
+  "topicSlug": "functions-relations-and-graphs",
+  "difficulty": "EASY",
+  "answer": "[1 2 3]",
+  "solution": "**Step 1** *(1 mark)*\n\nMultiply the frequencies by the points value of each goal type, using the row matrix $\\begin{bmatrix} 1 & 2 & 3 \\end{bmatrix}$:\n\n$$\\begin{bmatrix} 1 & 2 & 3 \\end{bmatrix} \\times \\begin{bmatrix} 8 \\\\ 22 \\\\ 5 \\end{bmatrix} = 1(8) + 2(22) + 3(5) = 8 + 44 + 15 = 67$$"
+ },
+ {
+  "section": null,
+  "questionNumber": 12,
+  "part": "b",
+  "marks": 1,
+  "topicSlug": "functions-relations-and-graphs",
+  "difficulty": "EASY",
+  "answer": "39 two-point field goals were scored in the game in total (both teams)",
+  "solution": "**Step 1** *(1 mark)*\n\nMultiplying by the column of ones adds each row, that is, the Dragons' and Echidnas' counts for each goal type.\n\nRow 2 is the two-point field goals, so $q_{21} = 22 + 17 = 39$ is the total number of two-point field goals scored by both teams combined in the game."
+ },
+ {
+  "section": null,
+  "questionNumber": 12,
+  "part": "c",
+  "marks": 1,
+  "topicSlug": "functions-relations-and-graphs",
+  "difficulty": "MEDIUM",
+  "answer": "diag(0, 5, 4) × [1;2;3] = [0;10;12]",
+  "solution": "**Step 1** *(1 mark)*\n\nPut the number of each goal type on the leading diagonal, so that each row multiplies only its own points value:\n\n$$\\begin{bmatrix} 0 & 0 & 0 \\\\ 0 & 5 & 0 \\\\ 0 & 0 & 4 \\end{bmatrix} \\times \\begin{bmatrix} 1 \\\\ 2 \\\\ 3 \\end{bmatrix} = \\begin{bmatrix} 0 \\\\ 10 \\\\ 12 \\end{bmatrix}$$\n\nThat is 0 points from free throws, 10 from two-point goals and 12 from three-point goals."
+ },
+ {
+  "section": null,
+  "questionNumber": 12,
+  "part": "d",
+  "marks": 1,
+  "topicSlug": "functions-relations-and-graphs",
+  "difficulty": "EASY",
+  "answer": "1/20 (0.05)",
+  "solution": "**Step 1** *(1 mark)*\n\nAverage per game = season total ÷ 20, so multiply $G$ by $\\dfrac{1}{20} = 0.05$."
+ },
+ {
+  "section": null,
+  "questionNumber": 13,
+  "part": "a",
+  "marks": 1,
+  "topicSlug": "functions-relations-and-graphs",
+  "difficulty": "EASY",
+  "answer": "Rows C: 1 0 1 1; R: 1 1 0 1; S: 1 1 1 0",
+  "solution": "**Step 1** *(1 mark)*\n\nCoaches, referees and supervisors can each talk to every other group, so every off-diagonal entry in their rows is 1. The diagonal stays 0.\n\n$$J = \\begin{bmatrix} 0 & 1 & 0 & 0 \\\\ 1 & 0 & 1 & 1 \\\\ 1 & 1 & 0 & 1 \\\\ 1 & 1 & 1 & 0 \\end{bmatrix}$$\n\n(rows and columns in the order $P, C, R, S$)"
+ },
+ {
+  "section": null,
+  "questionNumber": 13,
+  "part": "b",
+  "marks": 1,
+  "topicSlug": "functions-relations-and-graphs",
+  "difficulty": "MEDIUM",
+  "answer": "Coaches",
+  "solution": "**Step 1** *(1 mark)*\n\nPlayers can only send to coaches, so every two-step link from players goes $P \\to C \\to ?$.\n\nCoaches send to $P$, $R$ and $S$, but not to themselves. (Row $P$ of $J^2$ is $\\begin{bmatrix} 1 & 0 & 1 & 1 \\end{bmatrix}$.)\n\nSo players have no two-step communication link with the **coaches**."
+ },
+ {
+  "section": null,
+  "questionNumber": 14,
+  "part": "a",
+  "marks": 1,
+  "topicSlug": "functions-relations-and-graphs",
+  "difficulty": "MEDIUM",
+  "answer": "p11",
+  "solution": "**Step 1** *(1 mark)*\n\nRow 1 of $PK$ gives the first division's court. For it to stay A (row 1 of $K$), row 1 of $P$ must pick out column 1.\n\nThe element is $p_{11}$.\n\n(For reference, $P$ has 1s at $p_{11}$, $p_{23}$, $p_{34}$ and $p_{42}$.)"
+ },
+ {
+  "section": null,
+  "questionNumber": 14,
+  "part": "b",
+  "marks": 1,
+  "topicSlug": "functions-relations-and-graphs",
+  "difficulty": "MEDIUM",
+  "answer": "7",
+  "solution": "**Step 1** *(1 mark)*\n\nThe second division follows B → C → D → B, a three-game cycle, so it is on court B in games 1, 4, 7, 10, 13, 16 and 19.\n\nThat is 7 times in 20 games."
+ },
+ {
+  "section": null,
+  "questionNumber": 15,
+  "part": "a",
+  "marks": 1,
+  "topicSlug": "functions-relations-and-graphs",
+  "difficulty": "EASY",
+  "answer": "L loop 0.8, L→R 0.2, R→L 0.4, R loop 0.6",
+  "solution": "**Step 1** *(1 mark)*\n\nEach column of $T$ gives the arrows leaving a state.\n\n- From L: a loop on L labelled 0.8, and an arrow L → R labelled 0.2\n- From R: an arrow R → L labelled 0.4, and a loop on R labelled 0.6"
+ },
+ {
+  "section": null,
+  "questionNumber": 15,
+  "part": "b.i",
+  "marks": 1,
+  "topicSlug": "functions-relations-and-graphs",
+  "difficulty": "MEDIUM",
+  "answer": "280",
+  "solution": "**Step 1** *(1 mark)*\n\nFrom L to R: $0.2 \\times 1000 = 200$\n\nFrom R to L: $0.4 \\times 200 = 80$\n\nTotal changing: $200 + 80 = 280$ players"
+ },
+ {
+  "section": null,
+  "questionNumber": 15,
+  "part": "b.ii",
+  "marks": 1,
+  "topicSlug": "functions-relations-and-graphs",
+  "difficulty": "MEDIUM",
+  "answer": "400",
+  "solution": "**Step 1** *(1 mark)*\n\nUsing CAS, compute $T^n S_0$ for large $n$ (e.g. $n = 50$):\n\n$$T^{50} S_0 \\approx \\begin{bmatrix} 800 \\\\ 400 \\end{bmatrix}$$\n\nIn the long term, 400 players are expected in the regional competition."
+ },
+ {
+  "section": null,
+  "questionNumber": 15,
+  "part": "c",
+  "marks": 1,
+  "topicSlug": "functions-relations-and-graphs",
+  "difficulty": "MEDIUM",
+  "answer": "a = 0.85, b = 0.15",
+  "solution": "**Step 1** *(1 mark)*\n\nCurrent players next season: $1200a + 180 = 1200$, so $a = \\dfrac{1020}{1200} = 0.85$.\n\nEach current player either stays or leaves, so the column sums to 1: $b = 1 - 0.85 = 0.15$.\n\n$a = 0.85$, $b = 0.15$"
+ },
+ {
+  "section": null,
+  "questionNumber": 16,
+  "part": "a",
+  "marks": 1,
+  "topicSlug": "functions-relations-and-graphs",
+  "difficulty": "EASY",
+  "answer": "An electorate cannot border itself (no loops)",
+  "solution": "**Step 1** *(1 mark)*\n\nA leading-diagonal element counts the land borders between an electorate and itself. No electorate shares a border with itself, so there are no loops and every diagonal entry is 0."
+ },
+ {
+  "section": null,
+  "questionNumber": 16,
+  "part": "b",
+  "marks": 1,
+  "topicSlug": "functions-relations-and-graphs",
+  "difficulty": "MEDIUM",
+  "answer": "Bass B, Braddon A, Clark E, Franklin D, Lyons C",
+  "solution": "**Step 1** *(1 mark)*\n\nRow sums (degrees) from the adjacency matrix: $A = 3$, $B = 2$, $C = 5$, $D = 4$, $E = 2$.\n\n- Lyons (5) → C; Franklin (4) → D; Braddon (3) → A\n- Bass and Clark both have degree 2. Bass borders Braddon (A), and only B borders A, so Bass → B and Clark → E.\n\n| Electorate | Letter |\n|---|---|\n| Bass | B |\n| Braddon | A |\n| Clark | E |\n| Franklin | D |\n| Lyons | C |"
+ },
+ {
+  "section": null,
+  "questionNumber": 16,
+  "part": "c",
+  "marks": 1,
+  "topicSlug": "functions-relations-and-graphs",
+  "difficulty": "EASY",
+  "answer": "Add vertex B with edges B–A and B–C",
+  "solution": "**Step 1** *(1 mark)*\n\nThe drawn edges (A–D, A–C, C–E, D–E and two C–D edges) already match the matrix for A, C, D and E.\n\nVertex B is missing. From row B of the matrix, B borders only A and C.\n\nDraw vertex B with one edge to A and one edge to C."
+ },
+ {
+  "section": null,
+  "questionNumber": 17,
+  "part": "a",
+  "marks": 1,
+  "topicSlug": "functions-relations-and-graphs",
+  "difficulty": "EASY",
+  "answer": "428 km",
+  "solution": "**Step 1** *(1 mark)*\n\nThe shortest route is Hobart – Ross – Launceston – Devonport – Stanley:\n\n$120 + 81 + 103 + 124 = 428$ km\n\n(Other routes are longer, e.g. via Launceston and Cradle Mountain: $120 + 81 + 150 + 183 = 534$ km.)"
+ },
+ {
+  "section": null,
+  "questionNumber": 17,
+  "part": "b",
+  "marks": 1,
+  "topicSlug": "functions-relations-and-graphs",
+  "difficulty": "HARD",
+  "answer": "Launceston",
+  "solution": "**Step 1** *(1 mark)*\n\nRoss, Mount Field and Coles Bay each have only two edges, and one of each goes to Hobart. A route that starts and ends at Hobart uses only two of Hobart's three edges, so one of these three locations must be reached as a there-and-back detour from its other neighbour, and that neighbour is visited twice. Test each option:\n\n- Detour to Mount Field (Queenstown twice): Hobart's edges go to Ross and Coles Bay, so Ross and Bay of Fires both lead into Launceston. Launceston then needs a third edge to reach the western locations, so it would also be visited twice. Not allowed.\n- Detour to Coles Bay (Bay of Fires twice): Bay of Fires can only be entered from Launceston, so the detour Launceston – Bay of Fires – Coles Bay – Bay of Fires – Launceston also visits Launceston twice. Not allowed.\n- Detour to Ross (Launceston twice): this works, for example\n\nHobart – Mount Field – Queenstown – Strahan – Stanley – Cradle Mountain – Devonport – Launceston – Ross – Launceston – Bay of Fires – Coles Bay – Hobart\n\nThe location visited twice is **Launceston**.",
+  "note": "Exhaustive search also finds walks where the driver passes back through Hobart mid-route (e.g. Hobart–Ross–Hobart–…). Hobart is the start/end point, so the intended answer is taken to be Launceston."
+ },
+ {
+  "section": null,
+  "questionNumber": 17,
+  "part": "c",
+  "marks": 1,
+  "topicSlug": "functions-relations-and-graphs",
+  "difficulty": "HARD",
+  "answer": "Queenstown",
+  "solution": "**Step 1** *(1 mark)*\n\nIf Ross–Queenstown is added, Mount Field and Coles Bay still have degree 2. A Hamiltonian cycle must use Hobart–Mount Field, Mount Field–Queenstown, Hobart–Coles Bay, Coles Bay–Bay of Fires and Bay of Fires–Launceston.\n\nHobart is then full, so Ross must use its edges to Launceston and Queenstown. That closes the cycle Hobart – Mount Field – Queenstown – Ross – Launceston – Bay of Fires – Coles Bay – Hobart, which misses Stanley, Devonport, Cradle Mountain and Strahan.\n\nA new edge from Ross to any of the other seven locations does allow a Hamiltonian cycle (checked exhaustively). The answer is **Queenstown**."
+ },
+ {
+  "section": null,
+  "questionNumber": 18,
+  "part": "a",
+  "marks": 1,
+  "topicSlug": "functions-relations-and-graphs",
+  "difficulty": "EASY",
+  "answer": "D, F",
+  "solution": "**Step 1** *(1 mark)*\n\nH starts at the node where D and F finish.\n\nImmediate predecessors of H: D and F"
+ },
+ {
+  "section": null,
+  "questionNumber": 18,
+  "part": "b",
+  "marks": 1,
+  "topicSlug": "functions-relations-and-graphs",
+  "difficulty": "EASY",
+  "answer": "10 days",
+  "solution": "**Step 1** *(1 mark)*\n\nEST of D $= 3 + 2 = 5$, so D finishes at $5 + 5 = 10$.\n\nEST of F $= 4 + 2 = 6$, so F finishes at $6 + 2 = 8$.\n\nEST of H $= \\max(10, 8) = 10$ days"
+ },
+ {
+  "section": null,
+  "questionNumber": 18,
+  "part": "c",
+  "marks": 1,
+  "topicSlug": "functions-relations-and-graphs",
+  "difficulty": "MEDIUM",
+  "answer": "A–C–D–I–K–L",
+  "solution": "**Step 1** *(1 mark)*\n\nPath lengths:\n\n- A–G–K–L: $3 + 4 + 4 + 6 = 17$\n- A–C–D–I–K–L: $3 + 2 + 5 + 2 + 4 + 6 = 22$\n- A–C–D–H–J–L: $3 + 2 + 5 + 1 + 4 + 6 = 21$\n- B–E–F–I–K–L: $4 + 2 + 2 + 2 + 4 + 6 = 20$\n- B–E–F–H–J–L: $4 + 2 + 2 + 1 + 4 + 6 = 19$\n\nThe longest is 22 days, so the critical path is A–C–D–I–K–L."
+ },
+ {
+  "section": null,
+  "questionNumber": 18,
+  "part": "d",
+  "marks": 1,
+  "topicSlug": "functions-relations-and-graphs",
+  "difficulty": "MEDIUM",
+  "answer": "8 days",
+  "solution": "**Step 1** *(1 mark)*\n\nK must start by $22 - 6 - 4 = 12$, so G must finish by day 12.\n\nLST of G $= 12 - 4 = 8$ days"
+ },
+ {
+  "section": null,
+  "questionNumber": 18,
+  "part": "e",
+  "marks": 1,
+  "topicSlug": "functions-relations-and-graphs",
+  "difficulty": "HARD",
+  "answer": "\\$900",
+  "solution": "**Step 1** *(1 mark)*\n\nTo finish in 20 days, every path must be at most 20 days. A–C–D–I–K–L (22) must lose 2 days and A–C–D–H–J–L (21) must lose 1 day. On these paths only D, I and L can be reduced.\n\nOptions for cutting A–C–D–I–K–L by 2 days:\n\n- D by 2: $2 \\times 600 = 1200$\n- D by 1 and I by 1: $600 + 300 = 900$\n- I by 1 and L by 1: $300 + 900 = 1200$\n- D by 1 and L by 1: $600 + 900 = 1500$\n\nWith D and I each cut by 1 day, the paths become 20, 20, 19, 17 and 19 days, so the project takes 20 days.\n\nThe minimum cost is \\$900."
+ },
+ {
+  "section": null,
+  "questionNumber": 18,
+  "part": "f",
+  "marks": 1,
+  "topicSlug": "functions-relations-and-graphs",
+  "difficulty": "MEDIUM",
+  "answer": "Dummy from the end of H (start of J) to the start of K",
+  "solution": "**Step 1** *(1 mark)*\n\nK already follows G and I, because they finish at K's start node. K must now also follow H.\n\nDraw a dashed directed edge from the node where H finishes (the start of J) to the node where K starts (the end of G and I). Label it \"dummy\" (duration 0).\n\nJ's predecessors are unchanged (H only)."
+ }
+]

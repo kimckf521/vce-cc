@@ -1,0 +1,404 @@
+[
+ {
+  "section": null,
+  "questionNumber": 1,
+  "part": null,
+  "marks": 1,
+  "topicSlug": "data-analysis-probability-and-statistics",
+  "difficulty": "EASY",
+  "answer": "C",
+  "solution": "**Answer: C**\n\nWith $n = 25$ values, the median is the $\\dfrac{25+1}{2} = 13$th value in order.\n\nCounting through the stem plot from the smallest value, the 13th value is $18$.\n\nSo the median is $18$."
+ },
+ {
+  "section": null,
+  "questionNumber": 2,
+  "part": null,
+  "marks": 1,
+  "topicSlug": "data-analysis-probability-and-statistics",
+  "difficulty": "MEDIUM",
+  "answer": "B",
+  "solution": "**Answer: B**\n\nThe median is the 13th value, so the lower half is the first 12 values and the upper half is the last 12 values.\n\n$Q_1$ is the mean of the 6th and 7th values: $Q_1 = \\dfrac{14 + 14}{2} = 14$\n\n$Q_3$ is the mean of the 19th and 20th values: $Q_3 = \\dfrac{26 + 30}{2} = 28$\n\n$$\\text{IQR} = Q_3 - Q_1 = 28 - 14 = 14$$"
+ },
+ {
+  "section": null,
+  "questionNumber": 3,
+  "part": null,
+  "marks": 1,
+  "topicSlug": "data-analysis-probability-and-statistics",
+  "difficulty": "EASY",
+  "answer": "A",
+  "solution": "**Answer: A**\n\nFrom the boxplot, $Q_1 = 3$, the median is $4$ and $Q_3 = 5.5$, so $\\text{IQR} = 5.5 - 3$.\n\n$$\\text{lower fence} = Q_1 - 1.5 \\times \\text{IQR} = 3 - 1.5 \\times (5.5 - 3)$$\n\nB, C and D all use the median in place of a quartile when finding the IQR. C also adds instead of subtracting, and D starts from $Q_3$ instead of $Q_1$, so they are ruled out."
+ },
+ {
+  "section": null,
+  "questionNumber": 4,
+  "part": null,
+  "marks": 1,
+  "topicSlug": "data-analysis-probability-and-statistics",
+  "difficulty": "MEDIUM",
+  "answer": "B",
+  "solution": "**Answer: B**\n\nCorrect total of the 100 values: $100 \\times 5.05 = 505$\n\nTotal Jasmine used: $100 \\times 5.00 = 500$\n\nHer total is $5$ too small, so the value she entered was $8 - 5 = 3$."
+ },
+ {
+  "section": null,
+  "questionNumber": 5,
+  "part": null,
+  "marks": 1,
+  "topicSlug": "data-analysis-probability-and-statistics",
+  "difficulty": "MEDIUM",
+  "answer": "B",
+  "solution": "**Answer: B**\n\nTest A: $z_A = \\dfrac{55 - 68}{5.5} = -2.3636\\ldots$\n\nTest B: $z_B = z_A + 1 = -1.3636\\ldots$\n\n$$z_B = \\dfrac{55 - 64}{s_B} \\;\\Rightarrow\\; s_B = \\dfrac{-9}{-1.3636\\ldots} = 6.6$$"
+ },
+ {
+  "section": null,
+  "questionNumber": 6,
+  "part": null,
+  "marks": 1,
+  "topicSlug": "data-analysis-probability-and-statistics",
+  "difficulty": "MEDIUM",
+  "answer": "C",
+  "solution": "**Answer: C**\n\nBy the 68–95–99.7% rule, $0.15\\%$ of values lie more than 3 standard deviations below the mean, so\n\n$$\\bar{x} = 160.8 + 3 \\times 5.6 = 177.6$$\n\nThe proportion required is $\\dfrac{100}{4000} = 2.5\\%$, which is the proportion above 2 standard deviations above the mean:\n\n$$177.6 + 2 \\times 5.6 = 188.8$$"
+ },
+ {
+  "section": null,
+  "questionNumber": 7,
+  "part": null,
+  "marks": 1,
+  "topicSlug": "data-analysis-probability-and-statistics",
+  "difficulty": "EASY",
+  "answer": "A",
+  "solution": "**Answer: A**\n\nThe least squares line has a positive slope, so the association is positive: lower values of *doctors* tend to go with lower values of *TV sets*.\n\nA scatterplot of observational data shows association, not causation, so B and C are ruled out. D describes a negative association, which is wrong."
+ },
+ {
+  "section": null,
+  "questionNumber": 8,
+  "part": null,
+  "marks": 1,
+  "topicSlug": "data-analysis-probability-and-statistics",
+  "difficulty": "MEDIUM",
+  "answer": "C",
+  "solution": "**Answer: C**\n\nRead two points on the line from the graph: it meets the vertical axis at about $(0, 115)$ and passes through about $(50, 350)$.\n\n$$\\text{slope} \\approx \\dfrac{350 - 115}{50 - 0} = \\dfrac{235}{50} = 4.7$$",
+  "note": "Slope read from the graph; the line runs from about 113–115 at x = 0 to about 349–350 at x = 50, giving 4.7 (the nearest option by a wide margin)."
+ },
+ {
+  "section": null,
+  "questionNumber": 9,
+  "part": null,
+  "marks": 1,
+  "topicSlug": "data-analysis-probability-and-statistics",
+  "difficulty": "MEDIUM",
+  "answer": "C",
+  "solution": "**Answer: C**\n\nUsing CAS, with *points for* as the explanatory variable, the least squares line is\n\n$$\\text{points against} = 371.33 - 0.6660 \\times \\text{points for}$$\n\nA predicted value less than the actual value means a positive residual ($\\text{residual} = \\text{actual} - \\text{predicted} > 0$).\n\nUsing CAS to calculate all 12 residuals, 7 are positive and 5 are negative.\n\nSo the count is $7$."
+ },
+ {
+  "section": null,
+  "questionNumber": 10,
+  "part": null,
+  "marks": 1,
+  "topicSlug": "data-analysis-probability-and-statistics",
+  "difficulty": "MEDIUM",
+  "answer": "D",
+  "solution": "**Answer: D**\n\nUsing CAS, enter *day* as the explanatory variable and $\\log_{10}(\\textit{likes})$ as the response variable, then fit a least squares line:\n\n$$\\log_{10}(\\textit{likes}) = 1.403 + 0.1398 \\times \\textit{day}$$\n\nRounded, this is $\\log_{10}(\\textit{likes}) = 1.40 + 0.140 \\times \\textit{day}$."
+ },
+ {
+  "section": null,
+  "questionNumber": 11,
+  "part": null,
+  "marks": 1,
+  "topicSlug": "data-analysis-probability-and-statistics",
+  "difficulty": "EASY",
+  "answer": "B",
+  "solution": "**Answer: B**\n\nSubstitute $\\textit{day} = 5$:\n\n$$\\dfrac{1}{\\textit{likes}} = 0.0221 - 0.00226 \\times 5 = 0.0108$$\n\n$$\\textit{likes} = \\dfrac{1}{0.0108} = 92.59\\ldots \\approx 93$$"
+ },
+ {
+  "section": null,
+  "questionNumber": 12,
+  "part": null,
+  "marks": 1,
+  "topicSlug": "data-analysis-probability-and-statistics",
+  "difficulty": "MEDIUM",
+  "answer": "C",
+  "solution": "**Answer: C**\n\nFind the least squares line with *life expectancy* ($x$) as the explanatory variable:\n\n$$b = r\\dfrac{s_y}{s_x} = 0.836 \\times \\dfrac{0.930}{6.86} = 0.1133$$\n\n$$a = \\bar{y} - b\\bar{x} = 5.65 - 0.1133 \\times 73.8 = -2.714$$\n\nPredicted values at the ends of the axis:\n\n- $x = 60$: $y = -2.714 + 0.1133 \\times 60 \\approx 4.09$\n- $x = 85$: $y = -2.714 + 0.1133 \\times 85 \\approx 6.92$\n\nOnly graph C has a line running from about $4.1$ at $x = 60$ to about $6.9$ at $x = 85$. The lines in A and B are too steep, and the line in D starts too high (about $4.4$)."
+ },
+ {
+  "section": null,
+  "questionNumber": 13,
+  "part": null,
+  "marks": 1,
+  "topicSlug": "data-analysis-probability-and-statistics",
+  "difficulty": "MEDIUM",
+  "answer": "C",
+  "solution": "**Answer: C**\n\nThree-median smoothing replaces each value from game 2 to game 10 by the median of that value and its two neighbours. Two smoothed points are enough to identify the graph.\n\n- Game 4: from the plot, games 3, 4 and 5 scored $34$, $40$ and $33$, so the smoothed value is $34$.\n- Game 8: games 7, 8 and 9 scored $45$, $40$ and $43$, so the smoothed value is $43$.\n\nSo the smoothed plot has its lowest point, $34$, at game 4, which rules out A and D (their lowest point is at game 5). It also has the value $43$ at game 8, which rules out B (it shows $40$ there). Only graph C has both features."
+ },
+ {
+  "section": null,
+  "questionNumber": 14,
+  "part": null,
+  "marks": 1,
+  "topicSlug": "data-analysis-probability-and-statistics",
+  "difficulty": "EASY",
+  "answer": "C",
+  "solution": "**Answer: C**\n\n$$\\text{deseasonalised} = \\dfrac{\\text{actual}}{\\text{seasonal index}}$$\n\nAn increase of $56.25\\%$ means $\\text{deseasonalised} = 1.5625 \\times \\text{actual}$, so\n\n$$\\text{seasonal index} = \\dfrac{1}{1.5625} = 0.64$$"
+ },
+ {
+  "section": null,
+  "questionNumber": 15,
+  "part": null,
+  "marks": 1,
+  "topicSlug": "data-analysis-probability-and-statistics",
+  "difficulty": "EASY",
+  "answer": "C",
+  "solution": "**Answer: C**\n\n- Winter: $0.6$\n- Spring: $2 \\times 0.6 = 1.2$\n- Autumn: $\\dfrac{2}{3} \\times 1.2 = 0.8$\n\nThe four seasonal indices must add to $4$:\n\n$$\\text{summer} = 4 - (0.6 + 1.2 + 0.8) = 1.4$$"
+ },
+ {
+  "section": null,
+  "questionNumber": 16,
+  "part": null,
+  "marks": 1,
+  "topicSlug": "data-analysis-probability-and-statistics",
+  "difficulty": "HARD",
+  "answer": "B",
+  "solution": "**Answer: B**\n\nLet the correct October value be $x$.\n\nSix-mean smoothing with centring for August averages two six-month means: May to October and June to November. Combined, May and November get weight 1, June to October get weight 2, and the total is divided by 12:\n\n$$\\dfrac{53 + 2(62 + 63 + 54 + 58 + x) + 65}{12} = 60$$\n\n$$118 + 2(237 + x) = 720$$\n\n$$237 + x = 301 \\;\\Rightarrow\\; x = 64$$\n\nCheck: with $x = 64$ the two six-month means are $59$ and $61$, which average to $60$."
+ },
+ {
+  "section": null,
+  "questionNumber": 17,
+  "part": null,
+  "marks": 1,
+  "topicSlug": "algebra-number-and-structure",
+  "difficulty": "EASY",
+  "answer": "D",
+  "solution": "**Answer: D**\n\nThe effective rate is higher than the nominal rate whenever interest compounds more than once a year.\n\nThe two rates are equal only when interest compounds once per year, so the compounding period is annual."
+ },
+ {
+  "section": null,
+  "questionNumber": 18,
+  "part": null,
+  "marks": 1,
+  "topicSlug": "algebra-number-and-structure",
+  "difficulty": "EASY",
+  "answer": "C",
+  "solution": "**Answer: C**\n\nThe annual payment must equal one year's interest, so the invested amount $P$ satisfies\n\n$$0.044P = 880 \\;\\Rightarrow\\; P = \\dfrac{880}{0.044} = 20\\,000$$\n\nThe minimum investment is \\$20 000."
+ },
+ {
+  "section": null,
+  "questionNumber": 19,
+  "part": null,
+  "marks": 1,
+  "topicSlug": "algebra-number-and-structure",
+  "difficulty": "EASY",
+  "answer": "C",
+  "solution": "**Answer: C**\n\nThe machine loses \\$2700 in value each year, at \\$0.05 per page.\n\n$$\\text{pages per year} = \\dfrac{2700}{0.05} = 54\\,000$$"
+ },
+ {
+  "section": null,
+  "questionNumber": 20,
+  "part": null,
+  "marks": 1,
+  "topicSlug": "algebra-number-and-structure",
+  "difficulty": "MEDIUM",
+  "answer": "D",
+  "solution": "**Answer: D**\n\nGenerate the terms:\n\n$T_0 = 10$, $T_1 = -10 + 5 = -5$, $T_2 = 5 + 5 = 10$, $T_3 = -5$, …\n\nThe sequence alternates $10, -5, 10, -5, \\ldots$\n\n- Differences: $-15, +15, \\ldots$ are not constant, so it is not arithmetic.\n- Ratios: $-\\dfrac{1}{2}, -2, \\ldots$ are not constant, so it is not geometric.\n\nSo it is neither."
+ },
+ {
+  "section": null,
+  "questionNumber": 21,
+  "part": null,
+  "marks": 1,
+  "topicSlug": "algebra-number-and-structure",
+  "difficulty": "MEDIUM",
+  "answer": "A",
+  "solution": "**Answer: A**\n\nMonthly interest rate: $\\dfrac{80}{20\\,000} = 0.004$ (that is, $0.4\\%$ per month).\n\nBalance after two months: $20\\,000 + 80 + 80.32 = 20\\,160.32$\n\nInterest in the third month: $20\\,160.32 \\times 0.004 = 80.641\\ldots$\n\nThat is \\$80.64 to the nearest cent."
+ },
+ {
+  "section": null,
+  "questionNumber": 22,
+  "part": null,
+  "marks": 1,
+  "topicSlug": "algebra-number-and-structure",
+  "difficulty": "MEDIUM",
+  "answer": "B",
+  "solution": "**Answer: B**\n\nMonthly interest rate from the first line: $\\dfrac{2170}{620\\,000} = 0.0035$, i.e. $0.35\\%$ per month ($4.2\\%$ per annum).\n\nUsing a financial solver with $PV = -620\\,000$, $PMT = 4095.58$, $FV = 0$, $I\\% = 4.2$, 12 payments and compounding periods per year, solve for $N$:\n\n$$N = 216 \\text{ months}$$\n\n$$\\dfrac{216}{12} = 18 \\text{ years}$$"
+ },
+ {
+  "section": null,
+  "questionNumber": 23,
+  "part": null,
+  "marks": 1,
+  "topicSlug": "algebra-number-and-structure",
+  "difficulty": "HARD",
+  "answer": "B",
+  "solution": "**Answer: B**\n\nUsing a financial solver with $I\\% = 4.8$ and monthly compounding and repayments:\n\nOriginal schedule: $PV = 40\\,000$, $N = 60$, $FV = 0$ gives a repayment of \\$751.19.\n\nInterest-only repayments for the first year leave the balance at \\$40 000 after 12 months.\n\nRemaining four years: $PV = 40\\,000$, $N = 48$, $FV = 0$ gives a repayment of \\$917.55.\n\nDifference: $917.55 - 751.19 = 166.36$, so the new repayment is \\$166.36 more."
+ },
+ {
+  "section": null,
+  "questionNumber": 24,
+  "part": null,
+  "marks": 1,
+  "topicSlug": "algebra-number-and-structure",
+  "difficulty": "MEDIUM",
+  "answer": "D",
+  "solution": "**Answer: D**\n\nWeekly interest rate: $\\dfrac{5.2\\%}{52} = 0.1\\%$ per week.\n\nInterest for the week: $299\\,368.29 \\times 0.001 = 299.37$\n\nPrincipal reduced by the repayment: $850 - 299.37 = 550.63$\n\n$$\\dfrac{550.63}{850} \\times 100\\% = 64.8\\% \\approx 65\\%$$"
+ },
+ {
+  "section": null,
+  "questionNumber": 25,
+  "part": null,
+  "marks": 1,
+  "topicSlug": "functions-relations-and-graphs",
+  "difficulty": "EASY",
+  "answer": "A",
+  "solution": "**Answer: A**\n\nThe product $AB$ of an $m \\times p$ matrix and an $s \\times t$ matrix is defined only when the number of columns of $A$ equals the number of rows of $B$.\n\nSo $p = s$ (and $AB$ would have order $m \\times t$)."
+ },
+ {
+  "section": null,
+  "questionNumber": 26,
+  "part": null,
+  "marks": 1,
+  "topicSlug": "functions-relations-and-graphs",
+  "difficulty": "EASY",
+  "answer": "C",
+  "solution": "**Answer: C**\n\n$Q$ has order $1 \\times 5$, so $Q^T$ has order $5 \\times 1$. A row matrix of five 1s has order $1 \\times 5$.\n\n$(1 \\times 5)(5 \\times 1)$ gives a $1 \\times 1$ matrix whose single element is the sum of the five elements of $Q$, which is the total attendance.\n\nA and B are undefined ($1 \\times 5$ times $1 \\times 5$), and D gives a $5 \\times 5$ matrix."
+ },
+ {
+  "section": null,
+  "questionNumber": 27,
+  "part": null,
+  "marks": 1,
+  "topicSlug": "functions-relations-and-graphs",
+  "difficulty": "EASY",
+  "answer": "A",
+  "solution": "**Answer: A**\n\nSince $EF = I$, $F = E^{-1}$.\n\n$$\\det E = 2 \\times (-1) - (-4) \\times 1 = -2 + 4 = 2$$\n\n$$E^{-1} = \\dfrac{1}{2}\\begin{bmatrix} -1 & 4 \\\\ -1 & 2 \\end{bmatrix}$$"
+ },
+ {
+  "section": null,
+  "questionNumber": 28,
+  "part": null,
+  "marks": 1,
+  "topicSlug": "functions-relations-and-graphs",
+  "difficulty": "MEDIUM",
+  "answer": "B",
+  "solution": "**Answer: B**\n\n$$P^2 = \\begin{bmatrix} 0 & 0 & 1 \\\\ 1 & 0 & 0 \\\\ 0 & 1 & 0 \\end{bmatrix}$$\n\nMultiplying on the right by $P^2$ permutes the columns of $V$:\n\n$$W = VP^2 = \\begin{bmatrix} 3 & 4 & 5 \\\\ 5 & 6 & 7 \\\\ 7 & 8 & 9 \\end{bmatrix}$$\n\nTest $w_{ij} = 2i + j$: $w_{11} = 3$, $w_{12} = 4$, $w_{21} = 5$, $w_{33} = 9$. It works for every element.\n\nA gives $w_{21} = 4$ (not 5), C gives $w_{11} = 4$ (not 3) and D gives $w_{11} = 2$ (not 3), so they are ruled out."
+ },
+ {
+  "section": null,
+  "questionNumber": 29,
+  "part": null,
+  "marks": 1,
+  "topicSlug": "functions-relations-and-graphs",
+  "difficulty": "MEDIUM",
+  "answer": "D",
+  "solution": "**Answer: D**\n\nFrom the matrix, the proportion of football students who stay in football from one term to the next is $0.4$.\n\nTo stay in football from term 1 through terms 2, 3 and 4 requires three consecutive transitions:\n\n$$0.4 \\times 0.4 \\times 0.4 = 0.064 = 6.400\\%$$"
+ },
+ {
+  "section": null,
+  "questionNumber": 30,
+  "part": null,
+  "marks": 1,
+  "topicSlug": "functions-relations-and-graphs",
+  "difficulty": "HARD",
+  "answer": "C",
+  "solution": "**Answer: C**\n\nEach player plays 4 games and there are $\\binom{5}{2} = 10$ games in total, so equal wins means each player won $10 \\div 5 = 2$ games. So A is true.\n\nLabel the players 1 to 5. Up to relabelling, the only possibility is that each player beats the next two players in the cycle (1 beats 2 and 3, 2 beats 3 and 4, and so on, wrapping around).\n\nTwo-step dominances for player 1: through 2, over 3 and 4; through 3, over 4 and 5. So player 1 has two-step dominances over 3 (once), 4 (twice) and 5 (once), a total of 4, and **none over player 2**. By symmetry every player has the same pattern.\n\n- B: every player has a total of 4, true.\n- D: player 1 has two two-step dominances over player 4 and at most one over each of the others, and the same holds for every player, so D is true.\n- C: player 1 has no two-step dominance over player 2, so C is **not** true."
+ },
+ {
+  "section": null,
+  "questionNumber": 31,
+  "part": null,
+  "marks": 1,
+  "topicSlug": "functions-relations-and-graphs",
+  "difficulty": "MEDIUM",
+  "answer": "D",
+  "solution": "**Answer: D**\n\nEach step of the Leslie matrix is 3 months, so 1 July is two steps after 1 January.\n\nSurvival from group A to B is $0.4$ and from B to C is $0.3$, so the number of the original 1200 still alive on 1 July is\n\n$$1200 \\times 0.4 \\times 0.3 = 144$$\n\nThe number not expected to survive is $1200 - 144 = 1056$."
+ },
+ {
+  "section": null,
+  "questionNumber": 32,
+  "part": null,
+  "marks": 1,
+  "topicSlug": "functions-relations-and-graphs",
+  "difficulty": "MEDIUM",
+  "answer": "A",
+  "solution": "**Answer: A**\n\n1 October is three steps (of 3 months) after 1 January. Let $S_0 = \\begin{bmatrix} 1200 \\\\ 0 \\\\ 0 \\end{bmatrix}$ and $S_{n+1} = LS_n$.\n\n$$S_1 = \\begin{bmatrix} 0 \\\\ 480 \\\\ 0 \\end{bmatrix}, \\quad S_2 = \\begin{bmatrix} 2400 \\\\ 0 \\\\ 144 \\end{bmatrix}, \\quad S_3 = \\begin{bmatrix} 576 \\\\ 960 \\\\ 0 \\end{bmatrix}$$\n\nTotal: $576 + 960 + 0 = 1536$"
+ },
+ {
+  "section": null,
+  "questionNumber": 33,
+  "part": null,
+  "marks": 1,
+  "topicSlug": "functions-relations-and-graphs",
+  "difficulty": "EASY",
+  "answer": "D",
+  "solution": "**Answer: D**\n\nThe graph has $v = 1$ and $e = 5$ (each loop is an edge). By Euler's formula:\n\n$$v + f = e + 2 \\;\\Rightarrow\\; 1 + f = 7 \\;\\Rightarrow\\; f = 6$$"
+ },
+ {
+  "section": null,
+  "questionNumber": 34,
+  "part": null,
+  "marks": 1,
+  "topicSlug": "functions-relations-and-graphs",
+  "difficulty": "EASY",
+  "answer": "A",
+  "solution": "**Answer: A**\n\nFrom the graph, the edges are $FG$, $FH$, $FI$ (the curved edge), $GH$, $HI$ and a loop at $G$. Vertex $J$ is isolated.\n\n- A loop is entered as 1 on the diagonal, so the $(G, G)$ entry is 1. This rules out C (2) and D (0).\n- $J$ has no edges, so its row and column are all 0, including the diagonal. This rules out B.\n\nMatrix A matches every edge."
+ },
+ {
+  "section": null,
+  "questionNumber": 35,
+  "part": null,
+  "marks": 1,
+  "topicSlug": "functions-relations-and-graphs",
+  "difficulty": "MEDIUM",
+  "answer": "B",
+  "solution": "**Answer: B**\n\nCheck each statement.\n\n- **Complete graph:** false. Many pairs of vertices are not joined (e.g. the left vertex is joined to only two others).\n- **Eulerian trail:** the degrees are $2, 3, 4, 3, 4, 4, 2$. Exactly two vertices have odd degree (the top-left and top-right vertices of the rectangle), so an Eulerian trail exists. True.\n- **Hamiltonian path:** true. For example, start at the left vertex, go to the top-left vertex, across the top to the top-right vertex, down to the bottom-right vertex, then back along the bottom row. This visits all seven vertices once.\n- **Bridge:** false. Every edge lies in a cycle (the graph is made of triangles), so removing any one edge leaves the graph connected.\n\nTwo statements are correct."
+ },
+ {
+  "section": null,
+  "questionNumber": 36,
+  "part": null,
+  "marks": 1,
+  "topicSlug": "functions-relations-and-graphs",
+  "difficulty": "MEDIUM",
+  "answer": "C",
+  "solution": "**Answer: C**\n\nThe graph has 7 vertices, so a spanning tree has 6 edges. A loop can never be part of a tree, which rules out A.\n\nUsing Kruskal's (or Prim's) algorithm:\n\n- Add all four edges of weight 4 (the path along the top). These form no cycle and connect five vertices.\n- Add the edge of weight 5 from the left vertex to the central vertex.\n- Add the edge of weight 5 from the central vertex to the bottom vertex (with the loop).\n\nAll 7 vertices are now connected with total weight $4 \\times 4 + 5 + 5 = 26$. Graph C shows exactly these six edges. B and D use heavier edges (6 and 7) instead of some of the weight 4 and 5 edges."
+ },
+ {
+  "section": null,
+  "questionNumber": 37,
+  "part": null,
+  "marks": 1,
+  "topicSlug": "functions-relations-and-graphs",
+  "difficulty": "HARD",
+  "answer": "B",
+  "solution": "**Answer: B**\n\nOnly edges flowing from the source side to the sink side of a cut are counted.\n\n**Cut 1** crosses the edges with capacities 9 (from source A), 4 (from source B), 2 and 8, all flowing towards the sink side. The edges of capacity 5 and 12 that it crosses flow back to the source side, so they are not counted.\n\n$$\\text{cut 1} = 9 + 4 + 2 + 8 = 23$$\n\n**Cut 2** separates the sink and the vertex joined to it by the edge of capacity 7. It crosses the edges with capacities 18, 6, 2, 10 and 9, all flowing towards the sink side.\n\n$$\\text{cut 2} = 18 + 6 + 2 + 10 + 9 = 45$$\n\nDifference: $45 - 23 = 22$",
+  "note": "Relies on reading from the figure which edges each dashed cut crosses and their arrow directions (checked on a zoomed image). The capacity-2 edge crosses both cuts, so even if its direction were misread the difference would still be 22."
+ },
+ {
+  "section": null,
+  "questionNumber": 38,
+  "part": null,
+  "marks": 1,
+  "topicSlug": "functions-relations-and-graphs",
+  "difficulty": "MEDIUM",
+  "answer": "D",
+  "solution": "**Answer: D**\n\nAfter the Hungarian algorithm, each possible allocation corresponds to a zero in the final table. From the bipartite graph, the zeros must be exactly at:\n\n- Ron: tasks 1 and 2\n- Carey: tasks 1 and 3\n- Priya: tasks 1 and 4\n- Mai: tasks 2 and 4\n\nTable D has zeros in exactly these positions.\n\nA has a zero for Ron only at task 4, B has extra zeros (e.g. Carey at task 4), and C has Ron's zeros at tasks 3 and 4, so these are ruled out."
+ },
+ {
+  "section": null,
+  "questionNumber": 39,
+  "part": null,
+  "marks": 1,
+  "topicSlug": "functions-relations-and-graphs",
+  "difficulty": "MEDIUM",
+  "answer": "C",
+  "solution": "**Answer: C**\n\nForward scan (earliest start times): the node after $A$ is $2$, after $B$ is $5$, the node after $D$ and $E$ is $\\max(2 + 4, 5 + 7) = 12$, the node after $C$ and $F$ is $\\max(2 + 6, 12 + 2) = 14$, after $H$ is $11$, after $G$ and $I$ is $\\max(12 + 3, 11 + 1) = 15$, and finish is $\\max(14 + 4, 15 + 1, 11 + 2) = 18$.\n\nCritical path: $B$–$E$–$F$–$L$ (18 minutes).\n\nBackward scan gives the floats ($\\text{float} = \\text{LST} - \\text{EST}$):\n\n- $A$: $8 - 2 - 0 = 6$\n- $C$: $14 - 6 - 2 = 6$\n- $D$: $12 - 4 - 2 = 6$\n- $G$: $2$, $K$: $2$, $H$: $5$, $I$: $5$, $J$: $5$\n- $B, E, F, L$: $0$\n\nThree activities ($A$, $C$ and $D$) have a float of 6 minutes."
+ },
+ {
+  "section": null,
+  "questionNumber": 40,
+  "part": null,
+  "marks": 1,
+  "topicSlug": "functions-relations-and-graphs",
+  "difficulty": "HARD",
+  "answer": "B",
+  "solution": "**Answer: B**\n\nThe current critical path is $B$–$E$–$F$–$L$ with length 18 minutes.\n\nCheck each change:\n\n- A: $A$ has 6 minutes of float, so increasing it by 6 makes both $A$–$C$–$L$ and $A$–$D$–$F$–$L$ equal to 18, giving three critical paths.\n- B: $K$ has 2 minutes of float. With $K = 3$, the path $B$–$E$–$G$–$K$ becomes $5 + 7 + 3 + 3 = 18$. No other path reaches 18, so there are exactly two critical paths.\n- C: shortening $E$ cuts the critical path to 16, and $B$–$E$–$F$–$L$ is still the only longest path.\n- D: $H$ is not critical, so shortening it changes nothing.\n\nSo the answer is B."
+ }
+]

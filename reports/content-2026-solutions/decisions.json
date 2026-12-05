@@ -1,0 +1,122 @@
+{
+ "2026-Specialist-Maths-1": [
+  {
+   "section": null,
+   "questionNumber": 8,
+   "part": "a",
+   "topicSlug": "calculus"
+  },
+  {
+   "section": null,
+   "questionNumber": 8,
+   "part": "b",
+   "topicSlug": "calculus"
+  }
+ ],
+ "2026-General-Maths-2": [
+  {
+   "section": null,
+   "questionNumber": 17,
+   "part": "b",
+   "useVerifierFix": true
+  }
+ ],
+ "2026-Specialist-Maths-2": [
+  {
+   "section": "A",
+   "questionNumber": 2,
+   "part": null,
+   "useVerifierFix": true
+  },
+  {
+   "section": "B",
+   "questionNumber": 6,
+   "part": "c",
+   "useVerifierFix": true
+  }
+ ],
+ "2026-General-Maths-1": [
+  {
+   "section": null,
+   "questionNumber": 3,
+   "part": null,
+   "useVerifierFix": true
+  },
+  {
+   "section": null,
+   "questionNumber": 13,
+   "part": null,
+   "useVerifierFix": true
+  },
+  {
+   "section": null,
+   "questionNumber": 26,
+   "part": null,
+   "useVerifierFix": true
+  },
+  {
+   "section": null,
+   "questionNumber": 30,
+   "part": null,
+   "solution": "**Answer: C**\n\nEach player plays 4 games and there are $\\binom{5}{2} = 10$ games in total, so equal wins means each player won $10 \\div 5 = 2$ games. So A is true.\n\nLabel the players 1 to 5. Up to relabelling, the only possibility is that each player beats the next two players in the cycle (1 beats 2 and 3, 2 beats 3 and 4, and so on, wrapping around).\n\nTwo-step dominances for player 1: through 2, over 3 and 4; through 3, over 4 and 5. So player 1 has two-step dominances over 3 (once), 4 (twice) and 5 (once), a total of 4, and **none over player 2**. By symmetry every player has the same pattern.\n\n- B: every player has a total of 4, true.\n- D: player 1 has two two-step dominances over player 4 and at most one over each of the others, and the same holds for every player, so D is true.\n- C: player 1 has no two-step dominance over player 2, so C is **not** true."
+  }
+ ],
+ "2026-Foundation-Maths": [
+  {
+   "section": "B",
+   "questionNumber": 3,
+   "part": "c",
+   "useVerifierFix": true,
+   "answer": "900 000 MW"
+  },
+  {
+   "section": "B",
+   "questionNumber": 8,
+   "part": "b",
+   "useVerifierFix": true
+  },
+  {
+   "section": "B",
+   "questionNumber": 6,
+   "part": "a",
+   "solution": "*The graph for this part is not included in the publicly released paper (VCAA replaced it with a copyright notice), so we show the method only. Read the values from your printed copy of the exam.*\n\n**Step 1** *(1 mark)*\n\nFor each pair of consecutive years, work out (later year − earlier year) from the column graph. The pair with the most negative change (the biggest drop between adjacent columns) is the answer.",
+   "answer": "Method only (graph not in public paper)"
+  },
+  {
+   "section": "B",
+   "questionNumber": 6,
+   "part": "b",
+   "solution": "*The graph for this part is not included in the publicly released paper (VCAA replaced it with a copyright notice), so we show the method only. Read the values from your printed copy of the exam.*\n\n**Step 1** *(1 mark)*\n\nRead the tallest and shortest columns from 2011 to 2025, then calculate greatest − least.",
+   "answer": "Method only (graph not in public paper)"
+  },
+  {
+   "section": "B",
+   "questionNumber": 6,
+   "part": "d",
+   "solution": "*The graph for this part is not included in the publicly released paper (VCAA replaced it with a copyright notice), so we show the method only. Read the values from your printed copy of the exam.*\n\n**Step 1** *(1 mark)*\n\nThere are 15 years (2011 to 2025), so the median is in position $\\dfrac{15 + 1}{2} = 8$ when the values are in order.\n\nOrder the 15 visitor estimates from smallest to largest. The year whose estimate is 8th in that list is the answer.",
+   "answer": "Method only (graph not in public paper)"
+  },
+  {
+   "section": "B",
+   "questionNumber": 6,
+   "part": "e",
+   "solution": "*The graph for this part is not included in the publicly released paper (VCAA replaced it with a copyright notice), so we show the method only. Read the values from your printed copy of the exam.*\n\n**Step 1** *(1 mark)*\n\nLook at the columns from 2019 to 2025 only. Ignore single-year fluctuations and describe the overall direction: generally increasing, decreasing or roughly steady.",
+   "answer": "Method only (graph not in public paper)"
+  },
+  {
+   "section": "B",
+   "questionNumber": 9,
+   "part": "b",
+   "solution": "*The graph for this part is not included in the publicly released paper (VCAA replaced it with a copyright notice), so we show the method only. Read the values from your printed copy of the exam.*\n\n**Step 1** *(1 mark)*\n\nFor each city, read the 2019 and 2025 average prices from the line graph and calculate the increase (2025 price − 2019 price).\n\n**Step 2** *(1 mark)*\n\nThe city with the largest increase is the answer, and its increase is the value to report (in dollars).",
+   "answer": "Method only (graph not in public paper)"
+  }
+ ],
+ "2026-Math-Methods-2": [
+  {
+   "section": "B",
+   "questionNumber": 4,
+   "part": "d.ii",
+   "useVerifierFix": true
+  }
+ ]
+}

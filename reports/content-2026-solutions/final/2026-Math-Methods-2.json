@@ -1,0 +1,613 @@
+[
+ {
+  "section": "A",
+  "questionNumber": 1,
+  "part": null,
+  "marks": 1,
+  "topicSlug": "functions-relations-and-graphs",
+  "difficulty": "EASY",
+  "answer": "A",
+  "solution": "**Answer: A**\n\nTranslate 4 units down: $(2, -5) \\to (2, -9)$.\n\nReflecting in the $x$-axis changes the sign of the $y$-coordinate: $(2, -9) \\to (2, 9)$."
+ },
+ {
+  "section": "A",
+  "questionNumber": 2,
+  "part": null,
+  "marks": 1,
+  "topicSlug": "algebra-number-and-structure",
+  "difficulty": "MEDIUM",
+  "answer": "C",
+  "solution": "**Answer: C**\n\nWith $k = -\\dfrac{1}{3}$ the given line is $\\dfrac{2}{3}x - \\dfrac{1}{3}y = -10$, i.e. $y = 2x + 30$ (gradient $2$).\n\nA line that never meets it must be parallel (gradient $2$) with a different $y$-intercept.\n\nSubstituting $k = -\\dfrac{1}{3}$ into each option: A and D both give gradient $-2$, so they intersect the line. B simplifies to $y = 2x + 30$, the same line, so it intersects everywhere. C simplifies to $y = 2x + 12$: parallel and distinct, so there is no intersection."
+ },
+ {
+  "section": "A",
+  "questionNumber": 3,
+  "part": null,
+  "marks": 1,
+  "topicSlug": "algebra-number-and-structure",
+  "difficulty": "EASY",
+  "answer": "A",
+  "solution": "**Answer: A**\n\nThe input is $a = \\pi \\approx 3.14$, which is greater than $2$, so the final (else) branch runs: $y = h(\\pi)$.\n\n$$y = \\log_e(4 - \\pi) \\approx \\log_e(0.8584) \\approx -0.153$$"
+ },
+ {
+  "section": "A",
+  "questionNumber": 4,
+  "part": null,
+  "marks": 1,
+  "topicSlug": "data-analysis-probability-and-statistics",
+  "difficulty": "MEDIUM",
+  "answer": "D",
+  "solution": "**Answer: D**\n\nProbabilities sum to 1:\n\n$$\\log_e(k) + \\tfrac{1}{2}\\log_e(k) + \\tfrac{1}{2}\\log_e(k) + \\tfrac{1}{5} = 1 \\;\\Rightarrow\\; 2\\log_e(k) = \\tfrac{4}{5} \\;\\Rightarrow\\; \\log_e(k) = \\tfrac{2}{5}$$\n\nSo $\\Pr(X=1) = \\Pr(X=2) = \\tfrac{1}{5}$ and $\\Pr(X=3) = \\tfrac{1}{5}$.\n\n$$\\text{E}(X) = 0 + 1\\left(\\tfrac{1}{5}\\right) + 2\\left(\\tfrac{1}{5}\\right) + 3\\left(\\tfrac{1}{5}\\right) = \\dfrac{6}{5}$$"
+ },
+ {
+  "section": "A",
+  "questionNumber": 5,
+  "part": null,
+  "marks": 1,
+  "topicSlug": "calculus",
+  "difficulty": "EASY",
+  "answer": "D",
+  "solution": "**Answer: D**\n\nA local maximum of $f$ occurs where $f'(x)$ changes sign from positive to negative.\n\nAt $x = 0$ the graph of $f'$ touches the axis but stays non-negative on both sides, so $x = 0$ is a stationary point of inflection, not a maximum.\n\nAt $x = 5$, $f'(x) > 0$ just before and $f'(x) < 0$ just after, so the local maximum is at $x = 5$. ($x = 2$ is where $f'$ is greatest, i.e. where $f$ is steepest, not a turning point.)"
+ },
+ {
+  "section": "A",
+  "questionNumber": 6,
+  "part": null,
+  "marks": 1,
+  "topicSlug": "calculus",
+  "difficulty": "MEDIUM",
+  "answer": "C",
+  "solution": "**Answer: C**\n\nThe tangent has gradient $\\dfrac{5}{4}$, so the perpendicular line has gradient $-\\dfrac{4}{5}$ and passes through $(5, -3)$:\n\n$$y + 3 = -\\dfrac{4}{5}(x - 5) \\;\\Rightarrow\\; y = -\\dfrac{4}{5}x + 1$$\n\nIts $y$-intercept is $1$ and its $x$-intercept is $\\dfrac{5}{4}$, both positive, and the gradient is negative. The line passes through Quadrants 2, 1 and 4 but never enters Quadrant 3."
+ },
+ {
+  "section": "A",
+  "questionNumber": 7,
+  "part": null,
+  "marks": 1,
+  "topicSlug": "calculus",
+  "difficulty": "MEDIUM",
+  "answer": "C",
+  "solution": "**Answer: C**\n\nReading the shaded regions from the graph:\n\n- From $x = 1$ to $x = 4$, $g$ lies above $f$: area $\\displaystyle\\int_1^4 \\left(g(x) - f(x)\\right) dx$.\n- From $x = 4$ to $x = 5$, $f$ lies above $g$ (both below the axis): area $\\displaystyle\\int_4^5 \\left(f(x) - g(x)\\right) dx$.\n- From $x = 5$ to $x = 6$, the region lies between the $x$-axis and $g$ (which is below the axis): area $\\displaystyle -\\int_5^6 g(x)\\, dx = \\int_6^5 g(x)\\, dx$.\n\nAdding these three areas gives option C. The other options either include unshaded area between $x = 5$ and $x = 6$ or give a negative value for the last piece, so A, B and D are ruled out."
+ },
+ {
+  "section": "A",
+  "questionNumber": 8,
+  "part": null,
+  "marks": 1,
+  "topicSlug": "functions-relations-and-graphs",
+  "difficulty": "HARD",
+  "answer": "C",
+  "solution": "**Answer: C**\n\nThe domain of $f - g$ is $\\left[-\\dfrac{\\pi}{6}, \\dfrac{\\pi}{6}\\right)$ (where both are defined).\n\nAs $x \\to \\dfrac{\\pi}{6}^-$, $g(x) \\to \\infty$ while $f$ stays bounded, so $f(x) - g(x) \\to -\\infty$.\n\nUsing CAS, $f - g$ is strictly decreasing on this interval, so its maximum is at the left endpoint:\n\n$$f\\left(-\\tfrac{\\pi}{6}\\right) - g\\left(-\\tfrac{\\pi}{6}\\right) = \\sin\\left(-\\tfrac{\\pi}{2}\\right) - \\dfrac{1}{\\left(-\\tfrac{\\pi}{3}\\right)^2} = -1 - \\dfrac{9}{\\pi^2} = \\dfrac{-(9 + \\pi^2)}{\\pi^2}$$\n\nThe endpoint is included, so the range is $\\left(-\\infty, \\dfrac{-(9+\\pi^2)}{\\pi^2}\\right]$."
+ },
+ {
+  "section": "A",
+  "questionNumber": 9,
+  "part": null,
+  "marks": 1,
+  "topicSlug": "data-analysis-probability-and-statistics",
+  "difficulty": "MEDIUM",
+  "answer": "B",
+  "solution": "**Answer: B**\n\nFor $x \\ge 1$: $\\Pr(X < x) = \\displaystyle\\int_1^x a t^{-a-1}\\, dt = 1 - x^{-a}$.\n\n$$\\Pr(X > 2 \\mid X < 4) = \\dfrac{\\Pr(2 < X < 4)}{\\Pr(X < 4)} = \\dfrac{2^{-a} - 4^{-a}}{1 - 4^{-a}}$$\n\nLet $u = 2^{-a}$. Then this is $\\dfrac{u - u^2}{1 - u^2} = \\dfrac{u}{1 + u}$.\n\n$$\\dfrac{u}{1+u} = \\dfrac{1}{5} \\;\\Rightarrow\\; u = \\dfrac{1}{4} \\;\\Rightarrow\\; 2^{-a} = 2^{-2} \\;\\Rightarrow\\; a = 2$$"
+ },
+ {
+  "section": "A",
+  "questionNumber": 10,
+  "part": null,
+  "marks": 1,
+  "topicSlug": "functions-relations-and-graphs",
+  "difficulty": "HARD",
+  "answer": "B",
+  "solution": "**Answer: B**\n\n$f'(x) = -\\pi \\sin(\\pi x + 3)$.\n\nTranslate $\\dfrac{1}{2}$ unit in the positive $x$ direction (replace $x$ with $x - \\tfrac{1}{2}$):\n\n$$-\\pi \\sin\\left(\\pi x - \\tfrac{\\pi}{2} + 3\\right) = \\pi \\cos(\\pi x + 3)$$\n\nA dilation by factor $\\dfrac{1}{\\pi}$ from the $x$-axis then gives $\\cos(\\pi x + 3) = f(x)$.\n\nCheck the others: translating $\\tfrac{1}{2}$ in the negative direction gives $-\\pi\\cos(\\pi x + 3)$ (wrong sign), so A fails; translating by $\\tfrac{3}{2}$ either way gives $\\pm\\pi\\cos(\\pi x + 3)$, which would need a factor of $\\pm\\tfrac{1}{\\pi}$, not $\\pi$, so C and D fail."
+ },
+ {
+  "section": "A",
+  "questionNumber": 11,
+  "part": null,
+  "marks": 1,
+  "topicSlug": "calculus",
+  "difficulty": "MEDIUM",
+  "answer": "C",
+  "solution": "**Answer: C**\n\n**Continuity at $x = a$:** $-\\cos(a) = \\sin(0) = 0 \\Rightarrow \\cos(a) = 0$.\n\n**Matching derivatives at $x = a$:** the left branch has derivative $\\sin(x)$, giving $\\sin(a)$; the right branch has derivative $\\cos(x - a)$, giving $\\cos(0) = 1$. So $\\sin(a) = 1$.\n\n$\\sin(a) = 1$ (which also gives $\\cos(a) = 0$) for $a = \\dfrac{\\pi}{2} + 2n\\pi$. In $[-2\\pi, 2\\pi]$: $a = -\\dfrac{3\\pi}{2}$ or $a = \\dfrac{\\pi}{2}$.\n\n($a = -\\tfrac{\\pi}{2}$ and $a = \\tfrac{3\\pi}{2}$ give $\\sin(a) = -1$, so they are not differentiable.)"
+ },
+ {
+  "section": "A",
+  "questionNumber": 12,
+  "part": null,
+  "marks": 1,
+  "topicSlug": "data-analysis-probability-and-statistics",
+  "difficulty": "HARD",
+  "answer": "D",
+  "solution": "**Answer: D**\n\nEach isosceles triangle has two radii as its equal sides, and the three central angles are equal, so each is $120^\\circ$.\n\nLongest side: $2r\\sin(60^\\circ) = r\\sqrt{3} = 2\\sqrt{3} \\Rightarrow r = 2$.\n\nArea of $T = \\tfrac{1}{2}r^2\\sin(120^\\circ) = \\tfrac{1}{2}(4)\\left(\\tfrac{\\sqrt{3}}{2}\\right) = \\sqrt{3}$.\n\nThe shaded region is $T$ together with the circular segment beyond its longest side, i.e. a $120^\\circ$ sector:\n\n$$\\text{shaded area} = \\tfrac{1}{3}\\pi r^2 = \\dfrac{4\\pi}{3}$$\n\n$$\\Pr(T \\mid \\text{shaded}) = \\dfrac{\\sqrt{3}}{4\\pi/3} = \\dfrac{3\\sqrt{3}}{4\\pi}$$"
+ },
+ {
+  "section": "A",
+  "questionNumber": 13,
+  "part": null,
+  "marks": 1,
+  "topicSlug": "calculus",
+  "difficulty": "MEDIUM",
+  "answer": "B",
+  "solution": "**Answer: B**\n\nSince $f(x) \\ge 0$ on $[a, b]$, the area between $y = f(x)$ and $y = kf(x)$ is\n\n$$\\int_a^b \\left|f(x) - kf(x)\\right| dx = |1 - k| \\int_a^b f(x)\\, dx = |1 - k|A$$\n\n$|1 - k|A = 3A \\Rightarrow 1 - k = \\pm 3 \\Rightarrow k = -2$ or $k = 4$."
+ },
+ {
+  "section": "A",
+  "questionNumber": 14,
+  "part": null,
+  "marks": 1,
+  "topicSlug": "functions-relations-and-graphs",
+  "difficulty": "MEDIUM",
+  "answer": "C",
+  "solution": "**Answer: C**\n\nLet the $x$-intercepts of $f$ be $x = p < 0$, $x = 0$ and $x = q > 0$.\n\n$f(g(x)) = 0$ when $g(x) \\in \\{p, 0, q\\}$. But $g(x) = \\sqrt{x + a} \\ge 0$, so $g(x) = p$ is impossible.\n\n- $g(x) = 0 \\Rightarrow x = -a$\n- $g(x) = q \\Rightarrow x = q^2 - a$\n\nThese are two different $x$-values, so there are 2 $x$-intercepts."
+ },
+ {
+  "section": "A",
+  "questionNumber": 15,
+  "part": null,
+  "marks": 1,
+  "topicSlug": "data-analysis-probability-and-statistics",
+  "difficulty": "MEDIUM",
+  "answer": "D",
+  "solution": "**Answer: D**\n\nGiven no yellow balls, the 3 balls come from the 12 non-yellow balls (4 blue, 8 not blue).\n\n$$\\Pr(\\text{exactly one blue}) = \\dfrac{\\binom{4}{1}\\binom{8}{2}}{\\binom{12}{3}} = \\dfrac{4 \\times 28}{220} = \\dfrac{28}{55} \\approx 0.509$$"
+ },
+ {
+  "section": "A",
+  "questionNumber": 16,
+  "part": null,
+  "marks": 1,
+  "topicSlug": "calculus",
+  "difficulty": "MEDIUM",
+  "answer": "A",
+  "solution": "**Answer: A**\n\nInterval $[0, \\log_3(8)]$ split into 3 strips: width $h = \\dfrac{\\log_3(8)}{3} = \\log_3(2)$ (since $\\log_3 8 = 3\\log_3 2$).\n\nThe $x$-values are $0, \\log_3(2), \\log_3(4), \\log_3(8)$, and $f(0) = -2 + 2 = 0$.\n\n$$\\text{Area} \\approx \\dfrac{h}{2}\\left[f(0) + 2f(\\log_3 2) + 2f(\\log_3 4) + f(\\log_3 8)\\right] = \\dfrac{\\log_3(2)}{2}\\left[2f(\\log_3 2) + 2f(\\log_3 4) + f(\\log_3 8)\\right]$$"
+ },
+ {
+  "section": "A",
+  "questionNumber": 17,
+  "part": null,
+  "marks": 1,
+  "topicSlug": "data-analysis-probability-and-statistics",
+  "difficulty": "HARD",
+  "answer": "D",
+  "solution": "**Answer: D**\n\nAfter the transformations, $g(x) = q\\left(\\sin(x) + p\\right)$.\n\n**Continuity:** $f$ is $0$ outside the interval, so $g\\left(\\tfrac{\\pi}{6}\\right) = 0$: $\\tfrac{1}{2} + p = 0 \\Rightarrow p = -\\tfrac{1}{2}$. (Then $g\\left(\\tfrac{5\\pi}{6}\\right) = 0$ too.)\n\n**Total probability 1:**\n\n$$q\\int_{\\pi/6}^{5\\pi/6}\\left(\\sin(x) - \\tfrac{1}{2}\\right)dx = q\\left(\\sqrt{3} - \\dfrac{\\pi}{3}\\right) = 1$$\n\n$$q = \\dfrac{1}{\\sqrt{3} - \\pi/3} = \\dfrac{3}{3\\sqrt{3} - \\pi}$$\n\nSince $3\\sqrt{3} > \\pi$, $q > 0$ and $f \\ge 0$ on the interval."
+ },
+ {
+  "section": "A",
+  "questionNumber": 18,
+  "part": null,
+  "marks": 1,
+  "topicSlug": "calculus",
+  "difficulty": "MEDIUM",
+  "answer": "A",
+  "solution": "**Answer: A**\n\nBy the quotient rule, $f'(x) = \\dfrac{m(mx - 1) - m(mx + 1)}{(mx - 1)^2} = \\dfrac{-2m}{(mx - 1)^2}$.\n\n$$\\dfrac{-2m}{(m-1)^2} = -\\dfrac{5}{8} \\;\\Rightarrow\\; 5m^2 - 26m + 5 = 0 \\;\\Rightarrow\\; m = 5 \\text{ or } m = \\tfrac{1}{5}$$\n\nSince $m > 1$, $m = 5$, and $f(1) = \\dfrac{6}{4} = \\dfrac{3}{2}$.\n\nTangent: $y = \\dfrac{3}{2} - \\dfrac{5}{8}(x - 1)$. At $x = 0$: $y = \\dfrac{3}{2} + \\dfrac{5}{8} = \\dfrac{17}{8}$, so the $y$-intercept is $\\left(0, \\dfrac{17}{8}\\right)$."
+ },
+ {
+  "section": "A",
+  "questionNumber": 19,
+  "part": null,
+  "marks": 1,
+  "topicSlug": "functions-relations-and-graphs",
+  "difficulty": "HARD",
+  "answer": "B",
+  "solution": "**Answer: B**\n\nTranslations keep the gradient, so the image is parallel to $f$. $AB$ is the perpendicular distance between the two lines, which must be 5.\n\nA translation of $h$ units in $x$ and $v$ units in $y$ gives the image $y = \\tfrac{4}{3}(x - h) - 7 + v$, or $4x - 3y - 21 - 4h + 3v = 0$, compared with $4x - 3y - 21 = 0$.\n\n$$\\text{distance} = \\dfrac{|3v - 4h|}{\\sqrt{4^2 + 3^2}} = \\dfrac{|3v - 4h|}{5} = 5 \\;\\Rightarrow\\; |3v - 4h| = 25$$\n\nWith $h = 4$, $v = -3$: $|-9 - 16| = 25$. This works.\n\nThe other choices give distances $\\tfrac{7}{5}$ (A), $0$ (C) and $\\tfrac{24}{5}$ (D)."
+ },
+ {
+  "section": "A",
+  "questionNumber": 20,
+  "part": null,
+  "marks": 1,
+  "topicSlug": "functions-relations-and-graphs",
+  "difficulty": "HARD",
+  "answer": "A",
+  "solution": "**Answer: A**\n\nThree properties follow from the rules:\n\n1. $f(0) = c$ and $g(0) = -c$, so the two $y$-intercepts are opposite in sign. This rules out D, where both graphs share a positive $y$-intercept.\n2. $f'(0) = b$, so the line's gradient equals the parabola's gradient at $x = 0$. In C the line slopes down while the parabola is increasing at $x = 0$, and in B the parabola is decreasing at $x = 0$ while the line slopes up. Both are ruled out.\n3. Intersections: $ax^2 + bx + c = bx - c \\Rightarrow x^2 = -\\dfrac{2c}{a}$, so they meet at two points symmetric about the $y$-axis.\n\nGraph A fits all three: the parabola has a negative $y$-intercept, the line a positive one, the parabola is increasing at $x = 0$ like the line, and the intersections are at equal distances either side of the $y$-axis."
+ },
+ {
+  "section": "B",
+  "questionNumber": 1,
+  "part": "a.i",
+  "marks": 1,
+  "topicSlug": "functions-relations-and-graphs",
+  "difficulty": "EASY",
+  "answer": "$f(0) = 6d^3(1 - d) = 6d^3 - 6d^4$",
+  "solution": "**Step 1** *(1 mark)*\n\n$$f(0) = (-6d)(1 - d)(-d^2) = 6d^3(1 - d) = 6d^3 - 6d^4$$"
+ },
+ {
+  "section": "B",
+  "questionNumber": 1,
+  "part": "a.ii",
+  "marks": 1,
+  "topicSlug": "functions-relations-and-graphs",
+  "difficulty": "EASY",
+  "answer": "$0 < d < 1$",
+  "solution": "**Step 1** *(1 mark)*\n\n$6d^3(1 - d) > 0$ requires $d^3$ and $1 - d$ to have the same sign.\n\nBoth positive: $0 < d < 1$. Both negative ($d < 0$ and $d > 1$) is impossible.\n\nSo $0 < d < 1$."
+ },
+ {
+  "section": "B",
+  "questionNumber": 1,
+  "part": "a.iii",
+  "marks": 1,
+  "topicSlug": "functions-relations-and-graphs",
+  "difficulty": "MEDIUM",
+  "answer": "$d = \\dfrac{3}{4}$",
+  "solution": "**Step 1** *(1 mark)*\n\nSolve $6d^3(1 - d) = \\dfrac{81}{128}$ using CAS:\n\n$$d = \\dfrac{3}{4}$$\n\nCheck: $6 \\times \\dfrac{27}{64} \\times \\dfrac{1}{4} = \\dfrac{162}{256} = \\dfrac{81}{128}$. ($d = \\tfrac{3}{4}$ is the only solution: it is where $6d^3(1-d)$ reaches its maximum value.)"
+ },
+ {
+  "section": "B",
+  "questionNumber": 1,
+  "part": "b.i",
+  "marks": 1,
+  "topicSlug": "functions-relations-and-graphs",
+  "difficulty": "EASY",
+  "answer": "$d > 1$",
+  "solution": "**Step 1** *(1 mark)*\n\nAll three intercepts must be positive:\n\n$6d > 0 \\Rightarrow d > 0$, $\\quad d - 1 > 0 \\Rightarrow d > 1$, $\\quad d^2 > 0 \\Rightarrow d \\ne 0$.\n\nTogether: $d > 1$."
+ },
+ {
+  "section": "B",
+  "questionNumber": 1,
+  "part": "b.ii",
+  "marks": 2,
+  "topicSlug": "functions-relations-and-graphs",
+  "difficulty": "MEDIUM",
+  "answer": "$d = -\\dfrac{1}{5},\\ 0,\\ 6$",
+  "solution": "**Step 1** *(1 mark)*\n\nA turning point on the $x$-axis occurs at a repeated (double) $x$-intercept. Set pairs of intercepts equal:\n\n- $6d = d - 1 \\Rightarrow d = -\\dfrac{1}{5}$\n- $6d = d^2 \\Rightarrow d = 0$ or $d = 6$\n- $d - 1 = d^2 \\Rightarrow d^2 - d + 1 = 0$, discriminant $-3 < 0$, no real solutions\n\n**Step 2** *(1 mark)*\n\nNone of these makes all three intercepts equal (no triple root, which would give a point of inflection), so each gives a turning point on the $x$-axis:\n\n$$d = -\\dfrac{1}{5},\\ d = 0,\\ d = 6$$"
+ },
+ {
+  "section": "B",
+  "questionNumber": 1,
+  "part": "b.iii",
+  "marks": 3,
+  "topicSlug": "functions-relations-and-graphs",
+  "difficulty": "HARD",
+  "answer": "$d = -\\dfrac{6}{5}$",
+  "solution": "**Step 1** *(1 mark)*\n\n$d^2 \\ge 0$, so the intercept at $x = d^2$ is never negative. The two negative intercepts must be $x = 6d$ and $x = d - 1$, which needs $d < 0$.\n\n**Step 2** *(1 mark)*\n\nTheir distance apart is 5:\n\n$$|6d - (d - 1)| = 5 \\;\\Rightarrow\\; |5d + 1| = 5 \\;\\Rightarrow\\; d = \\dfrac{4}{5} \\text{ or } d = -\\dfrac{6}{5}$$\n\n**Step 3** *(1 mark)*\n\nSince $d < 0$, $d = -\\dfrac{6}{5}$.\n\nCheck: the intercepts are $x = -\\dfrac{36}{5}$ and $x = -\\dfrac{11}{5}$ (5 units apart), and $x = \\dfrac{36}{25} > 0$."
+ },
+ {
+  "section": "B",
+  "questionNumber": 2,
+  "part": "a.i",
+  "marks": 1,
+  "topicSlug": "functions-relations-and-graphs",
+  "difficulty": "EASY",
+  "answer": "$t = 0, \\dfrac{\\pi}{6}, \\dfrac{\\pi}{3}, \\dfrac{\\pi}{2}$",
+  "solution": "**Step 1** *(1 mark)*\n\n$f(t) = 0 \\Leftrightarrow \\sin(6t) = 0$ (since $e^{-t} > 0$) $\\Leftrightarrow 6t = n\\pi \\Leftrightarrow t = \\dfrac{n\\pi}{6}$.\n\nFor $t \\in [0, 2]$: $t = 0, \\dfrac{\\pi}{6}, \\dfrac{\\pi}{3}, \\dfrac{\\pi}{2}$ seconds. (The next value, $\\tfrac{2\\pi}{3} \\approx 2.09$, is beyond 2 s.)"
+ },
+ {
+  "section": "B",
+  "questionNumber": 2,
+  "part": "a.ii",
+  "marks": 1,
+  "topicSlug": "calculus",
+  "difficulty": "MEDIUM",
+  "answer": "$t \\approx 0.23, 0.76, 1.28, 1.81$ s",
+  "solution": "**Step 1** *(1 mark)*\n\n$$f'(t) = 10e^{-t}\\left(\\sin(6t) - 6\\cos(6t)\\right) = 0 \\;\\Leftrightarrow\\; \\tan(6t) = 6$$\n\nUsing CAS on $[0, 2]$:\n\n$$t \\approx 0.23,\\ 0.76,\\ 1.28,\\ 1.81 \\text{ seconds}$$"
+ },
+ {
+  "section": "B",
+  "questionNumber": 2,
+  "part": "a.iii",
+  "marks": 1,
+  "topicSlug": "calculus",
+  "difficulty": "MEDIUM",
+  "answer": "$[-7.80, 4.62]$",
+  "solution": "**Step 1** *(1 mark)*\n\nThe oscillation is damped by $e^{-t}$, so the most extreme values occur at the first two stationary points.\n\nUsing CAS: $f(0.2343\\ldots) \\approx -7.80$ (minimum) and $f(0.7579\\ldots) \\approx 4.62$ (maximum).\n\nRange: $[-7.80, 4.62]$"
+ },
+ {
+  "section": "B",
+  "questionNumber": 2,
+  "part": "a.iv",
+  "marks": 1,
+  "topicSlug": "calculus",
+  "difficulty": "MEDIUM",
+  "answer": "$\\approx -0.73$ cm",
+  "solution": "**Step 1** *(1 mark)*\n\n$$\\text{average value} = \\dfrac{1}{2 - 0}\\int_0^2 -10e^{-t}\\sin(6t)\\, dt \\approx -0.73 \\text{ cm (using CAS)}$$"
+ },
+ {
+  "section": "B",
+  "questionNumber": 2,
+  "part": "b.i",
+  "marks": 1,
+  "topicSlug": "functions-relations-and-graphs",
+  "difficulty": "EASY",
+  "answer": "$t = \\dfrac{\\pi}{k}$",
+  "solution": "**Step 1** *(1 mark)*\n\n$f_k(t) = 0 \\Leftrightarrow \\sin(kt) = 0 \\Leftrightarrow kt = n\\pi$.\n\nThe next zero after $t = 0$ is at $kt = \\pi$:\n\n$$t = \\dfrac{\\pi}{k}$$"
+ },
+ {
+  "section": "B",
+  "questionNumber": 2,
+  "part": "b.ii",
+  "marks": 2,
+  "topicSlug": "calculus",
+  "difficulty": "MEDIUM",
+  "answer": "$t = \\dfrac{\\tan^{-1}(k)}{k}$",
+  "solution": "**Step 1** *(1 mark)*\n\nBy the product rule:\n\n$$f_k'(t) = 10e^{-t}\\sin(kt) - 10k e^{-t}\\cos(kt) = 10e^{-t}\\left(\\sin(kt) - k\\cos(kt)\\right)$$\n\n$f_k'(t) = 0 \\Leftrightarrow \\tan(kt) = k$.\n\n**Step 2** *(1 mark)*\n\nSince $k > 0$, $\\tan^{-1}(k) \\in \\left(0, \\tfrac{\\pi}{2}\\right)$ is the smallest positive solution for $kt$:\n\n$$t = \\dfrac{\\tan^{-1}(k)}{k}$$"
+ },
+ {
+  "section": "B",
+  "questionNumber": 2,
+  "part": "b.iii",
+  "marks": 1,
+  "topicSlug": "calculus",
+  "difficulty": "MEDIUM",
+  "answer": "$\\dfrac{\\pi}{k}$",
+  "solution": "**Step 1** *(1 mark)*\n\nStationary points satisfy $\\tan(kt) = k$. $\\tan$ has period $\\pi$, so consecutive solutions for $kt$ differ by $\\pi$, and consecutive $t$-values differ by\n\n$$\\dfrac{\\pi}{k}$$"
+ },
+ {
+  "section": "B",
+  "questionNumber": 2,
+  "part": "c.i",
+  "marks": 1,
+  "topicSlug": "calculus",
+  "difficulty": "MEDIUM",
+  "answer": "$\\dfrac{80}{17}\\left(1 + e^{-\\pi/4}\\right) \\approx 6.851$",
+  "solution": "**Step 1** *(1 mark)*\n\n$f_{-4}(t) = 10e^{-t}\\sin(4t)$ and $f_4(t) = -10e^{-t}\\sin(4t)$. On $\\left[0, \\tfrac{\\pi}{4}\\right]$, $\\sin(4t) \\ge 0$, so $f_{-4} \\ge f_4$.\n\n$$\\text{Area of } A = \\int_0^{\\pi/4} 20e^{-t}\\sin(4t)\\, dt = \\dfrac{80}{17}\\left(1 + e^{-\\pi/4}\\right) \\approx 6.851 \\text{ (using CAS)}$$"
+ },
+ {
+  "section": "B",
+  "questionNumber": 2,
+  "part": "c.ii",
+  "marks": 1,
+  "topicSlug": "calculus",
+  "difficulty": "MEDIUM",
+  "answer": "$r = e^{-\\pi/4} \\approx 0.456$",
+  "solution": "**Step 1** *(1 mark)*\n\nOn $\\left[\\tfrac{\\pi}{4}, \\tfrac{\\pi}{2}\\right]$, $f_4 \\ge f_{-4}$:\n\n$$\\text{Area of } B = \\int_{\\pi/4}^{\\pi/2} -20e^{-t}\\sin(4t)\\, dt = \\dfrac{80}{17}\\left(e^{-\\pi/4} + e^{-\\pi/2}\\right)$$\n\n$$r = \\dfrac{\\tfrac{80}{17}e^{-\\pi/4}\\left(1 + e^{-\\pi/4}\\right)}{\\tfrac{80}{17}\\left(1 + e^{-\\pi/4}\\right)} = e^{-\\pi/4} \\approx 0.456$$"
+ },
+ {
+  "section": "B",
+  "questionNumber": 2,
+  "part": "c.iii",
+  "marks": 1,
+  "topicSlug": "calculus",
+  "difficulty": "MEDIUM",
+  "answer": "$A(1 + r + r^2 + r^3) \\approx 12.049$",
+  "solution": "**Step 1** *(1 mark)*\n\nThe areas of $A, B, C, D$ are $A,\\ Ar,\\ Ar^2,\\ Ar^3$ (writing $A$ for the area of region $A$), so the total area is\n\n$$A\\left(1 + r + r^2 + r^3\\right) = \\dfrac{80}{17}\\left(1 + e^{-\\pi/4}\\right)\\left(1 + e^{-\\pi/4} + e^{-\\pi/2} + e^{-3\\pi/4}\\right)$$\n\n$$\\approx 6.8515 \\times (1 + 0.45594 + 0.20788 + 0.09478) \\approx 12.049$$"
+ },
+ {
+  "section": "B",
+  "questionNumber": 3,
+  "part": "a",
+  "marks": 3,
+  "topicSlug": "calculus",
+  "difficulty": "MEDIUM",
+  "answer": "Turning point $\\left(\\dfrac{2}{e}, -\\dfrac{2}{e\\log_e(10)}\\right) \\approx (0.74, -0.32)$; endpoints $(0, 0)$ open, $(4, 4\\log_{10}(2)) \\approx (4, 1.20)$ closed",
+  "solution": "**Step 1** *(1 mark)*\n\n**Turning point.** By the product rule, $f'(x) = \\log_{10}\\left(\\tfrac{x}{2}\\right) + \\dfrac{1}{\\log_e(10)}$.\n\n$f'(x) = 0 \\Rightarrow \\log_e\\left(\\tfrac{x}{2}\\right) = -1 \\Rightarrow x = \\dfrac{2}{e}$, and $f\\left(\\tfrac{2}{e}\\right) = \\dfrac{2}{e}\\log_{10}\\left(e^{-1}\\right) = -\\dfrac{2}{e\\log_e(10)}$.\n\nTurning point (a minimum): $\\left(\\dfrac{2}{e}, -\\dfrac{2}{e\\log_e(10)}\\right) \\approx (0.74, -0.32)$.\n\n**Step 2** *(1 mark)*\n\n**Endpoints.** As $x \\to 0^+$, $f(x) \\to 0$, so draw an open circle at $(0, 0)$.\n\n$f(4) = 4\\log_{10}(2) \\approx 1.20$, so draw a closed dot at $(4, 4\\log_{10}(2)) \\approx (4, 1.20)$.\n\n**Step 3** *(1 mark)*\n\n**Shape.** From the open circle at the origin the curve decreases to the minimum at $(0.74, -0.32)$, then increases (concave up), crossing the $x$-axis at $(2, 0)$ and rising to $(4, 1.20)$."
+ },
+ {
+  "section": "B",
+  "questionNumber": 3,
+  "part": "b",
+  "marks": 1,
+  "topicSlug": "calculus",
+  "difficulty": "EASY",
+  "answer": "$\\left(0, \\dfrac{2}{e}\\right]$",
+  "solution": "**Step 1** *(1 mark)*\n\n$f'(x) < 0$ for $0 < x < \\dfrac{2}{e}$, so $f$ is strictly decreasing on\n\n$$\\left(0, \\dfrac{2}{e}\\right]$$"
+ },
+ {
+  "section": "B",
+  "questionNumber": 3,
+  "part": "c",
+  "marks": 2,
+  "topicSlug": "calculus",
+  "difficulty": "MEDIUM",
+  "answer": "$x_0 = 4$",
+  "solution": "**Step 1** *(1 mark)*\n\nLet $F(x) = x\\log_{10}\\left(\\tfrac{x}{2}\\right) - \\tfrac{1}{5}$, so $F'(x) = \\log_{10}\\left(\\tfrac{x}{2}\\right) + \\dfrac{1}{\\log_e(10)}$.\n\nNewton's method: $x_1 = x_0 - \\dfrac{F(x_0)}{F'(x_0)}$.\n\n**Step 2** *(1 mark)*\n\nTesting integer values with CAS: $x_0 = 3$ gives $x_1 \\approx 2.462$, $x_0 = 5$ gives $x_1 \\approx 2.850$, and\n\n$$x_0 = 4:\\quad x_1 = 4 - \\dfrac{4\\log_{10}(2) - 0.2}{\\log_{10}(2) + \\frac{1}{\\log_e(10)}} \\approx 2.634$$\n\nSo $x_0 = 4$."
+ },
+ {
+  "section": "B",
+  "questionNumber": 3,
+  "part": "d.i",
+  "marks": 2,
+  "topicSlug": "algebra-number-and-structure",
+  "difficulty": "MEDIUM",
+  "answer": "$x = 2n^{\\frac{n}{1-n}}$ (shown)",
+  "solution": "**Step 1** *(1 mark)*\n\nSet $f(x) = g(x)$ and divide by $x$ ($x > 0$):\n\n$$\\log_{10}\\left(\\tfrac{x}{2}\\right) = n\\log_{10}\\left(\\tfrac{nx}{2}\\right) = n\\log_{10}(n) + n\\log_{10}\\left(\\tfrac{x}{2}\\right)$$\n\n**Step 2** *(1 mark)*\n\nRearrange (valid since $n \\ne 1$):\n\n$$(1 - n)\\log_{10}\\left(\\tfrac{x}{2}\\right) = n\\log_{10}(n) \\;\\Rightarrow\\; \\log_{10}\\left(\\tfrac{x}{2}\\right) = \\log_{10}\\left(n^{\\frac{n}{1-n}}\\right)$$\n\n$$\\dfrac{x}{2} = n^{\\frac{n}{1-n}} \\;\\Rightarrow\\; x = 2n^{\\frac{n}{1-n}}$$"
+ },
+ {
+  "section": "B",
+  "questionNumber": 3,
+  "part": "d.ii",
+  "marks": 2,
+  "topicSlug": "algebra-number-and-structure",
+  "difficulty": "MEDIUM",
+  "answer": "$h(x) = -x\\log_{10}(n)$; gradient $-\\log_{10}(n)$",
+  "solution": "**Step 1** *(1 mark)*\n\n$$h(x) = x\\log_{10}\\left(\\tfrac{x}{2}\\right) - x\\log_{10}\\left(\\tfrac{nx}{2}\\right) = x\\left[\\log_{10}\\left(\\tfrac{x}{2}\\right) - \\log_{10}\\left(\\tfrac{nx}{2}\\right)\\right] = x\\log_{10}\\left(\\tfrac{1}{n}\\right)$$\n\n**Step 2** *(1 mark)*\n\n$h(x) = -\\log_{10}(n)\\, x$ is a constant multiple of $x$, so $h$ is linear.\n\nGradient: $-\\log_{10}(n)$ (equivalently $\\log_{10}\\left(\\tfrac{1}{n}\\right)$)."
+ },
+ {
+  "section": "B",
+  "questionNumber": 4,
+  "part": "a.i",
+  "marks": 1,
+  "topicSlug": "data-analysis-probability-and-statistics",
+  "difficulty": "EASY",
+  "answer": "$\\displaystyle\\int_9^{9.5}\\left(\\tfrac{3}{4} - \\tfrac{3}{4}(10 - x)^2\\right)dx = \\dfrac{5}{32}$",
+  "solution": "**Step 1** *(1 mark)*\n\n$$\\Pr(H < 9.5) = \\int_9^{9.5}\\left(\\dfrac{3}{4} - \\dfrac{3}{4}(10 - x)^2\\right)dx = \\left[\\dfrac{3x}{4} + \\dfrac{(10 - x)^3}{4}\\right]_9^{9.5} = \\dfrac{229}{32} - 7 = \\dfrac{5}{32}$$"
+ },
+ {
+  "section": "B",
+  "questionNumber": 4,
+  "part": "a.ii",
+  "marks": 2,
+  "topicSlug": "data-analysis-probability-and-statistics",
+  "difficulty": "MEDIUM",
+  "answer": "$\\text{E}(H^2) = \\dfrac{501}{5} = 100.2$",
+  "solution": "**Step 1** *(1 mark)*\n\n$$\\text{E}(H^2) = \\int_9^{11} x^2\\left(\\dfrac{3}{4} - \\dfrac{3}{4}(10 - x)^2\\right)dx$$\n\n**Step 2** *(1 mark)*\n\nUsing CAS:\n\n$$\\text{E}(H^2) = \\dfrac{501}{5} = 100.2$$\n\n(Check: by symmetry $\\text{E}(H) = 10$, and $\\text{Var}(H) = \\tfrac{1}{5}$, so $\\text{E}(H^2) = \\tfrac{1}{5} + 100$.)"
+ },
+ {
+  "section": "B",
+  "questionNumber": 4,
+  "part": "a.iii",
+  "marks": 2,
+  "topicSlug": "data-analysis-probability-and-statistics",
+  "difficulty": "MEDIUM",
+  "answer": "$\\dfrac{29}{40}$",
+  "solution": "**Step 1** *(1 mark)*\n\n$$\\Pr(H < 9.25) = \\int_9^{9.25} h(x)\\, dx = \\dfrac{11}{256}$$\n\n$$\\Pr(9.25 < H < 9.5) = \\dfrac{5}{32} - \\dfrac{11}{256} = \\dfrac{29}{256}$$\n\n**Step 2** *(1 mark)*\n\n$$\\Pr(H > 9.25 \\mid H < 9.5) = \\dfrac{\\Pr(9.25 < H < 9.5)}{\\Pr(H < 9.5)} = \\dfrac{29/256}{40/256} = \\dfrac{29}{40}$$"
+ },
+ {
+  "section": "B",
+  "questionNumber": 4,
+  "part": "a.iv",
+  "marks": 2,
+  "topicSlug": "data-analysis-probability-and-statistics",
+  "difficulty": "MEDIUM",
+  "answer": "$k = \\dfrac{7}{10}$",
+  "solution": "**Step 1** *(1 mark)*\n\n$\\Pr(H \\ge 9.5) = 1 - \\dfrac{5}{32} = \\dfrac{27}{32}$.\n\nLet $X$ be the number of cans in the sample with height at least 9.5 cm: $X \\sim \\text{Bi}\\left(10, \\tfrac{27}{32}\\right)$ and $\\hat{P} = \\dfrac{X}{10}$.\n\n**Step 2** *(1 mark)*\n\nUsing CAS, $\\Pr(X = 7) = \\binom{10}{7}\\left(\\tfrac{27}{32}\\right)^7\\left(\\tfrac{5}{32}\\right)^3 \\approx 0.1394$ (no other value of $X$ gives this).\n\nSo $\\hat{P} = \\dfrac{7}{10}$, i.e. $k = \\dfrac{7}{10}$."
+ },
+ {
+  "section": "B",
+  "questionNumber": 4,
+  "part": "b.i",
+  "marks": 1,
+  "topicSlug": "data-analysis-probability-and-statistics",
+  "difficulty": "EASY",
+  "answer": "$0.977$",
+  "solution": "**Step 1** *(1 mark)*\n\n$R \\sim \\text{N}(4, 0.5^2)$. Using CAS:\n\n$$\\Pr(R > 3) = \\Pr(Z > -2) \\approx 0.977$$"
+ },
+ {
+  "section": "B",
+  "questionNumber": 4,
+  "part": "b.ii",
+  "marks": 1,
+  "topicSlug": "data-analysis-probability-and-statistics",
+  "difficulty": "MEDIUM",
+  "answer": "$s \\approx 0.780$ cm",
+  "solution": "**Step 1** *(1 mark)*\n\n$\\Pr(R > 3) = 0.9 \\Rightarrow \\Pr\\left(Z < \\dfrac{3 - 4}{s}\\right) = 0.1$.\n\nUsing CAS, $\\dfrac{-1}{s} = -1.28155\\ldots \\Rightarrow s \\approx 0.780$ cm."
+ },
+ {
+  "section": "B",
+  "questionNumber": 4,
+  "part": "c.i",
+  "marks": 1,
+  "topicSlug": "data-analysis-probability-and-statistics",
+  "difficulty": "EASY",
+  "answer": "$\\text{E}(R^2) = s^2 + m^2$",
+  "solution": "**Step 1** *(1 mark)*\n\n$\\text{Var}(R) = \\text{E}(R^2) - \\left[\\text{E}(R)\\right]^2$, so\n\n$$\\text{E}(R^2) = s^2 + m^2$$"
+ },
+ {
+  "section": "B",
+  "questionNumber": 4,
+  "part": "c.ii",
+  "marks": 2,
+  "topicSlug": "data-analysis-probability-and-statistics",
+  "difficulty": "MEDIUM",
+  "answer": "$0.509$",
+  "solution": "**Step 1** *(1 mark)*\n\nVolume $V = \\pi R^2 (10) = 10\\pi R^2$.\n\n$$600 < 10\\pi R^2 < 700 \\;\\Leftrightarrow\\; \\sqrt{\\dfrac{60}{\\pi}} < R < \\sqrt{\\dfrac{70}{\\pi}} \\quad (R > 0)$$\n\ni.e. $4.3702\\ldots < R < 4.7203\\ldots$\n\n**Step 2** *(1 mark)*\n\nWith $R \\sim \\text{N}(4.5, 0.25^2)$, using CAS:\n\n$$\\Pr\\left(\\sqrt{\\tfrac{60}{\\pi}} < R < \\sqrt{\\tfrac{70}{\\pi}}\\right) \\approx 0.509$$"
+ },
+ {
+  "section": "B",
+  "questionNumber": 4,
+  "part": "d.i",
+  "marks": 1,
+  "topicSlug": "data-analysis-probability-and-statistics",
+  "difficulty": "EASY",
+  "answer": "$(0.065, 0.085)$",
+  "solution": "**Step 1** *(1 mark)*\n\n$\\hat{p} = \\dfrac{150}{2000} = 0.075$, and for 90% confidence $z \\approx 1.6449$.\n\n$$0.075 \\pm 1.6449\\sqrt{\\dfrac{0.075 \\times 0.925}{2000}} \\;\\Rightarrow\\; (0.065, 0.085)$$"
+ },
+ {
+  "section": "B",
+  "questionNumber": 4,
+  "part": "d.ii",
+  "marks": 2,
+  "topicSlug": "data-analysis-probability-and-statistics",
+  "difficulty": "HARD",
+  "answer": "$179$",
+  "solution": "**Step 1** *(1 mark)*\n\nLet $x$ be the number of such cans, so $\\hat{p} = \\dfrac{x}{2000}$. For 90% confidence, $z$ satisfies $\\Pr(-z < Z < z) = 0.9$; using CAS, $z = 1.64485\\ldots$ (keep this unrounded value). The upper limit must satisfy\n\n$$\\dfrac{x}{2000} + 1.64485\\sqrt{\\dfrac{\\frac{x}{2000}\\left(1 - \\frac{x}{2000}\\right)}{2000}} < 0.1$$\n\n**Step 2** *(1 mark)*\n\nUsing CAS, the upper limit equals $0.1$ when $x \\approx 179.001$.\n\n$x = 179$ gives an upper limit of $\\approx 0.0999994 < 0.1$, and $x = 180$ gives $\\approx 0.10053 > 0.1$.\n\nThe maximum number is $179$.\n\n(Note: this result is very sensitive to $z$. If $z$ is rounded to $1.645$, the upper limit for $x = 179$ becomes $\\approx 0.1000003$, just over $0.1$, which would give $178$. Use the unrounded CAS value of $z$.)",
+  "note": "Very sensitive to the z-value: with the exact CAS z (1.64485...) the limit for x = 179 is 0.0999994 < 0.1, but with z rounded to 1.645 it is 0.1000003 > 0.1, which would give 178. 179 assumes CAS precision; check against the VCAA report."
+ },
+ {
+  "section": "B",
+  "questionNumber": 5,
+  "part": "a.i",
+  "marks": 1,
+  "topicSlug": "functions-relations-and-graphs",
+  "difficulty": "EASY",
+  "answer": "$\\dfrac{\\sqrt{6}}{2} - 8$",
+  "solution": "**Step 1** *(1 mark)*\n\nWith $k = 1$: $f(x) = 1 - \\dfrac{1}{x^2}$ and $g(x) = \\dfrac{1}{\\sqrt{1 - x}}$.\n\n$$f\\left(\\tfrac{1}{3}\\right) + g\\left(\\tfrac{1}{3}\\right) = (1 - 9) + \\dfrac{1}{\\sqrt{2/3}} = -8 + \\dfrac{\\sqrt{6}}{2} \\approx -6.78$$"
+ },
+ {
+  "section": "B",
+  "questionNumber": 5,
+  "part": "a.ii",
+  "marks": 2,
+  "topicSlug": "functions-relations-and-graphs",
+  "difficulty": "MEDIUM",
+  "answer": "Increasing curve from closed endpoint $\\left(\\tfrac{1}{3}, \\tfrac{\\sqrt{6}}{2} - 8\\right) \\approx (0.33, -6.78)$, crossing the $x$-axis at $x = \\tfrac{\\sqrt{5}-1}{2} \\approx 0.62$, rising to $+\\infty$ as $x \\to 1^-$",
+  "solution": "**Step 1** *(1 mark)*\n\n**Endpoint.** From part a.i, draw a closed dot at $\\left(\\dfrac{1}{3}, \\dfrac{\\sqrt{6}}{2} - 8\\right) \\approx (0.33, -6.78)$.\n\n**Step 2** *(1 mark)*\n\n**Shape.** $h'(x) = \\dfrac{2}{x^3} + \\dfrac{1}{2(1 - x)^{3/2}} > 0$, so $h$ is strictly increasing. It crosses the $x$-axis at $x = \\dfrac{\\sqrt{5} - 1}{2} \\approx 0.62$ (using CAS) and rises steeply towards $+\\infty$ as it approaches the asymptote $x = 1$."
+ },
+ {
+  "section": "B",
+  "questionNumber": 5,
+  "part": "b",
+  "marks": 1,
+  "topicSlug": "functions-relations-and-graphs",
+  "difficulty": "EASY",
+  "answer": "$(2 - k, 0)$",
+  "solution": "**Step 1** *(1 mark)*\n\n$f(x) = 0 \\Rightarrow (x - 1 + k)^2 = 1 \\Rightarrow x - 1 + k = \\pm 1$.\n\nOn the domain $x > 1 - k$, we have $x - 1 + k > 0$, so $x - 1 + k = 1$, giving $x = 2 - k$.\n\n$x$-intercept: $(2 - k, 0)$."
+ },
+ {
+  "section": "B",
+  "questionNumber": 5,
+  "part": "c",
+  "marks": 1,
+  "topicSlug": "functions-relations-and-graphs",
+  "difficulty": "EASY",
+  "answer": "$\\text{ran } f = (-\\infty, 1)$; $\\text{ran } g = (1 - k, \\infty)$",
+  "solution": "**Step 1** *(1 mark)*\n\nFor $x > 1 - k$, $\\dfrac{1}{(x - 1 + k)^2}$ takes all values in $(0, \\infty)$, so $\\text{ran } f = (-\\infty, 1)$.\n\nFor $x < 1$, $\\dfrac{1}{\\sqrt{1 - x}}$ takes all values in $(0, \\infty)$, so $\\text{ran } g = (1 - k, \\infty)$."
+ },
+ {
+  "section": "B",
+  "questionNumber": 5,
+  "part": "d.i",
+  "marks": 2,
+  "topicSlug": "functions-relations-and-graphs",
+  "difficulty": "MEDIUM",
+  "answer": "$f^{-1}(x) = \\dfrac{1}{\\sqrt{1 - x}} + 1 - k$ (shown)",
+  "solution": "**Step 1** *(1 mark)*\n\nSwap $x$ and $y$ in $y = 1 - \\dfrac{1}{(x - 1 + k)^2}$:\n\n$$x = 1 - \\dfrac{1}{(y - 1 + k)^2} \\;\\Rightarrow\\; (y - 1 + k)^2 = \\dfrac{1}{1 - x}$$\n\n**Step 2** *(1 mark)*\n\nThe range of $f^{-1}$ is the domain of $f$, so $y > 1 - k$, i.e. $y - 1 + k > 0$. Take the positive root:\n\n$$y - 1 + k = \\dfrac{1}{\\sqrt{1 - x}} \\;\\Rightarrow\\; f^{-1}(x) = \\dfrac{1}{\\sqrt{1 - x}} + 1 - k$$\n\nThis holds for every $k$ (with domain $(-\\infty, 1)$, the range of $f$)."
+ },
+ {
+  "section": "B",
+  "questionNumber": 5,
+  "part": "d.ii",
+  "marks": 1,
+  "topicSlug": "functions-relations-and-graphs",
+  "difficulty": "MEDIUM",
+  "answer": "$(g \\circ f)(x) = x$",
+  "solution": "**Step 1** *(1 mark)*\n\n$g$ has the same rule and the same domain $(-\\infty, 1)$ as $f^{-1}$, so $g = f^{-1}$. Also $\\text{ran } f = \\text{dom } g$, so $g \\circ f$ is defined on $(1 - k, \\infty)$, and\n\n$$(g \\circ f)(x) = f^{-1}(f(x)) = x$$"
+ },
+ {
+  "section": "B",
+  "questionNumber": 5,
+  "part": "d.iii",
+  "marks": 1,
+  "topicSlug": "functions-relations-and-graphs",
+  "difficulty": "MEDIUM",
+  "answer": "$(-\\infty, 1)$",
+  "solution": "**Step 1** *(1 mark)*\n\n$\\text{ran } g = (1 - k, \\infty) = \\text{dom } f$, so $f \\circ g$ has domain $(-\\infty, 1)$ and $(f \\circ g)(x) = x$.\n\nRange of $f \\circ g$: $(-\\infty, 1)$."
+ },
+ {
+  "section": "B",
+  "questionNumber": 5,
+  "part": "e",
+  "marks": 2,
+  "topicSlug": "calculus",
+  "difficulty": "HARD",
+  "answer": "$\\dfrac{5\\sqrt{5} - 11}{2} \\approx 0.090$",
+  "solution": "**Step 1** *(1 mark)*\n\nWith $k = 2$: $f(x) = 1 - \\dfrac{1}{(x + 1)^2}$ and $g(x) = \\dfrac{1}{\\sqrt{1 - x}} - 1$. Since $g = f^{-1}$ and $f$ is increasing, the intersections lie on $y = x$:\n\n$$1 - \\dfrac{1}{(x + 1)^2} = x \\;\\Rightarrow\\; (1 - x)(x + 1)^2 = 1 \\;\\Rightarrow\\; x\\left(x^2 + x - 1\\right) = 0$$\n\nIn $(-1, 1)$: $x = 0$ and $x = \\dfrac{\\sqrt{5} - 1}{2}$.\n\n**Step 2** *(1 mark)*\n\n$f$ is above $g$ between them:\n\n$$\\text{Area} = \\int_0^{\\frac{\\sqrt{5}-1}{2}} \\left(f(x) - g(x)\\right) dx = \\dfrac{5\\sqrt{5} - 11}{2} \\approx 0.090 \\text{ (using CAS)}$$"
+ },
+ {
+  "section": "B",
+  "questionNumber": 5,
+  "part": "f",
+  "marks": 2,
+  "topicSlug": "functions-relations-and-graphs",
+  "difficulty": "HARD",
+  "answer": "$k > \\dfrac{3}{\\sqrt[3]{4}} = \\dfrac{3\\sqrt[3]{2}}{2} \\approx 1.89$",
+  "solution": "**Step 1** *(1 mark)*\n\n$g = f^{-1}$ and $f$ is increasing, so intersections lie on $y = x$ with $1 - k < x < 1$ (both domains):\n\n$$1 - \\dfrac{1}{(x - 1 + k)^2} = x \\;\\Leftrightarrow\\; (1 - x)(x - 1 + k)^2 = 1$$\n\nLet $u = 1 - x$, so $u \\in (0, k)$ (this needs $k > 0$): $\\quad u(k - u)^2 = 1$.\n\n**Step 2** *(1 mark)*\n\n$p(u) = u(k - u)^2$ is $0$ at $u = 0$ and $u = k$, with its maximum at $u = \\dfrac{k}{3}$, where $p = \\dfrac{4k^3}{27}$. There are two solutions exactly when this maximum exceeds 1:\n\n$$\\dfrac{4k^3}{27} > 1 \\;\\Rightarrow\\; k^3 > \\dfrac{27}{4} \\;\\Rightarrow\\; k > \\dfrac{3}{\\sqrt[3]{4}} = \\dfrac{3\\sqrt[3]{2}}{2} \\approx 1.89$$\n\n(At equality the graphs only touch once.)"
+ },
+ {
+  "section": "B",
+  "questionNumber": 5,
+  "part": "g",
+  "marks": 2,
+  "topicSlug": "functions-relations-and-graphs",
+  "difficulty": "HARD",
+  "answer": "Dilation factor $\\dfrac{\\sqrt{2}}{2}$; translation $k + \\dfrac{\\sqrt{2}}{2}(k - 1)$ units",
+  "solution": "**Step 1** *(1 mark)*\n\n$$w(x) = \\dfrac{1}{\\sqrt{2}\\sqrt{1 - x}} + k = \\dfrac{\\sqrt{2}}{2}\\cdot\\dfrac{1}{\\sqrt{1 - x}} + k$$\n\nDilating $g$ by factor $\\dfrac{\\sqrt{2}}{2}$ from the $x$-axis gives $\\dfrac{\\sqrt{2}}{2}\\cdot\\dfrac{1}{\\sqrt{1 - x}} + \\dfrac{\\sqrt{2}}{2}(1 - k)$.\n\nDilation factor: $\\dfrac{\\sqrt{2}}{2}$\n\n**Step 2** *(1 mark)*\n\nThe required vertical translation is\n\n$$k - \\dfrac{\\sqrt{2}}{2}(1 - k) = k + \\dfrac{\\sqrt{2}}{2}(k - 1) = \\dfrac{(2 + \\sqrt{2})k - \\sqrt{2}}{2}$$\n\nunits in the positive direction of the $y$-axis."
+ }
+]

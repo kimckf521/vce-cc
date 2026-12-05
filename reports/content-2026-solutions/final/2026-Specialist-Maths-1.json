@@ -1,0 +1,164 @@
+[
+ {
+  "section": null,
+  "questionNumber": 1,
+  "part": null,
+  "marks": 3,
+  "topicSlug": "functions-relations-and-graphs",
+  "difficulty": "MEDIUM",
+  "answer": "Vertical asymptotes $x = -2$ and $x = 1$, horizontal asymptote $y = 0$; local minimum $(-1, 1)$, passes through $(0, 2)$ and $(2, 1)$",
+  "solution": "**Step 1** *(1 mark)*\n\nThe zeros of $f$ give the vertical asymptotes of $y = \\dfrac{1}{f(x)}$. Since $f(x) = \\dfrac{1}{4}(x+2)(x-1)^2$ is zero at $x = -2$ and $x = 1$, the vertical asymptotes are\n\n$x = -2$ and $x = 1$\n\nAs $x \\to \\pm\\infty$, $|f(x)| \\to \\infty$, so $\\dfrac{1}{f(x)} \\to 0$ and the horizontal asymptote is $y = 0$.\n\n**Step 2** *(1 mark)*\n\nKey points. The reciprocal graph meets $y = f(x)$ wherever $f(x) = \\pm 1$, and a turning point of $f$ gives a turning point of $\\dfrac{1}{f}$ at the same $x$-value.\n\n- $f$ has a local maximum at $(-1, 1)$, so $\\dfrac{1}{f}$ has a local minimum at $(-1, 1)$.\n- $f(0) = \\dfrac{1}{2}$, so the $y$-intercept of $\\dfrac{1}{f}$ is $(0, 2)$.\n- $f(2) = 1$, so $\\dfrac{1}{f}$ passes through $(2, 1)$.\n\n**Step 3** *(1 mark)*\n\nShape of each branch (the sign of $\\dfrac{1}{f}$ matches the sign of $f$):\n\n- $x < -2$: $f(x) < 0$, so the branch lies below the $x$-axis. It approaches $y = 0$ from below as $x \\to -\\infty$ and goes to $-\\infty$ as $x \\to -2^-$.\n- $-2 < x < 1$: $f(x) > 0$, so this is a U-shaped branch above the $x$-axis. It comes down from $+\\infty$ near $x = -2$ to the minimum $(-1, 1)$, passes through $(0, 2)$, and rises to $+\\infty$ as $x \\to 1^-$.\n- $x > 1$: $f(x) > 0$, so the branch comes down from $+\\infty$ near $x = 1$, passes through $(2, 1)$, and approaches $y = 0$ from above as $x \\to \\infty$.\n\nLabel the asymptotes $x = -2$, $x = 1$ and $y = 0$ on the sketch.",
+  "note": "Sketch question: the solution describes the graph in words. The split of the 3 marks (asymptotes / turning point and intercept / branch shapes) is our estimate of a typical marking scheme."
+ },
+ {
+  "section": null,
+  "questionNumber": 2,
+  "part": null,
+  "marks": 3,
+  "topicSlug": "algebra-number-and-structure",
+  "difficulty": "MEDIUM",
+  "answer": "$-\\dfrac{\\pi}{3}$",
+  "solution": "**Step 1** *(1 mark)*\n\nFind the arguments of $z$ and $w$.\n\n$z = \\sqrt{3} + 3i$ is in the first quadrant: $\\tan(\\theta) = \\dfrac{3}{\\sqrt{3}} = \\sqrt{3}$, so $\\operatorname{Arg}(z) = \\dfrac{\\pi}{3}$.\n\n$w = -\\sqrt{3} + i$ is in the second quadrant: $\\tan(\\alpha) = \\dfrac{1}{\\sqrt{3}}$ with reference angle $\\dfrac{\\pi}{6}$, so $\\operatorname{Arg}(w) = \\dfrac{5\\pi}{6}$.\n\n**Step 2** *(1 mark)*\n\nUse de Moivre's theorem and the division rule (arguments subtract):\n\n$$\\arg\\left(\\dfrac{z^3}{w^4}\\right) = 3 \\times \\dfrac{\\pi}{3} - 4 \\times \\dfrac{5\\pi}{6} = \\pi - \\dfrac{10\\pi}{3} = -\\dfrac{7\\pi}{3}$$\n\n**Step 3** *(1 mark)*\n\nAdd $2\\pi$ to bring this into $(-\\pi, \\pi]$:\n\n$$\\operatorname{Arg}\\left(\\dfrac{z^3}{w^4}\\right) = -\\dfrac{7\\pi}{3} + 2\\pi = -\\dfrac{\\pi}{3}$$"
+ },
+ {
+  "section": null,
+  "questionNumber": 3,
+  "part": null,
+  "marks": 3,
+  "topicSlug": "space-and-measurement",
+  "difficulty": "MEDIUM",
+  "answer": "$\\pm\\dfrac{1}{\\sqrt{3}}\\left(\\underset{\\sim}{i} + \\underset{\\sim}{j} - \\underset{\\sim}{k}\\right)$",
+  "solution": "**Step 1** *(1 mark)*\n\nFind the two vectors.\n\n$\\overrightarrow{AB} = B - A = -\\underset{\\sim}{i} + \\underset{\\sim}{j}$\n\n$\\overrightarrow{CD} = D - C = \\underset{\\sim}{i} + \\underset{\\sim}{k}$\n\n**Step 2** *(1 mark)*\n\nA vector perpendicular to both is their cross product:\n\n$$\\overrightarrow{AB} \\times \\overrightarrow{CD} = \\begin{vmatrix} \\underset{\\sim}{i} & \\underset{\\sim}{j} & \\underset{\\sim}{k} \\\\ -1 & 1 & 0 \\\\ 1 & 0 & 1 \\end{vmatrix} = (1 - 0)\\underset{\\sim}{i} - (-1 - 0)\\underset{\\sim}{j} + (0 - 1)\\underset{\\sim}{k} = \\underset{\\sim}{i} + \\underset{\\sim}{j} - \\underset{\\sim}{k}$$\n\nCheck: $(-1)(1) + (1)(1) + 0 = 0$ and $(1)(1) + 0 + (1)(-1) = 0$.\n\n**Step 3** *(1 mark)*\n\nThe magnitude is $\\sqrt{1 + 1 + 1} = \\sqrt{3}$. There are two unit vectors, one in each direction:\n\n$$\\pm\\dfrac{1}{\\sqrt{3}}\\left(\\underset{\\sim}{i} + \\underset{\\sim}{j} - \\underset{\\sim}{k}\\right)$$"
+ },
+ {
+  "section": null,
+  "questionNumber": 4,
+  "part": null,
+  "marks": 3,
+  "topicSlug": "calculus",
+  "difficulty": "MEDIUM",
+  "answer": "$\\dfrac{dy}{dx} = \\dfrac{-2\\pi - 3\\sqrt{3}}{9}$ (so $a = -2$, $b = -3$, $c = 9$)",
+  "solution": "**Step 1** *(1 mark)*\n\nDifferentiate implicitly with respect to $x$, using the product rule on both terms on the left:\n\n$$\\arcsin(y) + \\dfrac{x}{\\sqrt{1 - y^2}}\\dfrac{dy}{dx} + y + x\\dfrac{dy}{dx} = 0$$\n\n**Step 2** *(1 mark)*\n\nSubstitute $x = \\dfrac{1}{2}$, $y = \\dfrac{\\sqrt{3}}{2}$. Here $\\arcsin\\left(\\dfrac{\\sqrt{3}}{2}\\right) = \\dfrac{\\pi}{3}$ and $\\sqrt{1 - \\dfrac{3}{4}} = \\dfrac{1}{2}$, so $\\dfrac{x}{\\sqrt{1-y^2}} = 1$:\n\n$$\\dfrac{\\pi}{3} + \\dfrac{dy}{dx} + \\dfrac{\\sqrt{3}}{2} + \\dfrac{1}{2}\\dfrac{dy}{dx} = 0$$\n\n$$\\dfrac{3}{2}\\dfrac{dy}{dx} = -\\left(\\dfrac{\\pi}{3} + \\dfrac{\\sqrt{3}}{2}\\right)$$\n\n**Step 3** *(1 mark)*\n\n$$\\dfrac{dy}{dx} = -\\dfrac{2}{3}\\left(\\dfrac{\\pi}{3} + \\dfrac{\\sqrt{3}}{2}\\right) = -\\dfrac{2\\pi}{9} - \\dfrac{\\sqrt{3}}{3} = \\dfrac{-2\\pi - 3\\sqrt{3}}{9}$$\n\nSo $a = -2$, $b = -3$, $c = 9$. (Equivalently $a = 2$, $b = 3$, $c = -9$.)"
+ },
+ {
+  "section": null,
+  "questionNumber": 5,
+  "part": null,
+  "marks": 3,
+  "topicSlug": "calculus",
+  "difficulty": "MEDIUM",
+  "answer": "$\\log_e\\left(\\dfrac{3}{4}\\right)$",
+  "solution": "**Step 1** *(1 mark)*\n\nSimplify the integrand with double-angle identities:\n\n$4\\cos^2(x) - 2 = 2\\left(2\\cos^2(x) - 1\\right) = 2\\cos(2x)$ and $\\sin(x)\\cos(x) = \\dfrac{1}{2}\\sin(2x)$\n\n$$\\dfrac{4\\cos^2(x) - 2}{\\sin(x)\\cos(x)} = \\dfrac{2\\cos(2x)}{\\frac{1}{2}\\sin(2x)} = \\dfrac{4\\cos(2x)}{\\sin(2x)}$$\n\n**Step 2** *(1 mark)*\n\nThe numerator is a multiple of the derivative of the denominator, since $\\dfrac{d}{dx}\\sin(2x) = 2\\cos(2x)$:\n\n$$\\int \\dfrac{4\\cos(2x)}{\\sin(2x)}\\,dx = 2\\log_e\\left|\\sin(2x)\\right| + c$$\n\n**Step 3** *(1 mark)*\n\nEvaluate between the limits $\\dfrac{\\pi}{4}$ and $\\dfrac{\\pi}{3}$:\n\n$$2\\left[\\log_e\\left(\\sin\\left(\\dfrac{2\\pi}{3}\\right)\\right) - \\log_e\\left(\\sin\\left(\\dfrac{\\pi}{2}\\right)\\right)\\right] = 2\\log_e\\left(\\dfrac{\\sqrt{3}}{2}\\right) - 2\\log_e(1) = \\log_e\\left(\\dfrac{3}{4}\\right)$$"
+ },
+ {
+  "section": null,
+  "questionNumber": 6,
+  "part": null,
+  "marks": 3,
+  "topicSlug": "calculus",
+  "difficulty": "MEDIUM",
+  "answer": "$\\dfrac{x\\log_e(x) - x}{\\log_e(2)}$, i.e. $x\\log_2(x) - \\dfrac{x}{\\log_e(2)}$",
+  "solution": "**Step 1** *(1 mark)*\n\nChange the base:\n\n$$\\int \\log_2(x)\\,dx = \\dfrac{1}{\\log_e(2)}\\int \\log_e(x)\\,dx$$\n\n**Step 2** *(1 mark)*\n\nIntegrate by parts with $u = \\log_e(x)$ and $\\dfrac{dv}{dx} = 1$, so $\\dfrac{du}{dx} = \\dfrac{1}{x}$ and $v = x$:\n\n$$\\int \\log_e(x)\\,dx = x\\log_e(x) - \\int x \\cdot \\dfrac{1}{x}\\,dx = x\\log_e(x) - x$$\n\n**Step 3** *(1 mark)*\n\nDivide by $\\log_e(2)$. An antiderivative is\n\n$$\\dfrac{x\\log_e(x) - x}{\\log_e(2)} = x\\log_2(x) - \\dfrac{x}{\\log_e(2)}$$\n\n(Check: differentiating gives $\\dfrac{\\log_e(x) + 1 - 1}{\\log_e(2)} = \\log_2(x)$.)"
+ },
+ {
+  "section": null,
+  "questionNumber": 7,
+  "part": null,
+  "marks": 4,
+  "topicSlug": "discrete-mathematics",
+  "difficulty": "MEDIUM",
+  "answer": "Proof by induction: base case $n = 1$ holds; assuming the result for $n = k$ gives $\\dfrac{1}{3}(k+1)(2k+3)(2k+1)$ for $n = k+1$",
+  "solution": "**Step 1** *(1 mark)*\n\nLet $P(n)$ be the statement $\\displaystyle\\sum_{i=1}^{n}(2i - 1)^2 = \\dfrac{1}{3}n(2n+1)(2n-1)$.\n\nBase case, $n = 1$:\n\nLHS $= (2 - 1)^2 = 1$ and RHS $= \\dfrac{1}{3}(1)(3)(1) = 1$.\n\nSo $P(1)$ is true.\n\n**Step 2** *(1 mark)*\n\nAssume $P(k)$ is true for some positive integer $k$:\n\n$$\\sum_{i=1}^{k}(2i - 1)^2 = \\dfrac{1}{3}k(2k+1)(2k-1)$$\n\nConsider $n = k + 1$. The new term is $\\left(2(k+1) - 1\\right)^2 = (2k+1)^2$, so\n\n$$\\sum_{i=1}^{k+1}(2i - 1)^2 = \\dfrac{1}{3}k(2k+1)(2k-1) + (2k+1)^2$$\n\n**Step 3** *(1 mark)*\n\nFactor out $\\dfrac{1}{3}(2k+1)$:\n\n$$= \\dfrac{1}{3}(2k+1)\\left[k(2k-1) + 3(2k+1)\\right] = \\dfrac{1}{3}(2k+1)\\left(2k^2 + 5k + 3\\right) = \\dfrac{1}{3}(2k+1)(k+1)(2k+3)$$\n\nThe RHS of $P(k+1)$ is $\\dfrac{1}{3}(k+1)\\left(2(k+1)+1\\right)\\left(2(k+1)-1\\right) = \\dfrac{1}{3}(k+1)(2k+3)(2k+1)$, which matches.\n\n**Step 4** *(1 mark)*\n\nSo if $P(k)$ is true then $P(k+1)$ is true. Since $P(1)$ is true, by the principle of mathematical induction $P(n)$ is true for all positive integers $n$."
+ },
+ {
+  "section": null,
+  "questionNumber": 8,
+  "part": "a",
+  "marks": 2,
+  "topicSlug": "calculus",
+  "difficulty": "EASY",
+  "answer": "$4\\sqrt{3}\\,\\underset{\\sim}{i} - 12\\,\\underset{\\sim}{j}$",
+  "solution": "**Step 1** *(1 mark)*\n\nDifferentiate the position vector $\\underset{\\sim}{r}(t) = 2\\sec(t)\\underset{\\sim}{i} - 3\\tan(t)\\underset{\\sim}{j}$:\n\n$$\\underset{\\sim}{\\dot{r}}(t) = 2\\sec(t)\\tan(t)\\,\\underset{\\sim}{i} - 3\\sec^2(t)\\,\\underset{\\sim}{j}$$\n\n**Step 2** *(1 mark)*\n\nAt $t = \\dfrac{\\pi}{3}$: $\\sec\\left(\\dfrac{\\pi}{3}\\right) = 2$ and $\\tan\\left(\\dfrac{\\pi}{3}\\right) = \\sqrt{3}$.\n\n$$\\underset{\\sim}{\\dot{r}}\\left(\\dfrac{\\pi}{3}\\right) = 2(2)(\\sqrt{3})\\,\\underset{\\sim}{i} - 3(4)\\,\\underset{\\sim}{j} = 4\\sqrt{3}\\,\\underset{\\sim}{i} - 12\\,\\underset{\\sim}{j}$$"
+ },
+ {
+  "section": null,
+  "questionNumber": 8,
+  "part": "b",
+  "marks": 2,
+  "topicSlug": "calculus",
+  "difficulty": "MEDIUM",
+  "answer": "$\\dfrac{x^2}{4} - \\dfrac{y^2}{9} = 1$ with $y \\le 0$, $2 \\le x < 2 + 2\\sqrt{5}$ (i.e. $y = -\\dfrac{3}{2}\\sqrt{x^2 - 4}$, $2 \\le x < 2 + 2\\sqrt{5}$)",
+  "solution": "**Step 1** *(1 mark)*\n\nFrom the components, $x = 2\\sec(t)$ and $y = -3\\tan(t)$, so $\\sec(t) = \\dfrac{x}{2}$ and $\\tan(t) = -\\dfrac{y}{3}$.\n\nUse $\\sec^2(t) - \\tan^2(t) = 1$:\n\n$$\\dfrac{x^2}{4} - \\dfrac{y^2}{9} = 1$$\n\n**Step 2** *(1 mark)*\n\nRestrict to the part actually travelled. For $0 \\le t < \\dfrac{2\\pi}{5}$, $\\sec(t)$ increases from $1$ and $\\tan(t) \\ge 0$, so $x \\ge 2$ and $y \\le 0$.\n\nAt the upper end, $\\cos\\left(\\dfrac{2\\pi}{5}\\right) = \\dfrac{\\sqrt{5} - 1}{4}$, so $2\\sec\\left(\\dfrac{2\\pi}{5}\\right) = \\dfrac{8}{\\sqrt{5} - 1} = 2\\left(\\sqrt{5} + 1\\right)$.\n\nThe particle travels along the lower half of the right branch of the hyperbola:\n\n$$\\dfrac{x^2}{4} - \\dfrac{y^2}{9} = 1, \\quad y \\le 0, \\quad 2 \\le x < 2 + 2\\sqrt{5}$$\n\nor explicitly $y = -\\dfrac{3}{2}\\sqrt{x^2 - 4}$ for $2 \\le x < 2 + 2\\sqrt{5}$.",
+  "note": "The Cartesian equation is certain. We are not sure whether the second mark needs the exact domain $2 \\le x < 2+2\\sqrt{5}$ (using $\\cos(2\\pi/5) = (\\sqrt{5}-1)/4$) or only the restriction to the branch with $x \\ge 2$, $y \\le 0$. The solution gives the full restriction."
+ },
+ {
+  "section": null,
+  "questionNumber": 9,
+  "part": "a",
+  "marks": 2,
+  "topicSlug": "space-and-measurement",
+  "difficulty": "EASY",
+  "answer": "$(1, -2, 2)$",
+  "solution": "**Step 1** *(1 mark)*\n\nA general point on the line is $(2 + t,\\ -1 + t,\\ 3 + t)$. Substitute into $x + 2y + 2z = 1$:\n\n$$(2 + t) + 2(-1 + t) + 2(3 + t) = 1$$\n\n$$6 + 5t = 1 \\implies t = -1$$\n\n**Step 2** *(1 mark)*\n\nSubstitute $t = -1$ back into the line:\n\nThe point of intersection is $(1, -2, 2)$.\n\n(Check: $1 + 2(-2) + 2(2) = 1$.)"
+ },
+ {
+  "section": null,
+  "questionNumber": 9,
+  "part": "b",
+  "marks": 3,
+  "topicSlug": "space-and-measurement",
+  "difficulty": "MEDIUM",
+  "answer": "$\\cos(2\\theta) = -\\dfrac{23}{27}$",
+  "solution": "**Step 1** *(1 mark)*\n\nThe direction of the line is $\\underset{\\sim}{d} = \\underset{\\sim}{i} + \\underset{\\sim}{j} + \\underset{\\sim}{k}$ and a normal to the plane is $\\underset{\\sim}{n} = \\underset{\\sim}{i} + 2\\underset{\\sim}{j} + 2\\underset{\\sim}{k}$.\n\n$\\underset{\\sim}{d} \\cdot \\underset{\\sim}{n} = 1 + 2 + 2 = 5$, $\\quad |\\underset{\\sim}{d}| = \\sqrt{3}$, $\\quad |\\underset{\\sim}{n}| = 3$\n\n**Step 2** *(1 mark)*\n\nThe angle between a line and a plane is the complement of the angle between the line and the normal, so\n\n$$\\sin(\\theta) = \\dfrac{|\\underset{\\sim}{d} \\cdot \\underset{\\sim}{n}|}{|\\underset{\\sim}{d}|\\,|\\underset{\\sim}{n}|} = \\dfrac{5}{3\\sqrt{3}}, \\qquad \\sin^2(\\theta) = \\dfrac{25}{27}$$\n\n**Step 3** *(1 mark)*\n\nUse $\\cos(2\\theta) = 1 - 2\\sin^2(\\theta)$:\n\n$$\\cos(2\\theta) = 1 - \\dfrac{50}{27} = -\\dfrac{23}{27}$$\n\n(This is negative because $\\theta \\approx 74^\\circ$, which is more than $45^\\circ$. Using the angle between the line and the normal by mistake gives $+\\dfrac{23}{27}$.)"
+ },
+ {
+  "section": null,
+  "questionNumber": 10,
+  "part": null,
+  "marks": 4,
+  "topicSlug": "calculus",
+  "difficulty": "MEDIUM",
+  "answer": "$N = \\dfrac{6e^{2t^2} - 2}{3e^{2t^2} + 1}$",
+  "solution": "**Step 1** *(1 mark)*\n\nSeparate the variables:\n\n$$\\int \\dfrac{1}{4 - N^2}\\,dN = \\int t\\,dt$$\n\nUse partial fractions: $\\dfrac{1}{4 - N^2} = \\dfrac{1}{(2 - N)(2 + N)} = \\dfrac{1}{4}\\left(\\dfrac{1}{2 - N} + \\dfrac{1}{2 + N}\\right)$\n\n**Step 2** *(1 mark)*\n\nIntegrate both sides:\n\n$$\\dfrac{1}{4}\\left(-\\log_e|2 - N| + \\log_e|2 + N|\\right) = \\dfrac{t^2}{2} + c$$\n\n$$\\dfrac{1}{4}\\log_e\\left|\\dfrac{2 + N}{2 - N}\\right| = \\dfrac{t^2}{2} + c$$\n\n**Step 3** *(1 mark)*\n\nUse $N(0) = 1$: $\\dfrac{1}{4}\\log_e(3) = c$.\n\nSince $N(0) = 1$ lies between the equilibrium solutions $N = -2$ and $N = 2$, $N$ stays in $(-2, 2)$ and the absolute value signs can be dropped:\n\n$$\\log_e\\left(\\dfrac{2 + N}{2 - N}\\right) = 2t^2 + \\log_e(3) \\implies \\dfrac{2 + N}{2 - N} = 3e^{2t^2}$$\n\n**Step 4** *(1 mark)*\n\nMake $N$ the subject:\n\n$$2 + N = 6e^{2t^2} - 3Ne^{2t^2} \\implies N\\left(1 + 3e^{2t^2}\\right) = 6e^{2t^2} - 2$$\n\n$$N = \\dfrac{6e^{2t^2} - 2}{3e^{2t^2} + 1}$$\n\n(Check: at $t = 0$, $N = \\dfrac{4}{4} = 1$.)"
+ },
+ {
+  "section": null,
+  "questionNumber": 11,
+  "part": "a.i",
+  "marks": 1,
+  "topicSlug": "data-analysis-probability-and-statistics",
+  "difficulty": "EASY",
+  "answer": "$S = X - Y + 2$",
+  "solution": "**Step 1** *(1 mark)*\n\n$\\overrightarrow{OP} = X\\underset{\\sim}{i} + Y\\underset{\\sim}{j} + 2\\underset{\\sim}{k}$ and $\\overrightarrow{OQ} = \\underset{\\sim}{i} - \\underset{\\sim}{j} + \\underset{\\sim}{k}$, so\n\n$$S = X(1) + Y(-1) + 2(1) = X - Y + 2$$"
+ },
+ {
+  "section": null,
+  "questionNumber": 11,
+  "part": "a.ii",
+  "marks": 1,
+  "topicSlug": "data-analysis-probability-and-statistics",
+  "difficulty": "EASY",
+  "answer": "$\\operatorname{E}(S) = 2$",
+  "solution": "**Step 1** *(1 mark)*\n\nBy linearity of expectation:\n\n$$\\operatorname{E}(S) = \\operatorname{E}(X) - \\operatorname{E}(Y) + 2 = 0 - 0 + 2 = 2$$"
+ },
+ {
+  "section": null,
+  "questionNumber": 11,
+  "part": "a.iii",
+  "marks": 1,
+  "topicSlug": "data-analysis-probability-and-statistics",
+  "difficulty": "EASY",
+  "answer": "$\\operatorname{Var}(S) = 1 + 1 = 2$",
+  "solution": "**Step 1** *(1 mark)*\n\n$X$ and $Y$ are independent, the constant $2$ does not affect the variance, and the coefficient of $Y$ is squared:\n\n$$\\operatorname{Var}(S) = 1^2\\operatorname{Var}(X) + (-1)^2\\operatorname{Var}(Y) = 1 + 1 = 2$$\n\nas required."
+ },
+ {
+  "section": null,
+  "questionNumber": 11,
+  "part": "b",
+  "marks": 2,
+  "topicSlug": "data-analysis-probability-and-statistics",
+  "difficulty": "HARD",
+  "answer": "$k = \\sqrt{2}$",
+  "solution": "**Step 1** *(1 mark)*\n\n$S = \\overrightarrow{OP} \\cdot \\overrightarrow{OQ} = |\\overrightarrow{OP}|\\,|\\overrightarrow{OQ}|\\cos(\\theta)$. Both magnitudes are positive ($P$ has $z$-coordinate $2$, so $P \\neq O$), so\n\n$$\\theta < \\dfrac{\\pi}{2} \\iff \\cos(\\theta) > 0 \\iff S > 0$$\n\n**Step 2** *(1 mark)*\n\n$S = X - Y + 2$ is a linear combination of independent normal variables, so it is normal with mean $2$ and variance $2$, i.e. standard deviation $\\sqrt{2}$. Standardise:\n\n$$\\Pr(S > 0) = \\Pr\\left(Z > \\dfrac{0 - 2}{\\sqrt{2}}\\right) = \\Pr\\left(Z > -\\sqrt{2}\\right) = \\Pr\\left(Z < \\sqrt{2}\\right)$$\n\nby the symmetry of the standard normal distribution. So $k = \\sqrt{2}$."
+ }
+]

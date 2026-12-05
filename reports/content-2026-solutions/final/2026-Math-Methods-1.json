@@ -1,0 +1,234 @@
+[
+ {
+  "section": null,
+  "questionNumber": 1,
+  "part": "a",
+  "marks": 1,
+  "topicSlug": "calculus",
+  "difficulty": "EASY",
+  "answer": "$e^x(x^2-1)$",
+  "solution": "**Step 1** *(1 mark)*\n\nUse the product rule with $u = e^x$ and $v = (x-1)^2$, so $u' = e^x$ and $v' = 2(x-1)$.\n\n$$\\frac{d}{dx}\\left[e^x(x-1)^2\\right] = e^x(x-1)^2 + 2e^x(x-1) = e^x(x-1)\\left[(x-1)+2\\right] = e^x(x-1)(x+1)$$\n\nSo the derivative is $e^x(x^2-1)$ (equivalently $e^x(x-1)(x+1)$)."
+ },
+ {
+  "section": null,
+  "questionNumber": 1,
+  "part": "b",
+  "marks": 2,
+  "topicSlug": "calculus",
+  "difficulty": "EASY",
+  "answer": "$f'(3) = \\dfrac{17}{18}$",
+  "solution": "**Step 1** *(1 mark)*\n\nSplit the fraction before differentiating:\n\n$$f(x) = \\frac{x^2-8}{2x} = \\frac{x}{2} - \\frac{4}{x} = \\frac{x}{2} - 4x^{-1}$$\n\n$$f'(x) = \\frac{1}{2} + 4x^{-2} = \\frac{1}{2} + \\frac{4}{x^2}$$\n\n**Step 2** *(1 mark)*\n\n$$f'(3) = \\frac{1}{2} + \\frac{4}{9} = \\frac{9}{18} + \\frac{8}{18} = \\frac{17}{18}$$\n\n(The quotient rule gives the same result: $f'(x) = \\dfrac{2x\\cdot 2x - 2(x^2-8)}{4x^2} = \\dfrac{2x^2+16}{4x^2}$, and $f'(3) = \\dfrac{34}{36} = \\dfrac{17}{18}$.)"
+ },
+ {
+  "section": null,
+  "questionNumber": 2,
+  "part": null,
+  "marks": 2,
+  "topicSlug": "calculus",
+  "difficulty": "EASY",
+  "answer": "$f(x) = \\dfrac{1}{3}e^{3x} + 5x + \\dfrac{2}{3}e^{6} - 10$",
+  "solution": "**Step 1** *(1 mark)*\n\nAntidifferentiate:\n\n$$f(x) = \\int \\left(e^{3x} + 5\\right)dx = \\frac{1}{3}e^{3x} + 5x + c$$\n\n**Step 2** *(1 mark)*\n\nUse $f(2) = e^6$:\n\n$$\\frac{1}{3}e^{6} + 10 + c = e^{6} \\implies c = \\frac{2}{3}e^{6} - 10$$\n\n$$f(x) = \\frac{1}{3}e^{3x} + 5x + \\frac{2}{3}e^{6} - 10$$"
+ },
+ {
+  "section": null,
+  "questionNumber": 3,
+  "part": "a",
+  "marks": 1,
+  "topicSlug": "algebra-number-and-structure",
+  "difficulty": "EASY",
+  "answer": "$f\\left(\\tfrac{1}{2}\\right) = 0$, so $2x-1$ is a factor",
+  "solution": "**Step 1** *(1 mark)*\n\nBy the factor theorem, $2x - 1$ is a factor if $f\\left(\\tfrac{1}{2}\\right) = 0$.\n\n$$f\\left(\\tfrac{1}{2}\\right) = 2\\left(\\tfrac{1}{8}\\right) + 3\\left(\\tfrac{1}{4}\\right) - 18\\left(\\tfrac{1}{2}\\right) + 8 = \\tfrac{1}{4} + \\tfrac{3}{4} - 9 + 8 = 0$$\n\nSince $f\\left(\\tfrac{1}{2}\\right) = 0$, $2x - 1$ is a factor of $f(x)$."
+ },
+ {
+  "section": null,
+  "questionNumber": 3,
+  "part": "b",
+  "marks": 2,
+  "topicSlug": "algebra-number-and-structure",
+  "difficulty": "EASY",
+  "answer": "$f(x) = (2x-1)(x+4)(x-2)$",
+  "solution": "**Step 1** *(1 mark)*\n\nDivide $f(x)$ by $2x - 1$ (long division or matching coefficients):\n\n$$2x^3 + 3x^2 - 18x + 8 = (2x-1)\\left(x^2 + 2x - 8\\right)$$\n\nCheck: $(2x-1)(x^2+2x-8) = 2x^3 + 4x^2 - 16x - x^2 - 2x + 8 = 2x^3 + 3x^2 - 18x + 8$.\n\n**Step 2** *(1 mark)*\n\nFactorise the quadratic: $x^2 + 2x - 8 = (x+4)(x-2)$.\n\n$$f(x) = (2x-1)(x+4)(x-2)$$"
+ },
+ {
+  "section": null,
+  "questionNumber": 3,
+  "part": "c",
+  "marks": 1,
+  "topicSlug": "algebra-number-and-structure",
+  "difficulty": "MEDIUM",
+  "answer": "$x = \\log_5 2$ or $x = -\\log_5 2$",
+  "solution": "**Step 1** *(1 mark)*\n\nLet $u = 5^x$. The equation becomes $2u^3 + 3u^2 - 18u + 8 = 0$, which is $f(u) = 0$. From part **b**:\n\n$$(2u-1)(u+4)(u-2) = 0 \\implies u = \\tfrac{1}{2},\\ u = -4,\\ u = 2$$\n\nSince $5^x > 0$, reject $u = -4$.\n\n$$5^x = \\tfrac{1}{2} \\implies x = \\log_5\\left(\\tfrac{1}{2}\\right) = -\\log_5 2, \\qquad 5^x = 2 \\implies x = \\log_5 2$$\n\nSo $x = \\pm\\log_5 2$."
+ },
+ {
+  "section": null,
+  "questionNumber": 4,
+  "part": null,
+  "marks": 3,
+  "topicSlug": "algebra-number-and-structure",
+  "difficulty": "MEDIUM",
+  "answer": "$a = -3$, $b = \\pm 2\\sqrt{3}$",
+  "solution": "**Step 1** *(1 mark)*\n\nThe system fails to have a unique solution when the determinant of the coefficient matrix is zero:\n\n$$(a-1)(-a) - 2(a-3) = -a^2 - a + 6 = -(a+3)(a-2) = 0 \\implies a = -3 \\text{ or } a = 2$$\n\nSo infinitely many solutions can only occur for $a = -3$ or $a = 2$; for each, the two equations must be the same line.\n\n**Step 2** *(1 mark)*\n\nIf $a = 2$: the equations are $x + 2y = 3$ and $-x - 2y = b^2$, i.e. $x + 2y = -b^2$.\n\nThese are the same line only if $-b^2 = 3$, which has no real solution. So $a = 2$ gives no solutions, never infinitely many.\n\n**Step 3** *(1 mark)*\n\nIf $a = -3$: the equations are $-4x + 2y = 8$, i.e. $-2x + y = 4$, and $-6x + 3y = b^2$, i.e. $-2x + y = \\dfrac{b^2}{3}$.\n\nThese are the same line when $\\dfrac{b^2}{3} = 4$, so $b^2 = 12$ and $b = \\pm 2\\sqrt{3}$.\n\nInfinitely many solutions when $a = -3$ and $b = \\pm 2\\sqrt{3}$."
+ },
+ {
+  "section": null,
+  "questionNumber": 5,
+  "part": "a",
+  "marks": 2,
+  "topicSlug": "calculus",
+  "difficulty": "MEDIUM",
+  "answer": "$18$ square units",
+  "solution": "**Step 1** *(1 mark)*\n\n$g(0) = 3\\sqrt{4} - 4 = 2 > 0$ and $g$ is increasing, so $g(x) > 0$ on $[0, 5]$. The required area is\n\n$$\\int_0^5 \\left(3(x+4)^{\\frac{1}{2}} - 4\\right)dx = \\left[2(x+4)^{\\frac{3}{2}} - 4x\\right]_0^5$$\n\n**Step 2** *(1 mark)*\n\n$$= \\left(2 \\times 9^{\\frac{3}{2}} - 20\\right) - \\left(2 \\times 4^{\\frac{3}{2}} - 0\\right) = (54 - 20) - 16 = 18$$\n\nThe area is $18$ square units."
+ },
+ {
+  "section": null,
+  "questionNumber": 5,
+  "part": "b",
+  "marks": 1,
+  "topicSlug": "functions-relations-and-graphs",
+  "difficulty": "MEDIUM",
+  "answer": "Reflection of $y = g(x)$ in $y = x$; intersections $(-4, -4)$ and $(5, 5)$",
+  "solution": "**Step 1** *(1 mark)*\n\nThe inverse is $g^{-1}(x) = \\left(\\dfrac{x+4}{3}\\right)^2 - 4$ with domain $[-4, \\infty)$ (the range of $g$). Its graph is the reflection of $y = g(x)$ in the line $y = x$.\n\nSince $g$ is increasing, the graphs of $g$ and $g^{-1}$ meet on $y = x$:\n\n$$3\\sqrt{x+4} - 4 = x \\implies 3\\sqrt{x+4} = x + 4$$\n\nLet $t = \\sqrt{x+4} \\ge 0$: $3t = t^2 \\implies t = 0$ or $t = 3$, so $x = -4$ or $x = 5$.\n\nSketch: the curve starts at the closed point $(-4, -4)$, passes through $(-1, -3)$, $\\left(0, -\\tfrac{20}{9}\\right)$, $(2, 0)$ and $(5, 5)$, and continues upward, getting steeper (e.g. through $(8, 12)$). Label the intersection points $(-4, -4)$ and $(5, 5)$.",
+  "note": "Sketch item: answer describes the graph to draw on the paper's axes."
+ },
+ {
+  "section": null,
+  "questionNumber": 5,
+  "part": "c",
+  "marks": 2,
+  "topicSlug": "functions-relations-and-graphs",
+  "difficulty": "MEDIUM",
+  "answer": "$\\left(0, -\\dfrac{20}{9}\\right)$",
+  "solution": "**Step 1** *(1 mark)*\n\nFind the inverse rule: swap $x$ and $y$ in $y = 3\\sqrt{x+4} - 4$.\n\n$$x = 3\\sqrt{y+4} - 4 \\implies \\sqrt{y+4} = \\frac{x+4}{3} \\implies g^{-1}(x) = \\left(\\frac{x+4}{3}\\right)^2 - 4, \\quad x \\ge -4$$\n\n**Step 2** *(1 mark)*\n\n$$g^{-1}(0) = \\left(\\frac{4}{3}\\right)^2 - 4 = \\frac{16}{9} - \\frac{36}{9} = -\\frac{20}{9}$$\n\nCheck: $g\\left(-\\tfrac{20}{9}\\right) = 3\\sqrt{\\tfrac{16}{9}} - 4 = 4 - 4 = 0$.\n\nThe $y$-intercept is $\\left(0, -\\dfrac{20}{9}\\right)$."
+ },
+ {
+  "section": null,
+  "questionNumber": 6,
+  "part": "a",
+  "marks": 3,
+  "topicSlug": "algebra-number-and-structure",
+  "difficulty": "MEDIUM",
+  "answer": "$x = \\dfrac{1}{3}, \\dfrac{5}{3}, \\dfrac{13}{3}, \\dfrac{17}{3}$",
+  "solution": "**Step 1** *(1 mark)*\n\n$$-2\\sin\\left(\\frac{\\pi x}{2}\\right) + 1 = 0 \\implies \\sin\\left(\\frac{\\pi x}{2}\\right) = \\frac{1}{2}$$\n\nFor $x \\in [0, 6]$, $\\dfrac{\\pi x}{2} \\in [0, 3\\pi]$.\n\n**Step 2** *(1 mark)*\n\nSine is positive in quadrants 1 and 2, with reference angle $\\dfrac{\\pi}{6}$:\n\n$$\\frac{\\pi x}{2} = \\frac{\\pi}{6},\\ \\frac{5\\pi}{6},\\ \\frac{13\\pi}{6},\\ \\frac{17\\pi}{6}$$\n\n**Step 3** *(1 mark)*\n\nMultiply by $\\dfrac{2}{\\pi}$:\n\n$$x = \\frac{1}{3},\\ \\frac{5}{3},\\ \\frac{13}{3},\\ \\frac{17}{3}$$"
+ },
+ {
+  "section": null,
+  "questionNumber": 6,
+  "part": "b",
+  "marks": 2,
+  "topicSlug": "functions-relations-and-graphs",
+  "difficulty": "MEDIUM",
+  "answer": "$y = -2\\sin\\left(\\tfrac{\\pi x}{4}\\right) - 1$; endpoints $(0, -1)$ and $(6, 1)$, minimum $(2, -3)$",
+  "solution": "**Step 1** *(1 mark)*\n\nFind the rule of the new graph:\n\n$$y = f\\left(\\frac{x}{2}\\right) - 2 = -2\\sin\\left(\\frac{\\pi}{2}\\cdot\\frac{x}{2}\\right) + 1 - 2 = -2\\sin\\left(\\frac{\\pi x}{4}\\right) - 1$$\n\nThis is $y = f(x)$ dilated by factor 2 from the $y$-axis (period becomes 8) and translated 2 units down. Amplitude 2, centre line $y = -1$, range $[-3, 1]$.\n\n**Step 2** *(1 mark)*\n\nKey points on $[0, 6]$:\n\n- $x = 0$: $y = -1$, endpoint $(0, -1)$\n- $x = 2$: $y = -2\\sin\\left(\\tfrac{\\pi}{2}\\right) - 1 = -3$, minimum $(2, -3)$\n- $x = 4$: $y = -2\\sin(\\pi) - 1 = -1$, point $(4, -1)$\n- $x = 6$: $y = -2\\sin\\left(\\tfrac{3\\pi}{2}\\right) - 1 = 1$, endpoint $(6, 1)$\n\nSketch: the curve falls from $(0, -1)$ to the minimum $(2, -3)$, then rises through $(4, -1)$, crosses the $x$-axis at $x = \\tfrac{14}{3}$, and ends at the maximum $(6, 1)$. Label the endpoints $(0, -1)$ and $(6, 1)$.",
+  "note": "Sketch item: answer describes the graph to draw on the paper's axes."
+ },
+ {
+  "section": null,
+  "questionNumber": 6,
+  "part": "c",
+  "marks": 1,
+  "topicSlug": "functions-relations-and-graphs",
+  "difficulty": "HARD",
+  "answer": "$d = 4k + 2,\\ k \\in Z$",
+  "solution": "**Step 1** *(1 mark)*\n\n$$f(x + d) = -2\\sin\\left(\\frac{\\pi x}{2} + \\frac{\\pi d}{2}\\right) + 1$$\n\nWe need this to equal $2\\sin\\left(\\dfrac{\\pi x}{2}\\right) + 1$ for all $x$, i.e.\n\n$$\\sin\\left(\\frac{\\pi x}{2} + \\frac{\\pi d}{2}\\right) = -\\sin\\left(\\frac{\\pi x}{2}\\right) = \\sin\\left(\\frac{\\pi x}{2} + \\pi\\right)$$\n\nThis holds for all $x$ exactly when the phase shift is $\\pi$ plus a whole number of periods of sine:\n\n$$\\frac{\\pi d}{2} = \\pi + 2k\\pi \\implies d = 2 + 4k, \\quad k \\in Z$$\n\nSo $d = 4k + 2$, $k \\in Z$ (e.g. $d = \\ldots, -6, -2, 2, 6, \\ldots$)."
+ },
+ {
+  "section": null,
+  "questionNumber": 7,
+  "part": "a",
+  "marks": 1,
+  "topicSlug": "functions-relations-and-graphs",
+  "difficulty": "MEDIUM",
+  "answer": "$g(x) = \\dfrac{1}{2}x\\left(x^2 - 12\\right) = \\dfrac{x^3}{2} - 6x$, $c = 2\\sqrt{3}$",
+  "solution": "**Step 1** *(1 mark)*\n\nThe base is $OQ = x$ and the height is $QP = |f(x)| = |12 - x^2|$, so $A(x) = \\tfrac{1}{2}x\\,|12 - x^2|$.\n\n$f(x) = 0$ when $x^2 = 12$, i.e. $x = 2\\sqrt{3}$ (since $x > 0$). For $x > 2\\sqrt{3}$, $f(x) < 0$ (fourth quadrant), so the height is $x^2 - 12$:\n\n$$g(x) = \\frac{1}{2}x\\left(x^2 - 12\\right) = \\frac{x^3}{2} - 6x, \\qquad c = 2\\sqrt{3}$$"
+ },
+ {
+  "section": null,
+  "questionNumber": 7,
+  "part": "b",
+  "marks": 2,
+  "topicSlug": "functions-relations-and-graphs",
+  "difficulty": "EASY",
+  "answer": "$OQ = QP = 3$ when $x = 3$; $OQ = QP = 4$ when $x = 4$",
+  "solution": "**Step 1** *(1 mark)*\n\nThe triangle has $OQ = x$ and $QP = |12 - x^2|$. It is isosceles (with the right angle at $Q$) when $OQ = QP$.\n\nFor $x = 3$: $OQ = 3$ and $QP = |12 - 9| = 3$. So $OQ = QP$ and the triangle is isosceles.\n\n**Step 2** *(1 mark)*\n\nFor $x = 4$: $OQ = 4$ and $QP = |12 - 16| = |-4| = 4$. So $OQ = QP$ and the triangle is isosceles."
+ },
+ {
+  "section": null,
+  "questionNumber": 7,
+  "part": "c.i",
+  "marks": 3,
+  "topicSlug": "calculus",
+  "difficulty": "MEDIUM",
+  "answer": "$r = \\sqrt{\\dfrac{23}{2}} = \\dfrac{\\sqrt{46}}{2}$",
+  "solution": "**Step 1** *(1 mark)*\n\nThe squared distance from $O$ to $P$ is\n\n$$D(x) = x^2 + \\left(12 - x^2\\right)^2$$\n\nMinimising $D$ minimises the distance $OP$ (distance is positive).\n\n**Step 2** *(1 mark)*\n\n$$D'(x) = 2x + 2\\left(12 - x^2\\right)(-2x) = 2x - 48x + 4x^3 = 2x\\left(2x^2 - 23\\right)$$\n\n**Step 3** *(1 mark)*\n\nSet $D'(x) = 0$ with $x > 0$: $2x^2 = 23$, so $x = \\sqrt{\\dfrac{23}{2}} = \\dfrac{\\sqrt{46}}{2}$.\n\n$D'(x) < 0$ just before and $D'(x) > 0$ just after this value, so it gives a minimum.\n\n$$r = \\frac{\\sqrt{46}}{2}$$"
+ },
+ {
+  "section": null,
+  "questionNumber": 7,
+  "part": "c.ii",
+  "marks": 2,
+  "topicSlug": "calculus",
+  "difficulty": "MEDIUM",
+  "answer": "$y = -\\sqrt{46}\\,x + \\dfrac{47}{2}$",
+  "solution": "**Step 1** *(1 mark)*\n\n$f(r) = 12 - \\dfrac{23}{2} = \\dfrac{1}{2}$ and $f'(x) = -2x$, so the gradient is\n\n$$f'(r) = -2 \\times \\frac{\\sqrt{46}}{2} = -\\sqrt{46}$$\n\n**Step 2** *(1 mark)*\n\n$$y - \\frac{1}{2} = -\\sqrt{46}\\left(x - \\frac{\\sqrt{46}}{2}\\right) \\implies y = -\\sqrt{46}\\,x + \\frac{46}{2} + \\frac{1}{2}$$\n\n$$y = -\\sqrt{46}\\,x + \\frac{47}{2}$$"
+ },
+ {
+  "section": null,
+  "questionNumber": 8,
+  "part": "a",
+  "marks": 1,
+  "topicSlug": "data-analysis-probability-and-statistics",
+  "difficulty": "EASY",
+  "answer": "$\\operatorname{var}(\\hat{P}) = \\dfrac{1}{18}$",
+  "solution": "**Step 1** *(1 mark)*\n\nWith $p = \\tfrac{2}{3}$ and $n = 4$:\n\n$$\\operatorname{var}(\\hat{P}) = \\frac{p(1-p)}{n} = \\frac{\\tfrac{2}{3} \\times \\tfrac{1}{3}}{4} = \\frac{2}{36} = \\frac{1}{18}$$"
+ },
+ {
+  "section": null,
+  "questionNumber": 8,
+  "part": "b",
+  "marks": 3,
+  "topicSlug": "data-analysis-probability-and-statistics",
+  "difficulty": "MEDIUM",
+  "answer": "$\\dfrac{2}{5}$",
+  "solution": "**Step 1** *(1 mark)*\n\nLet $X$ be the number of red crabs in the sample, so $X \\sim \\text{Bi}\\left(4, \\tfrac{2}{3}\\right)$ and $\\hat{P} = \\dfrac{X}{4}$. The required probability is\n\n$$\\Pr\\left(X = 3 \\mid X \\ge 1\\right) = \\frac{\\Pr(X = 3)}{\\Pr(X \\ge 1)}$$\n\n**Step 2** *(1 mark)*\n\n$$\\Pr(X = 3) = \\binom{4}{3}\\left(\\frac{2}{3}\\right)^3\\left(\\frac{1}{3}\\right) = 4 \\times \\frac{8}{27} \\times \\frac{1}{3} = \\frac{32}{81}$$\n\n$$\\Pr(X \\ge 1) = 1 - \\Pr(X = 0) = 1 - \\left(\\frac{1}{3}\\right)^4 = \\frac{80}{81}$$\n\n**Step 3** *(1 mark)*\n\n$$\\Pr\\left(\\hat{P} = \\tfrac{3}{4} \\mid \\hat{P} \\ge \\tfrac{1}{4}\\right) = \\frac{32/81}{80/81} = \\frac{32}{80} = \\frac{2}{5}$$"
+ },
+ {
+  "section": null,
+  "questionNumber": 9,
+  "part": "a.i",
+  "marks": 1,
+  "topicSlug": "algebra-number-and-structure",
+  "difficulty": "EASY",
+  "answer": "$x = 0$ or $x = -2$",
+  "solution": "**Step 1** *(1 mark)*\n\n$$x^2 + 2x = x(x + 2) = 0 \\implies x = 0 \\text{ or } x = -2$$"
+ },
+ {
+  "section": null,
+  "questionNumber": 9,
+  "part": "a.ii",
+  "marks": 1,
+  "topicSlug": "functions-relations-and-graphs",
+  "difficulty": "MEDIUM",
+  "answer": "$(3 + e^{-2}, 0)$ and $(4, 0)$",
+  "solution": "**Step 1** *(1 mark)*\n\n$(g \\circ f)(x) = g\\left(f(x)\\right) = 0$ when $f(x) = 0$ or $f(x) = -2$ (from part **a.i**).\n\n$$\\log_e(x - 3) = 0 \\implies x - 3 = 1 \\implies x = 4$$\n\n$$\\log_e(x - 3) = -2 \\implies x - 3 = e^{-2} \\implies x = 3 + e^{-2}$$\n\nBoth lie in the domain $(3, \\infty)$. The $x$-intercepts are $\\left(3 + e^{-2}, 0\\right)$ and $(4, 0)$."
+ },
+ {
+  "section": null,
+  "questionNumber": 9,
+  "part": "b",
+  "marks": 2,
+  "topicSlug": "calculus",
+  "difficulty": "MEDIUM",
+  "answer": "$\\left(3 + e^{-1}, -1\\right)$",
+  "solution": "**Step 1** *(1 mark)*\n\n$(g \\circ f)(x) = \\left(\\log_e(x-3)\\right)^2 + 2\\log_e(x-3)$. By the chain rule,\n\n$$(g \\circ f)'(x) = g'\\left(f(x)\\right) f'(x) = \\left(2\\log_e(x-3) + 2\\right) \\times \\frac{1}{x-3}$$\n\n**Step 2** *(1 mark)*\n\nSince $\\dfrac{1}{x-3} > 0$, the derivative is zero when $\\log_e(x-3) = -1$, i.e. $x = 3 + e^{-1}$.\n\n$$(g \\circ f)\\left(3 + e^{-1}\\right) = g(-1) = (-1)^2 + 2(-1) = -1$$\n\nThe stationary point is $\\left(3 + e^{-1}, -1\\right)$."
+ },
+ {
+  "section": null,
+  "questionNumber": 9,
+  "part": "c",
+  "marks": 1,
+  "topicSlug": "calculus",
+  "difficulty": "HARD",
+  "answer": "$x \\in \\left(3 + e^{-2},\\ 3 + e^{-1}\\right) \\cup (4, \\infty)$",
+  "solution": "**Step 1** *(1 mark)*\n\nLet $u = \\log_e(x - 3)$. Then $(g \\circ f)(x) = u(u + 2)$ and $(g \\circ f)'(x) = \\dfrac{2(u + 1)}{x - 3}$, where $x - 3 > 0$.\n\nSo the product has the same sign as $u(u + 1)(u + 2)$, which is positive when $-2 < u < -1$ or $u > 0$.\n\n- $-2 < \\log_e(x - 3) < -1 \\implies 3 + e^{-2} < x < 3 + e^{-1}$\n- $\\log_e(x - 3) > 0 \\implies x > 4$\n\n$$x \\in \\left(3 + e^{-2},\\ 3 + e^{-1}\\right) \\cup (4, \\infty)$$\n\n(Equivalently: the product is positive where the function and its gradient have the same sign: negative and decreasing between the first $x$-intercept and the minimum, or positive and increasing after $x = 4$.)"
+ }
+]

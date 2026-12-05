@@ -1,0 +1,593 @@
+[
+ {
+  "section": "A",
+  "questionNumber": 1,
+  "part": null,
+  "marks": 1,
+  "topicSlug": "algebra-number-and-structure",
+  "difficulty": "EASY",
+  "answer": "A",
+  "solution": "**Answer: A**\n\nFind 20% of 80 minutes.\n\n$$0.2 \\times 80 = 16 \\text{ minutes}$$"
+ },
+ {
+  "section": "A",
+  "questionNumber": 2,
+  "part": null,
+  "marks": 1,
+  "topicSlug": "algebra-number-and-structure",
+  "difficulty": "EASY",
+  "answer": "C",
+  "solution": "**Answer: C**\n\nTwo turns of the large cog move $2 \\times 50 = 100$ teeth past the contact point.\n\nThe small cog turns once for every 20 teeth, so it turns $\\dfrac{100}{20} = 5$ times."
+ },
+ {
+  "section": "A",
+  "questionNumber": 3,
+  "part": null,
+  "marks": 1,
+  "topicSlug": "algebra-number-and-structure",
+  "difficulty": "EASY",
+  "answer": "C",
+  "solution": "**Answer: C**\n\nThe deepest station is 37 m below street level and the shallowest is 14 m.\n\n$$37 - 14 = 23 \\text{ m}$$"
+ },
+ {
+  "section": "A",
+  "questionNumber": 4,
+  "part": null,
+  "marks": 1,
+  "topicSlug": "algebra-number-and-structure",
+  "difficulty": "EASY",
+  "answer": "D",
+  "solution": "**Answer: D**\n\nThe State Library platform is 36 m deep, and each metre takes 3 seconds.\n\n$$36 \\times 3 = 108 \\text{ seconds}$$"
+ },
+ {
+  "section": "A",
+  "questionNumber": 5,
+  "part": null,
+  "marks": 1,
+  "topicSlug": "data-analysis-probability-and-statistics",
+  "difficulty": "EASY",
+  "answer": "D",
+  "solution": "**Answer: D**\n\nThe percentages sum to $50 + 20 + 16 + 9 + 4 = 99\\%$.\n\nEvery participant chose an activity, so the true total is 100%. A 1% shortfall is what rounding each category to the nearest whole per cent can produce. The other reasons do not explain a missing 1% in percentages of respondents, so A, B and C are ruled out."
+ },
+ {
+  "section": "A",
+  "questionNumber": 6,
+  "part": null,
+  "marks": 1,
+  "topicSlug": "data-analysis-probability-and-statistics",
+  "difficulty": "EASY",
+  "answer": "A",
+  "solution": "**Answer: A**\n\nCricket is 50%, so its sector must be exactly half the circle. Frisbee (20%) should be about one-fifth, volleyball (16%) slightly smaller, then yoga (9%) and bocce (4%).\n\nIn chart A, cricket fills exactly half the circle and the other sectors are in the right order and size.\n\nIn B, cricket is slightly more than half and frisbee is too large. In C, cricket is less than half. In D, cricket is about 70%. So B, C and D are ruled out."
+ },
+ {
+  "section": "A",
+  "questionNumber": 7,
+  "part": null,
+  "marks": 1,
+  "topicSlug": "algebra-number-and-structure",
+  "difficulty": "EASY",
+  "answer": "D",
+  "solution": "**Answer: D**\n\n10% more than 180 g:\n\n$$180 \\times 1.10 = 198 \\text{ g}$$"
+ },
+ {
+  "section": "A",
+  "questionNumber": 8,
+  "part": null,
+  "marks": 1,
+  "topicSlug": "data-analysis-probability-and-statistics",
+  "difficulty": "MEDIUM",
+  "answer": "B",
+  "solution": "**Answer: B**\n\nRead each bar from the graph.\n\n- Full-time: women 40%, men about 58%, non-binary about 2%. Women are fewer than men, so the first observation is **false**.\n- Part-time: women about 73%, which is more than 70%, so the second observation is **true**.\n- Casual: men about $96\\% - 56\\% = 40\\%$, non-binary about 4%. $40 : 4 = 10 : 1$, so the third observation is **true**.\n- Non-binary share: about 2% full-time, 1% part-time and 4% casual. The greatest share is casual, not full-time, so the fourth observation is **false**.\n\nTwo observations are true.",
+  "note": "Relies on reading segment boundaries from the stacked bar graph (casual: women ends at 56%, men at 96%)."
+ },
+ {
+  "section": "A",
+  "questionNumber": 9,
+  "part": null,
+  "marks": 1,
+  "topicSlug": "algebra-number-and-structure",
+  "difficulty": "EASY",
+  "answer": "C",
+  "solution": "**Answer: C**\n\nTotal monthly premiums: $180 + 210 = 390$.\n\nSaving: $0.15 \\times 390 = 58.50$, so the saving is \\$58.50 per month."
+ },
+ {
+  "section": "A",
+  "questionNumber": 10,
+  "part": null,
+  "marks": 1,
+  "topicSlug": "data-analysis-probability-and-statistics",
+  "difficulty": "MEDIUM",
+  "answer": "A",
+  "solution": "**Answer: A**\n\nFrom the column graph, count the years with **more than** 10 hot days (years with exactly 10 do not count).\n\nThe years 2007, 2008, 2009, 2010, 2014, 2015, 2016, 2017, 2019 and 2020 qualify: 10 years out of 25.\n\n$$\\Pr(\\text{more than 10 hot days}) \\approx \\dfrac{10}{25} = \\dfrac{2}{5}$$"
+ },
+ {
+  "section": "A",
+  "questionNumber": 11,
+  "part": null,
+  "marks": 1,
+  "topicSlug": "algebra-number-and-structure",
+  "difficulty": "MEDIUM",
+  "answer": "B",
+  "solution": "**Answer: B**\n\nA return trip to Adelaide is $2 \\times 614 = 1228$ km.\n\nWeekly deliveries: $32 \\times 48 = 1536$ km.\n\nTotal distance: $1228 + 1536 = 2764$ km.\n\nClaim: $2764 \\times 0.88 = 2432.32$, so the expenses were \\$2432.32.\n\nD is the distance in kilometres, not the dollar amount."
+ },
+ {
+  "section": "A",
+  "questionNumber": 12,
+  "part": null,
+  "marks": 1,
+  "topicSlug": "algebra-number-and-structure",
+  "difficulty": "MEDIUM",
+  "answer": "B",
+  "solution": "**Answer: B**\n\nFirst visit (2 adults, 3 children): the family daily ticket costs \\$110, cheaper than $2 \\times 42 + 3 \\times 21 = 147$.\n\nSecond visit (1 adult, 2 children): individual daily tickets cost $42 + 2 \\times 21 = 84$, cheaper than a family ticket.\n\nDaily tickets in total: $110 + 84 = 194$.\n\nAnnual pass options cost more: the two-adult pass is \\$220, and the one-adult pass plus a second adult's daily ticket is $160 + 42 = 202$.\n\nThe cheapest total is \\$194."
+ },
+ {
+  "section": "A",
+  "questionNumber": 13,
+  "part": null,
+  "marks": 1,
+  "topicSlug": "data-analysis-probability-and-statistics",
+  "difficulty": "EASY",
+  "answer": "D",
+  "solution": "**Answer: D**\n\nRange = maximum − minimum of the percentage increases shown.\n\n$$7.3 - 0.7 = 6.6$$"
+ },
+ {
+  "section": "A",
+  "questionNumber": 14,
+  "part": null,
+  "marks": 1,
+  "topicSlug": "algebra-number-and-structure",
+  "difficulty": "HARD",
+  "answer": "B",
+  "solution": "**Answer: B**\n\nEach label is the increase over the year before. Moving from Sep-2021 to Sep-2024 applies the increases for Sep-2022 (7.3%), Sep-2023 (5.4%) and Sep-2024 (2.8%).\n\n$$4200 \\times 1.073 \\times 1.054 \\times 1.028 \\approx 4882.96$$\n\nThis is closest to \\$4880.\n\nAlso applying the Sep-2021 increase of 3.0% gives about \\$5029 (D), but that increase happened before Sep-2021."
+ },
+ {
+  "section": "A",
+  "questionNumber": 15,
+  "part": null,
+  "marks": 1,
+  "topicSlug": "algebra-number-and-structure",
+  "difficulty": "MEDIUM",
+  "answer": "A",
+  "solution": "**Answer: A**\n\nConvert to metres: radius $= 0.6$ m and height $= 2$ m.\n\n$$V = \\pi r^2 h = \\pi \\times 0.6^2 \\times 2 \\approx 2.262 \\text{ m}^3$$\n\n$2.262 \\text{ m}^3 \\times 1000 \\approx 2262$ L, which is closest to 2260 L."
+ },
+ {
+  "section": "A",
+  "questionNumber": 16,
+  "part": null,
+  "marks": 1,
+  "topicSlug": "algebra-number-and-structure",
+  "difficulty": "MEDIUM",
+  "answer": "D",
+  "solution": "**Answer: D**\n\nFrom the graph, the tank holds 90 L after 5 minutes, so the rate is\n\n$$\\dfrac{90}{5} = 18 \\text{ L per minute}$$\n\nTime for 900 L:\n\n$$\\dfrac{900}{18} = 50 \\text{ minutes}$$"
+ },
+ {
+  "section": "A",
+  "questionNumber": 17,
+  "part": null,
+  "marks": 1,
+  "topicSlug": "algebra-number-and-structure",
+  "difficulty": "MEDIUM",
+  "answer": "D",
+  "solution": "**Answer: D**\n\nLength in inches: $\\dfrac{114.3}{2.54} = 45$ inches, which is $\\dfrac{45}{3} = 15$ squares.\n\nSquares across the width: $\\dfrac{210}{15} = 14$ squares $= 14 \\times 3 = 42$ inches.\n\nWidth in centimetres: $42 \\times 2.54 = 106.68 \\approx 107$ cm.\n\nB gives the width in inches, not centimetres."
+ },
+ {
+  "section": "A",
+  "questionNumber": 18,
+  "part": null,
+  "marks": 1,
+  "topicSlug": "algebra-number-and-structure",
+  "difficulty": "MEDIUM",
+  "answer": "C",
+  "solution": "**Answer: C**\n\nA mirror swaps left and right, so reflect the image back.\n\nIn the reflection the minute hand points at the mirrored 9 (pointing right). On the real clock it points left, at the 9, which means 45 minutes past the hour.\n\nThe hour hand in the reflection points just short of the mirrored 2 (upper left). On the real clock it is three-quarters of the way from 1 to 2, which matches 1.45.\n\nSo the time could be 1.45 pm. Reading the reflected image directly, without flipping it, gives a wrong time, which is the trap in B."
+ },
+ {
+  "section": "A",
+  "questionNumber": 19,
+  "part": null,
+  "marks": 1,
+  "topicSlug": "algebra-number-and-structure",
+  "difficulty": "MEDIUM",
+  "answer": "B",
+  "solution": "**Answer: B**\n\nSupplier A: buy 2 get 1 free means paying for 60 of the 90 bottles. $60 \\times 1.80 = 108.00$\n\nSupplier B: each pair costs $1.50 + 0.75 = 2.25$. $45 \\times 2.25 = 101.25$\n\nSupplier C: $90 \\times 1.45 \\times 0.8 = 104.40$\n\nSupplier B is cheapest at \\$101.25."
+ },
+ {
+  "section": "A",
+  "questionNumber": 20,
+  "part": null,
+  "marks": 1,
+  "topicSlug": "algebra-number-and-structure",
+  "difficulty": "EASY",
+  "answer": "A",
+  "solution": "**Answer: A**\n\nWeighted sum:\n\n$$7 \\times 0.3 + 7 \\times 0.4 + 10 \\times 0.5 = 2.1 + 2.8 + 5 = 9.9$$\n\nTotal weight: $0.3 + 0.4 + 0.5 = 1.2$\n\n$$\\text{WQI} = \\dfrac{9.9}{1.2} = 8.25$$"
+ },
+ {
+  "section": "B",
+  "questionNumber": 1,
+  "part": "a",
+  "marks": 1,
+  "topicSlug": "data-analysis-probability-and-statistics",
+  "difficulty": "EASY",
+  "answer": "Argentina, Norway and Switzerland",
+  "solution": "**Step 1** *(1 mark)*\n\nCompare each price in the table with 5.92 USD. The only prices above it are 6.95 (Argentina), 6.65 (Norway) and 8.00 (Switzerland).\n\nThe countries are Argentina, Norway and Switzerland."
+ },
+ {
+  "section": "B",
+  "questionNumber": 1,
+  "part": "b",
+  "marks": 2,
+  "topicSlug": "data-analysis-probability-and-statistics",
+  "difficulty": "EASY",
+  "answer": "\\$4.71 USD",
+  "solution": "**Step 1** *(1 mark)*\n\nAdd the 12 prices from the table:\n\n$$\\text{sum} = 56.55$$\n\n**Step 2** *(1 mark)*\n\n$$\\text{mean} = \\dfrac{56.55}{12} = 4.7125$$\n\nRounded to the nearest cent, the mean is \\$4.71 USD."
+ },
+ {
+  "section": "B",
+  "questionNumber": 1,
+  "part": "c",
+  "marks": 1,
+  "topicSlug": "algebra-number-and-structure",
+  "difficulty": "EASY",
+  "answer": "\\$9.25 AUD",
+  "solution": "**Step 1** *(1 mark)*\n\n1 AUD buys 0.64 USD, so divide the USD price by 0.64:\n\n$$\\dfrac{5.92}{0.64} = 9.25$$\n\nThe burger cost \\$9.25 AUD."
+ },
+ {
+  "section": "B",
+  "questionNumber": 2,
+  "part": "a",
+  "marks": 1,
+  "topicSlug": "algebra-number-and-structure",
+  "difficulty": "EASY",
+  "answer": "\\$133.60",
+  "solution": "**Step 1** *(1 mark)*\n\nA return trip is $2 \\times 26 = 52$ km.\n\n$$52 \\times 2.30 + 9.00 + 5.00 = 119.60 + 14.00 = 133.60$$\n\nSo the return rideshare costs \\$133.60, as required."
+ },
+ {
+  "section": "B",
+  "questionNumber": 2,
+  "part": "b",
+  "marks": 2,
+  "topicSlug": "algebra-number-and-structure",
+  "difficulty": "MEDIUM",
+  "answer": "\\$10 183.60",
+  "solution": "**Step 1** *(1 mark)*\n\nShared costs are paid once:\n\n$$133.60 + 190.00 + 4600.00 = 4923.60$$\n\nIndividual costs are paid by both snowboarders. Per person: $2030 + 10 \\times 60 = 2630$, so for two people $2 \\times 2630 = 5260$.\n\n**Step 2** *(1 mark)*\n\n$$4923.60 + 5260 = 10\\,183.60$$\n\nThe minimum deposit is \\$10 183.60."
+ },
+ {
+  "section": "B",
+  "questionNumber": 2,
+  "part": "c",
+  "marks": 2,
+  "topicSlug": "algebra-number-and-structure",
+  "difficulty": "MEDIUM",
+  "answer": "3.00 pm (Tokyo time, same day)",
+  "solution": "**Step 1** *(1 mark)*\n\nIn Melbourne time, the plane lands $6.00\\text{ am} + 11 \\text{ h} = 5.00\\text{ pm}$.\n\n**Step 2** *(1 mark)*\n\nTokyo (UTC +9) is 2 hours behind Melbourne (UTC +11), so subtract 2 hours.\n\nThe plane arrives at 3.00 pm, Tokyo local time."
+ },
+ {
+  "section": "B",
+  "questionNumber": 3,
+  "part": "a",
+  "marks": 1,
+  "topicSlug": "data-analysis-probability-and-statistics",
+  "difficulty": "EASY",
+  "answer": "477 MW",
+  "solution": "**Step 1** *(1 mark)*\n\nIn 2022, operational usage was 667 MW for Sydney and 190 MW for Melbourne.\n\n$$667 - 190 = 477 \\text{ MW}$$"
+ },
+ {
+  "section": "B",
+  "questionNumber": 3,
+  "part": "b",
+  "marks": 2,
+  "topicSlug": "data-analysis-probability-and-statistics",
+  "difficulty": "MEDIUM",
+  "answer": "59.3%",
+  "solution": "**Step 1** *(1 mark)*\n\nThe projected values for Melbourne are 460 MW in 2027 and 733 MW in 2029.\n\nIncrease: $733 - 460 = 273$ MW\n\n**Step 2** *(1 mark)*\n\n$$\\dfrac{273}{460} \\times 100\\% = 59.347...\\% \\approx 59.3\\%$$"
+ },
+ {
+  "section": "B",
+  "questionNumber": 3,
+  "part": "c",
+  "marks": 3,
+  "topicSlug": "algebra-number-and-structure",
+  "difficulty": "MEDIUM",
+  "answer": "900 000 MW",
+  "solution": "**Step 1** *(1 mark)*\n\nTotal average power used by all households:\n\n$$2\\,456\\,000 \\times 4.615 = 11\\,334\\,440 \\text{ MW}$$\n\n**Step 2** *(1 mark)*\n\nData centres use 8% of this:\n\n$$0.08 \\times 11\\,334\\,440 = 906\\,755.2 \\text{ MW}$$\n\n**Step 3** *(1 mark)*\n\nLeading digit approximation of the answer: keep the leading digit (9 in the hundred-thousands place) and replace the rest with zeros.\n\n$$906\\,755.2 \\approx 900\\,000 \\text{ MW}$$\n\nThe data centres are predicted to use about 900 000 MW.",
+  "note": "Interpreted 'leading digit approximation' as rounding each input to its leading digit before calculating (giving 800 000 MW). If the marking scheme instead rounds the exact answer (906 755 MW) to its leading digit, the answer would be 900 000 MW."
+ },
+ {
+  "section": "B",
+  "questionNumber": 4,
+  "part": "a",
+  "marks": 1,
+  "topicSlug": "algebra-number-and-structure",
+  "difficulty": "EASY",
+  "answer": "15 minutes",
+  "solution": "**Step 1** *(1 mark)*\n\n$2.7 \\text{ km} = 2700$ m.\n\n$$\\text{time} = \\dfrac{2700}{3} = 900 \\text{ s} = \\dfrac{900}{60} = 15 \\text{ minutes}$$\n\n(Equivalently, $3 \\text{ m/s} = 3 \\times 3.6 = 10.8$ km/h and $\\dfrac{2.7}{10.8} = 0.25$ h $= 15$ minutes.)"
+ },
+ {
+  "section": "B",
+  "questionNumber": 4,
+  "part": "b",
+  "marks": 2,
+  "topicSlug": "algebra-number-and-structure",
+  "difficulty": "MEDIUM",
+  "answer": "219 truckloads",
+  "solution": "**Step 1** *(1 mark)*\n\nConvert volume to mass:\n\n$$\\dfrac{3500}{0.8} = 4375 \\text{ tonnes}$$\n\n**Step 2** *(1 mark)*\n\n$$\\dfrac{4375}{20} = 218.75$$\n\nA partial load still needs a trip, so round up: 219 truckloads."
+ },
+ {
+  "section": "B",
+  "questionNumber": 4,
+  "part": "c",
+  "marks": 2,
+  "topicSlug": "algebra-number-and-structure",
+  "difficulty": "MEDIUM",
+  "answer": "7 m²",
+  "solution": "**Step 1** *(1 mark)*\n\nThe semicircle has radius $\\dfrac{2.8}{2} = 1.4$ m, and the rectangle is $2.8$ m by $1.4$ m.\n\n$$A = \\dfrac{1}{2}\\pi (1.4)^2 + 2.8 \\times 1.4 \\approx 3.079 + 3.92 = 6.9988 \\text{ m}^2$$\n\n**Step 2** *(1 mark)*\n\nCeiling value approximation (round up to the next whole number):\n\n$$A \\approx 7 \\text{ m}^2$$"
+ },
+ {
+  "section": "B",
+  "questionNumber": 5,
+  "part": "a",
+  "marks": 2,
+  "topicSlug": "algebra-number-and-structure",
+  "difficulty": "MEDIUM",
+  "answer": "\\$140 688",
+  "solution": "**Step 1** *(1 mark)*\n\nWeekly pay:\n\n$$38 \\times 42 + 10 \\times (1.5 \\times 42) + 5 \\times (2 \\times 42) = 1596 + 630 + 420 = 2646$$\n\n**Step 2** *(1 mark)*\n\nAnnual income:\n\n$$48 \\times 2646 + 7680 + 12 \\times 500 = 127\\,008 + 7680 + 6000 = 140\\,688$$\n\nThe annual before-tax income is \\$140 688, as required."
+ },
+ {
+  "section": "B",
+  "questionNumber": 5,
+  "part": "b",
+  "marks": 2,
+  "topicSlug": "algebra-number-and-structure",
+  "difficulty": "EASY",
+  "answer": "\\$2683.76",
+  "solution": "**Step 1** *(1 mark)*\n\nTaxable income:\n\n$$140\\,688 - 6500 = 134\\,188$$\n\n**Step 2** *(1 mark)*\n\nMedicare levy:\n\n$$0.02 \\times 134\\,188 = 2683.76$$\n\nThe Medicare levy is \\$2683.76."
+ },
+ {
+  "section": "B",
+  "questionNumber": 5,
+  "part": "c",
+  "marks": 1,
+  "topicSlug": "algebra-number-and-structure",
+  "difficulty": "MEDIUM",
+  "answer": "\\$31 044.40",
+  "solution": "**Step 1** *(1 mark)*\n\nThe taxable income of \\$134 188 falls in the \\$45 001 – \\$135 000 bracket.\n\n$$4288 + 0.30 \\times (134\\,188 - 45\\,000) = 4288 + 26\\,756.40 = 31\\,044.40$$\n\nThe tax payable is \\$31 044.40."
+ },
+ {
+  "section": "B",
+  "questionNumber": 6,
+  "part": "a",
+  "marks": 1,
+  "topicSlug": "data-analysis-probability-and-statistics",
+  "difficulty": "EASY",
+  "answer": "Method only (graph not in public paper)",
+  "solution": "*The graph for this part is not included in the publicly released paper (VCAA replaced it with a copyright notice), so we show the method only. Read the values from your printed copy of the exam.*\n\n**Step 1** *(1 mark)*\n\nFor each pair of consecutive years, work out (later year − earlier year) from the column graph. The pair with the most negative change (the biggest drop between adjacent columns) is the answer.",
+  "note": "The column graph for this question is withheld from the published paper ('Due to copyright restrictions, this material is not supplied'), so the values cannot be read. Only the method is given; the answer must be filled in from the original exam graph."
+ },
+ {
+  "section": "B",
+  "questionNumber": 6,
+  "part": "b",
+  "marks": 1,
+  "topicSlug": "data-analysis-probability-and-statistics",
+  "difficulty": "EASY",
+  "answer": "Method only (graph not in public paper)",
+  "solution": "*The graph for this part is not included in the publicly released paper (VCAA replaced it with a copyright notice), so we show the method only. Read the values from your printed copy of the exam.*\n\n**Step 1** *(1 mark)*\n\nRead the tallest and shortest columns from 2011 to 2025, then calculate greatest − least.",
+  "note": "The column graph for this question is withheld from the published paper ('Due to copyright restrictions, this material is not supplied'), so the values cannot be read. Only the method is given; the answer must be filled in from the original exam graph."
+ },
+ {
+  "section": "B",
+  "questionNumber": 6,
+  "part": "c",
+  "marks": 1,
+  "topicSlug": "algebra-number-and-structure",
+  "difficulty": "EASY",
+  "answer": "1 : 65",
+  "solution": "**Step 1** *(1 mark)*\n\n$$80 : 5200$$\n\nDivide both parts by 80:\n\n$$1 : 65$$"
+ },
+ {
+  "section": "B",
+  "questionNumber": 6,
+  "part": "d",
+  "marks": 1,
+  "topicSlug": "data-analysis-probability-and-statistics",
+  "difficulty": "MEDIUM",
+  "answer": "Method only (graph not in public paper)",
+  "solution": "*The graph for this part is not included in the publicly released paper (VCAA replaced it with a copyright notice), so we show the method only. Read the values from your printed copy of the exam.*\n\n**Step 1** *(1 mark)*\n\nThere are 15 years (2011 to 2025), so the median is in position $\\dfrac{15 + 1}{2} = 8$ when the values are in order.\n\nOrder the 15 visitor estimates from smallest to largest. The year whose estimate is 8th in that list is the answer.",
+  "note": "The column graph for this question is withheld from the published paper ('Due to copyright restrictions, this material is not supplied'), so the values cannot be read. Only the method is given; the answer must be filled in from the original exam graph."
+ },
+ {
+  "section": "B",
+  "questionNumber": 6,
+  "part": "e",
+  "marks": 1,
+  "topicSlug": "data-analysis-probability-and-statistics",
+  "difficulty": "EASY",
+  "answer": "Method only (graph not in public paper)",
+  "solution": "*The graph for this part is not included in the publicly released paper (VCAA replaced it with a copyright notice), so we show the method only. Read the values from your printed copy of the exam.*\n\n**Step 1** *(1 mark)*\n\nLook at the columns from 2019 to 2025 only. Ignore single-year fluctuations and describe the overall direction: generally increasing, decreasing or roughly steady.",
+  "note": "The column graph for this question is withheld from the published paper ('Due to copyright restrictions, this material is not supplied'), so the values cannot be read. Only the method is given; the answer must be filled in from the original exam graph."
+ },
+ {
+  "section": "B",
+  "questionNumber": 7,
+  "part": "a",
+  "marks": 1,
+  "topicSlug": "algebra-number-and-structure",
+  "difficulty": "EASY",
+  "answer": "\\$972",
+  "solution": "**Step 1** *(1 mark)*\n\n$7.5 \\text{ cm} = 0.075$ m.\n\n$$V = 9 \\times 6 \\times 0.075 = 4.05 \\text{ m}^3$$\n\n$$\\text{cost} = 4.05 \\times 240 = 972$$\n\nThe concrete costs \\$972."
+ },
+ {
+  "section": "B",
+  "questionNumber": 7,
+  "part": "b",
+  "marks": 2,
+  "topicSlug": "algebra-number-and-structure",
+  "difficulty": "MEDIUM",
+  "answer": "\\$2109.60",
+  "solution": "**Step 1** *(1 mark)*\n\nTiles along each side: $\\dfrac{600}{30} = 20$ and $\\dfrac{900}{30} = 30$, so $20 \\times 30 = 600$ tiles in total.\n\nMiddle tiles (one row removed from every side): $18 \\times 28 = 504$.\n\nEdge tiles: $600 - 504 = 96$.\n\n**Step 2** *(1 mark)*\n\n$$96 \\times 3.60 + 504 \\times 3.50 = 345.60 + 1764.00 = 2109.60$$\n\nThe tiling costs \\$2109.60."
+ },
+ {
+  "section": "B",
+  "questionNumber": 7,
+  "part": "c",
+  "marks": 2,
+  "topicSlug": "algebra-number-and-structure",
+  "difficulty": "EASY",
+  "answer": "\\$4552",
+  "solution": "**Step 1** *(1 mark)*\n\nNetting area: $3 \\times 9 = 27 \\text{ m}^2$, costing $27 \\times 24 = 648$.\n\nPosts: $4 \\times 226 = 904$.\n\n**Step 2** *(1 mark)*\n\n$$648 + 904 + 3000 = 4552$$\n\nThe fence costs \\$4552 in total."
+ },
+ {
+  "section": "B",
+  "questionNumber": 8,
+  "part": "a",
+  "marks": 1,
+  "topicSlug": "data-analysis-probability-and-statistics",
+  "difficulty": "EASY",
+  "answer": "26%",
+  "solution": "**Step 1** *(1 mark)*\n\nRead the inner ring of the chart: sheep account for 26% of emissions. As a check, the outer-ring sheep segments are methane 21% + nitrous oxide 5% = 26%."
+ },
+ {
+  "section": "B",
+  "questionNumber": 8,
+  "part": "b",
+  "marks": 2,
+  "topicSlug": "data-analysis-probability-and-statistics",
+  "difficulty": "MEDIUM",
+  "answer": "Nitrous oxide, 3%",
+  "solution": "**Step 1** *(1 mark)*\n\nThe blank section is part of the beef cattle segment (17%). Beef cattle's other outer segment is methane (14%), so the missing gas is nitrous oxide.\n\n**Step 2** *(1 mark)*\n\n$$17\\% - 14\\% = 3\\%$$\n\nThe blank section is nitrous oxide, 3%."
+ },
+ {
+  "section": "B",
+  "questionNumber": 8,
+  "part": "c",
+  "marks": 2,
+  "topicSlug": "data-analysis-probability-and-statistics",
+  "difficulty": "MEDIUM",
+  "answer": "10 800 kilotonnes",
+  "solution": "**Step 1** *(1 mark)*\n\nDairy cattle make up 47% of emissions, of which methane is 38%. So methane is $\\dfrac{38}{47}$ of dairy cattle emissions.\n\n**Step 2** *(1 mark)*\n\n$$\\dfrac{38}{47} \\times 13\\,380 \\approx 10\\,817.9$$\n\nTo three significant figures, that is 10 800 kilotonnes."
+ },
+ {
+  "section": "B",
+  "questionNumber": 9,
+  "part": "a",
+  "marks": 3,
+  "topicSlug": "algebra-number-and-structure",
+  "difficulty": "MEDIUM",
+  "answer": "Unit prices: oat milk \\$5.50, sugar \\$8.80; subtotals: milk \\$25.60, French vanilla \\$40.00; Total (excl. GST) \\$762.80; GST \\$76.28",
+  "solution": "**Step 1** *(1 mark)*\n\nMissing unit prices (subtotal ÷ quantity):\n\n- oat milk: $\\dfrac{22.00}{4} = 5.50$, so \\$5.50\n- sugar: $\\dfrac{35.20}{4} = 8.80$, so \\$8.80\n\n**Step 2** *(1 mark)*\n\nMissing subtotals (quantity × unit price):\n\n- milk: $8 \\times 3.20 = 25.60$, so \\$25.60\n- French vanilla: $2 \\times 20.00 = 40.00$, so \\$40.00\n\n**Step 3** *(1 mark)*\n\nTotal (excl. GST): $22.00 + 25.60 + 35.20 + 40.00 + 640.00 = 762.80$, so \\$762.80\n\nGST (10%): $0.1 \\times 762.80 = 76.28$, so \\$76.28\n\nCheck: $762.80 + 76.28 = 839.08$, which matches the total due.",
+  "note": "Assumes the Total (excl. GST) and GST boxes count as blank boxes in the Subtotal column; the mark split across the three steps is our estimate."
+ },
+ {
+  "section": "B",
+  "questionNumber": 9,
+  "part": "b",
+  "marks": 2,
+  "topicSlug": "data-analysis-probability-and-statistics",
+  "difficulty": "EASY",
+  "answer": "Method only (graph not in public paper)",
+  "solution": "*The graph for this part is not included in the publicly released paper (VCAA replaced it with a copyright notice), so we show the method only. Read the values from your printed copy of the exam.*\n\n**Step 1** *(1 mark)*\n\nFor each city, read the 2019 and 2025 average prices from the line graph and calculate the increase (2025 price − 2019 price).\n\n**Step 2** *(1 mark)*\n\nThe city with the largest increase is the answer, and its increase is the value to report (in dollars).",
+  "note": "The line graph for this question is withheld from the published paper ('Due to copyright restrictions, this material is not supplied'). Only the method is given; the city and value must be filled in from the original exam graph."
+ },
+ {
+  "section": "B",
+  "questionNumber": 10,
+  "part": "a",
+  "marks": 2,
+  "topicSlug": "algebra-number-and-structure",
+  "difficulty": "EASY",
+  "answer": "\\$52.76",
+  "solution": "**Step 1** *(1 mark)*\n\nConsumption: $127 - 113 = 14$ kL.\n\n**Step 2** *(1 mark)*\n\n$$14 \\times 3.7685 = 52.759 \\approx 52.76$$\n\nThe water usage cost is \\$52.76."
+ },
+ {
+  "section": "B",
+  "questionNumber": 10,
+  "part": "b",
+  "marks": 1,
+  "topicSlug": "algebra-number-and-structure",
+  "difficulty": "EASY",
+  "answer": "88 days",
+  "solution": "**Step 1** *(1 mark)*\n\n$14 \\text{ kL} = 14\\,000$ L.\n\n$$\\dfrac{14\\,000}{160} = 87.5 \\approx 88 \\text{ days}$$"
+ },
+ {
+  "section": "B",
+  "questionNumber": 10,
+  "part": "c",
+  "marks": 2,
+  "topicSlug": "data-analysis-probability-and-statistics",
+  "difficulty": "MEDIUM",
+  "answer": "29%",
+  "solution": "**Step 1** *(1 mark)*\n\nFrom the graph, average daily usage was 225 L in July 2026 and 160 L in October 2026.\n\nDecrease: $225 - 160 = 65$ L.\n\n**Step 2** *(1 mark)*\n\n$$\\dfrac{65}{225} \\times 100\\% = 28.88...\\% \\approx 29\\%$$",
+  "note": "July 2026 value read as 225 L (bar reaches the top gridline); October value 160 L agrees with part b."
+ },
+ {
+  "section": "B",
+  "questionNumber": 11,
+  "part": "a",
+  "marks": 2,
+  "topicSlug": "algebra-number-and-structure",
+  "difficulty": "EASY",
+  "answer": "1386 mm",
+  "solution": "**Step 1** *(1 mark)*\n\nUse the right-angled triangle formed by half the span: the side adjacent to the 30° angle is 2400 mm, and the height is opposite it.\n\n$$\\text{height} = 2400 \\times \\tan(30^\\circ)$$\n\n**Step 2** *(1 mark)*\n\n$$2400 \\times \\tan(30^\\circ) = 1385.64... \\approx 1386 \\text{ mm}$$\n\nas required."
+ },
+ {
+  "section": "B",
+  "questionNumber": 11,
+  "part": "b",
+  "marks": 2,
+  "topicSlug": "algebra-number-and-structure",
+  "difficulty": "MEDIUM",
+  "answer": "2771 mm",
+  "solution": "**Step 1** *(1 mark)*\n\nThe rafter is the hypotenuse, and 2400 mm is the side adjacent to 30°:\n\n$$2400 = \\text{rafter} \\times \\cos(30^\\circ)$$\n\n**Step 2** *(1 mark)*\n\n$$\\text{rafter} = \\dfrac{2400}{\\cos(30^\\circ)} = 2771.28... \\approx 2771 \\text{ mm}$$\n\n(Pythagoras with the height also gives $\\sqrt{2400^2 + 1386^2} \\approx 2771$ mm.)"
+ },
+ {
+  "section": "B",
+  "questionNumber": 11,
+  "part": "c",
+  "marks": 1,
+  "topicSlug": "algebra-number-and-structure",
+  "difficulty": "EASY",
+  "answer": "120°",
+  "solution": "**Step 1** *(1 mark)*\n\nThe angles in the large triangle sum to 180°:\n\n$$a = 180 - 30 - 30 = 120$$\n\nSo $a^\\circ = 120^\\circ$."
+ },
+ {
+  "section": "B",
+  "questionNumber": 12,
+  "part": "a",
+  "marks": 1,
+  "topicSlug": "data-analysis-probability-and-statistics",
+  "difficulty": "EASY",
+  "answer": "Mongolia and South Africa",
+  "solution": "**Step 1** *(1 mark)*\n\nThe highest interval in the table is 80–90%, and Mongolia and South Africa are the two countries in it."
+ },
+ {
+  "section": "B",
+  "questionNumber": 12,
+  "part": "b",
+  "marks": 1,
+  "topicSlug": "data-analysis-probability-and-statistics",
+  "difficulty": "MEDIUM",
+  "answer": "Australia (40–50%) is in the upper part of the group: higher than 10 countries but lower than 4 (India, Indonesia, Mongolia, South Africa)",
+  "solution": "**Step 1** *(1 mark)*\n\nAustralia's share is 40–50%. Ten of the other countries are in lower intervals (0–40%). Only India, Indonesia, Mongolia and South Africa (60–90%) are higher.\n\nSo Australia relies on coal more than most of the listed countries, and it ranks 5th highest of the 15. Its share is well above the median interval of 10–20%, but below the four most coal-dependent countries.",
+  "note": "Open-ended description; any correct comparison (e.g. above the median / 5th highest / higher than most but lower than four countries) should score."
+ },
+ {
+  "section": "B",
+  "questionNumber": 12,
+  "part": "c",
+  "marks": 1,
+  "topicSlug": "data-analysis-probability-and-statistics",
+  "difficulty": "EASY",
+  "answer": "SA, Tasmania and NT",
+  "solution": "**Step 1** *(1 mark)*\n\nThe coal segment has zero height for South Australia, Tasmania and the Northern Territory, so these three have no coal in their fuel mix."
+ },
+ {
+  "section": "B",
+  "questionNumber": 12,
+  "part": "d",
+  "marks": 2,
+  "topicSlug": "data-analysis-probability-and-statistics",
+  "difficulty": "MEDIUM",
+  "answer": "Tasmania, about 96%",
+  "solution": "**Step 1** *(1 mark)*\n\nTasmania has the largest renewables segment.\n\n**Step 2** *(1 mark)*\n\nTasmania's renewables segment runs from about 4% (the top of its small gas/oil segment) up to 100%.\n\n$$100\\% - 4\\% \\approx 96\\%$$",
+  "note": "Percentage read from the graph; the gas/oil segment for Tasmania measures about 4%, so the renewables share is about 96% (a reading of 95–97% would be reasonable)."
+ }
+]
